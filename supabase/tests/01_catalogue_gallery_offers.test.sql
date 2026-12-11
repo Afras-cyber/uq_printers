@@ -183,9 +183,11 @@ select ok(
   'updated_at refreshed on update'
 );
 
--- anon has no access until S1.4 policies exist
+-- anon reads published rows only and cannot write (S1.4 policies)
+insert into products (slug, name, category_id, kind, price_cents, is_published)
+  values ('draft-item', 'Draft', '00000000-0000-0000-0000-0000000000b1', 'stationery', 100, false);
 set local role anon;
-select is((select count(*)::int from products), 0, 'anon sees no products (no policy yet)');
+select is((select count(*)::int from products), 1, 'anon sees only published products');
 select throws_ok(
   $$insert into categories (slug, name, kind) values ('anon-cat', 'Anon', 'stationery')$$,
   '42501', null, 'anon cannot insert categories'

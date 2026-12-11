@@ -187,10 +187,10 @@ select throws_ok(
   $$insert into notification_outbox (template) values ('sms_blast')$$, '23514', null, 'unknown email template rejected'
 );
 
--- anon has no access until S1.4 policies exist
+-- anon has no privileges on orders or customers (S1.4)
 set local role anon;
-select is((select count(*)::int from orders), 0, 'anon sees no orders');
-select is((select count(*)::int from customers), 0, 'anon sees no customers');
+select throws_ok($$select 1 from orders$$, '42501', null, 'anon cannot read orders');
+select throws_ok($$select 1 from customers$$, '42501', null, 'anon cannot read customers');
 reset role;
 
 select * from finish();

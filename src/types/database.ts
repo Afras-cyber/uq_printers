@@ -1546,7 +1546,36 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      current_staff_id: { Args: Record<PropertyKey, never>; Returns: string };
+      get_shop_status: {
+        Args: { p_now?: string };
+        Returns: {
+          closes_at: string;
+          is_open: boolean;
+          message: string;
+          next_open_at: string;
+          reason: string;
+        }[];
+      };
+      has_staff_role: {
+        Args: { p_roles: Database["public"]["Enums"]["staff_role"][] };
+        Returns: boolean;
+      };
+      is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
+      staff_role_of: {
+        Args: Record<PropertyKey, never>;
+        Returns: Database["public"]["Enums"]["staff_role"];
+      };
+      transition_order: {
+        Args: {
+          p_actor_id?: string;
+          p_actor_type: string;
+          p_note?: string;
+          p_order_id: string;
+          p_to_status: Database["public"]["Enums"]["order_status"];
+        };
+        Returns: undefined;
+      };
     };
     Enums: {
       closure_kind: "poya" | "holiday" | "other";
