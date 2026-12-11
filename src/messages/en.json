@@ -175,6 +175,13 @@
           "ivorySpecs": "A6,Textured paper"
         }
       }
+    },
+    "errorDemo": {
+      "metaTitle": "Error boundary demo",
+      "title": "Error boundary demo",
+      "description": "Throws during render so the route error UI can be checked.",
+      "trigger": "Trigger render error",
+      "message": "Intentional render error from the error demo."
     }
   },
   "shell": {
@@ -214,5 +221,22 @@
   },
   "gallery": {
     "trending": "Trending"
+  },
+  "pages": {
+    "notFound": {
+      "metaTitle": "Page not found",
+      "title": "We couldn't find that page",
+      "description": "The link may be old or mistyped. Try one of these instead.",
+      "home": "Go to home",
+      "services": "Browse services",
+      "shop": "Visit the shop"
+    },
+    "error": {
+      "title": "Something went wrong",
+      "description": "This page didn't load properly. Please try again.",
+      "home": "Go to home",
+      "reference": "Reference: {digest}"
+    },
+    "loading": "Loading page…"
   }
 }

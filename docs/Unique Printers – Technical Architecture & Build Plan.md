@@ -130,7 +130,7 @@ unique-printers/
    │  ├─ (public)/            # customer site: home, services, gallery, shop, cart, checkout, track
    │  ├─ (admin)/admin/       # staff panel, behind auth (section 11)
    │  ├─ api/                 # route handlers: webhooks, cron, health
-   │  ├─ layout.tsx  globals.css  not-found.tsx  error.tsx
+   │  ├─ layout.tsx  globals.css  not-found.tsx  error.tsx  global-error.tsx
    │  ├─ sitemap.ts  robots.ts  manifest.ts
    ├─ features/               # one folder per business area
    │  ├─ catalog/  gallery/  quotes/  checkout/  tracking/
