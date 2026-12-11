@@ -23,8 +23,13 @@
       "retry": "Try again",
       "back": "Back",
       "close": "Close",
-      "save": "Save"
-    }
+      "save": "Save",
+      "notifications": "Notifications"
+    },
+    "whatsapp": {
+      "chat": "Chat on WhatsApp"
+    },
+    "opensInNewTab": "(opens in a new tab)"
   },
   "foundation": {
     "title": "Unique Printers Foundation",
@@ -43,5 +48,82 @@
     "forbidden": "You do not have access to this.",
     "conflict": "This was already submitted or changed. Please refresh and try again.",
     "server": "Something went wrong on our side. Please try again."
+  },
+  "dev": {
+    "ui": {
+      "metaTitle": "UI components",
+      "title": "UI components",
+      "subtitle": "Base primitives built only from design tokens. Toggle the theme to check dark mode.",
+      "sections": {
+        "buttons": "Buttons",
+        "badges": "Badges",
+        "chips": "Chips",
+        "form": "Form",
+        "cards": "Cards",
+        "skeleton": "Loading",
+        "overlays": "Dialogs, sheets & toasts"
+      },
+      "buttons": {
+        "primary": "Order invitations",
+        "secondary": "Browse all",
+        "ghost": "Cancel",
+        "danger": "Delete",
+        "disabled": "Unavailable",
+        "add": "Add to cart"
+      },
+      "badges": {
+        "open": "Open",
+        "closed": "Closed",
+        "inProgress": "In progress",
+        "pending": "Awaiting payment",
+        "offer": "20% OFF",
+        "discount": "20% OFF",
+        "trending": "Trending",
+        "neutral": "A5"
+      },
+      "chips": {
+        "label": "Paper",
+        "options": {
+          "art": "Art card",
+          "matte": "Matte",
+          "glossy": "Glossy",
+          "kraft": "Kraft"
+        },
+        "applied": "Applied filters",
+        "remove": "Remove {label}",
+        "wedding": "Wedding",
+        "goldFoil": "Gold foil",
+        "empty": "No filters applied."
+      },
+      "form": {
+        "phoneLabel": "Phone number",
+        "phonePlaceholder": "07X XXX XXXX",
+        "phoneHint": "We only use this to send updates about your order.",
+        "phoneError": "Enter a valid Sri Lankan mobile number.",
+        "searchLabel": "Search designs",
+        "searchPlaceholder": "Search by name or occasion",
+        "submit": "Check"
+      },
+      "cards": {
+        "title": "Invitation printing",
+        "body": "From Rs. 60 / card"
+      },
+      "overlays": {
+        "openDialog": "Open dialog",
+        "openSheet": "Open filters sheet",
+        "toastSuccess": "Show success toast",
+        "toastError": "Show error toast",
+        "dialogTitle": "Cancel this order?",
+        "dialogBody": "You can only cancel before we start printing.",
+        "dialogConfirm": "Yes, cancel",
+        "dialogCancel": "Keep order",
+        "sheetTitle": "Filters",
+        "sheetDescription": "Narrow down designs by paper.",
+        "sheetApply": "Show designs",
+        "sheetClear": "Clear all",
+        "successMessage": "Added to cart",
+        "errorMessage": "Could not reach the server. Please try again."
+      }
+    }
   }
 }

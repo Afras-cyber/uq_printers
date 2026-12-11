@@ -20,12 +20,13 @@
   --danger-soft: #fbe9e4;
   --warning: #8a5a00;
   --warning-soft: #fff0d1;
-  --whatsapp: #128c47;
+  --whatsapp: #0f7a3d;
   --on-whatsapp: #ffffff;
   --offer-bg: #121212;
   --offer-text: #fffbf5;
   --offer-badge: #e0b070;
   --on-offer-badge: #121212;
+  --overlay: rgba(18, 18, 18, 0.5);
   --shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.22);
 }
 
@@ -53,6 +54,7 @@
   --offer-text: #fffbf5;
   --offer-badge: #e0b070;
   --on-offer-badge: #121212;
+  --overlay: rgba(0, 0, 0, 0.7);
   --shadow-elevated: 0 0 0 1px var(--border);
 }
 
@@ -82,8 +84,42 @@
   --color-offer-text: var(--offer-text);
   --color-offer-badge: var(--offer-badge);
   --color-on-offer-badge: var(--on-offer-badge);
+  --color-overlay: var(--overlay);
 
   --shadow-elevated: var(--shadow-elevated);
+
+  /* Type scale (Plan §4). Keep the names in sync with src/lib/cn.ts. */
+  --text-h1: 28px;
+  --text-h1--line-height: 34px;
+  --text-h1--font-weight: 700;
+  --text-h2: 22px;
+  --text-h2--line-height: 28px;
+  --text-h2--font-weight: 600;
+  --text-h3: 17px;
+  --text-h3--line-height: 24px;
+  --text-h3--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-small: 12px;
+  --text-small--line-height: 16px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 500;
+  --text-button: 15px;
+  --text-button--line-height: 20px;
+  --text-button--font-weight: 600;
+  --text-overline: 11px;
+  --text-overline--line-height: 14px;
+  --text-overline--font-weight: 600;
+  --text-overline--letter-spacing: 0.06em;
+  --text-price: 16px;
+  --text-price--line-height: 20px;
+  --text-price--font-weight: 700;
+  --text-logo: 20px;
+  --text-logo--line-height: 24px;
+  --text-logo--font-weight: 700;
 }
 
 @layer base {
@@ -98,6 +134,11 @@
     color: var(--text-primary);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* Native <dialog> modals (Dialog, Sheet) lock page scroll while open. */
+  html:has(dialog[open]:modal) {
+    overflow: hidden;
   }
 
   *:focus-visible {

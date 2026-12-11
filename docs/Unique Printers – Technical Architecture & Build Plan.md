@@ -179,14 +179,17 @@ Define each token as a CSS variable in `globals.css` (`:root` for light, `.dark`
 | `success` / `success-soft` | `#107A57` / `#E2F3E8` | `#5BD39A` / `#14352A` |
 | `danger` / `danger-soft` | `#B3261E` / `#FBE9E4` | `#FF8A7A` / `#3D1F1B` |
 | `warning` / `warning-soft` | `#8A5A00` / `#FFF0D1` | `#FFD36B` / `#3A2E12` |
-| `whatsapp` / `on-whatsapp` | `#128C47` / `#FFFFFF` | `#3DDC84` / `#06210F` |
+| `whatsapp` / `on-whatsapp` | `#0F7A3D` / `#FFFFFF` | `#3DDC84` / `#06210F` |
 | `offer-bg` / `offer-text` | `#121212` / `#FFFBF5` | `#2A241C` / `#FFFBF5` |
 | `offer-badge` / `on-offer-badge` | `#E0B070` / `#121212` | same |
+| `overlay` (modal backdrop) | `rgba(18,18,18,.5)` | `rgba(0,0,0,.7)` |
+
+Contrast rule: text on `brand-soft` uses `accent`, not `brand` (`brand` on `brand-soft` is 4.03:1, below AA). `brand` text is fine on `bg-page` / `bg-surface` (≥ 4.76:1).
 
 | Group | Values |
 | --- | --- |
 | Font | Inter (load with `next/font`, no external request) |
-| Type scale (size/line, weight) | H1 28/34 bold, H2 22/28 semibold, H3 17/24 semibold, Body large 16/24, Body 14/20, Small 12/16, Caption 12/16 medium, Button 15/20 semibold, Overline 11/14 semibold uppercase +6% tracking, Price 16/20 bold, Logo 20/24 bold |
+| Type scale (size/line, weight; Tailwind `text-h1` … `text-logo`) | H1 28/34 bold, H2 22/28 semibold, H3 17/24 semibold, Body large 16/24, Body 14/20, Small 12/16, Caption 12/16 medium, Button 15/20 semibold, Overline 11/14 semibold uppercase +6% tracking, Price 16/20 bold, Logo 20/24 bold |
 | Spacing (px) | 0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 32, 40 |
 | Radius (px) | 4, 8, 12, 16, 20, 24, 999 (pill) |
 | Shadow | `0 4px 12px rgba(0,0,0,.22)` |
