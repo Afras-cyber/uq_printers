@@ -295,6 +295,7 @@ pnpm dev
 | `build` / `start` | Production build and server |
 | `lint`, `typecheck` | ESLint and `tsc --noEmit` |
 | `test` | Vitest unit tests |
+| `test:integration` | Vitest feature queries against the hosted dev DB as `anon` (needs `.env.local`; select syntax, RLS, mapping) |
 | `test:e2e` | Playwright against a local build |
 | `db:start`, `db:stop`, `db:reset` | Wrap the Supabase CLI |
 | `db:test` | `supabase test db` (pgTAP) |
@@ -795,6 +796,8 @@ Zustand store persisted to `localStorage` with a version number: items hold only
 | Situation | Use |
 | --- | --- |
 | Page content known at request time | Server component with the Supabase server client |
+| Public catalogue and content (services, categories, products, gallery, offers, shop info) | `'use cache'` query in `src/features/<name>/queries.ts` using the cookie-less anon client `src/lib/supabase/public.ts`, tagged from `src/lib/cache-tags.ts` |
+| Live shop status | `getShopStatus()` (`connection()` + `get_shop_status` RPC), never cached; render inside `<Suspense>` |
 | Content that changes by user interaction without navigation (gallery infinite scroll, coupon preview, tracking refresh) | TanStack Query with `staleTime` 30 s; one `QueryClientProvider` in the app layout |
 | Order tracking page | Query with `refetchInterval` 30 s while the tab is visible |
 | Mutations | Server actions called inside `useTransition` or Query `useMutation`; invalidate the related query on success |

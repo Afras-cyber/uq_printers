@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css,json}\"",
     "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.mts",
     "test:e2e": "playwright test",
     "db:push:dry": "sh -c 'set -a && . ./.env.local && set +a && test -n \"$SUPABASE_DB_URL\" && supabase db push --remote=\"$SUPABASE_DB_URL\" --dry-run'",
     "db:push": "sh -c 'set -a && . ./.env.local && set +a && test -n \"$SUPABASE_DB_URL\" && supabase db push --remote=\"$SUPABASE_DB_URL\"'",
