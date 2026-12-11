@@ -176,7 +176,7 @@ Define each token as a CSS variable in `globals.css` (`:root` for light, `.dark`
 | `brand-soft` | `#F3E7D8` | `#3A2C1C` |
 | `accent` | `#7A4B1E` | `#E0B070` |
 | `on-brand` / `on-accent` | `#FFFBF5` | `#121212` |
-| `success` / `success-soft` | `#12805C` / `#E2F3E8` | `#5BD39A` / `#14352A` |
+| `success` / `success-soft` | `#107A57` / `#E2F3E8` | `#5BD39A` / `#14352A` |
 | `danger` / `danger-soft` | `#B3261E` / `#FBE9E4` | `#FF8A7A` / `#3D1F1B` |
 | `warning` / `warning-soft` | `#8A5A00` / `#FFF0D1` | `#FFD36B` / `#3A2E12` |
 | `whatsapp` / `on-whatsapp` | `#128C47` / `#FFFFFF` | `#3DDC84` / `#06210F` |

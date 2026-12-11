@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 const publicEnvSchema = z.object({
-  NEXT_PUBLIC_SITE_URL: z.string().url().default("http://localhost:3000"),
-  NEXT_PUBLIC_SUPABASE_URL: z.string().url().default("http://127.0.0.1:54321"),
+  NEXT_PUBLIC_SITE_URL: z.url().default("http://localhost:3000"),
+  NEXT_PUBLIC_SUPABASE_URL: z.url().default("https://placeholder.supabase.co"),
   NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(1).default("local-anon-key-placeholder"),
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1).default("1x00000000000000000000AA"),
   NEXT_PUBLIC_WHATSAPP_NUMBER: z.string().min(1).default("+94770000000"),
@@ -13,9 +13,9 @@ const serverEnvSchema = z.object({
   ORDER_COOKIE_SECRET: z.string().min(32),
   TURNSTILE_SECRET_KEY: z.string().min(1),
   RESEND_API_KEY: z.string().min(1).optional(),
-  MAIL_FROM: z.string().email().default("orders@uniqueprinters.lk"),
+  MAIL_FROM: z.email().default("orders@uniqueprinters.lk"),
   CRON_SECRET: z.string().min(16),
-  SENTRY_DSN: z.string().url().optional().or(z.literal("")),
+  SENTRY_DSN: z.url().optional().or(z.literal("")),
   SENTRY_AUTH_TOKEN: z.string().optional(),
 });
 

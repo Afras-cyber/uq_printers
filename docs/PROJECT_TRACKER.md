@@ -3,7 +3,7 @@
 > **Master Spec:** [Unique Printers – Technical Architecture & Build Plan.md](./Unique%20Printers%20%E2%80%93%20Technical%20Architecture%20%26%20Build%20Plan.md)
 > **Design Exports:** `docs/figma/` (27 PNG files — Figma file `Niaqy0T5VQrQ9GPjebXX2Q`)
 > **Issue Logs:** `docs/issues/`
-> **Architecture Decision Records:** `docs/decisions/` (to be created in Section 1)
+> **Architecture Decision Records:** `docs/decisions/` 
 > **Last Updated:** 2026-12-11
 
 ---
@@ -31,15 +31,13 @@ Every section and step below follows one strict execution loop so code, database
 
 | Area | Current State in Repo | Target State in Architecture Plan |
 | --- | --- | --- |
-| **Next.js / React** | `next@16.5.1`, `react@19.3.1`, `react-dom@19.3.1` | Next.js App Router, React Server Components, TS `strict` |
-| **Styling** | `tailwindcss@4.3.3`, `@tailwindcss/turbopack@4.3.3` | Tailwind v4 with CSS-variable tokens from Section 4 |
-| **Package Manager** | `package-lock.json` present (npm init), `pnpm@10.32.1` installed | `pnpm` + `pnpm-lock.yaml` only |
-| **Directory Layout** | Root `app/` (`layout.tsx`, `page.tsx`, `globals.css`) + `tsconfig.json` (`@/*` → `./*`) | `src/` directory (`src/app`, `src/features`, `src/components`, `src/lib`, `src/messages`, `src/types`) + `@/*` → `./src/*` |
-| **Next Config** | `cacheComponents: true`, `partialPrefetching: true`, `@tailwindcss/turbopack` rule | Verify Next 16 `cacheComponents` & `'use cache'` rules + security headers |
-| **AGENTS.md** | Contains Next.js 16.5.1 `nextjs-agent-rules` & `nextjs-agent-upgrade` blocks | Must **preserve** Next.js blocks and **append** Unique Printers agent rules (Section 18) |
-| **Docs & Gitignore** | `.gitignore` currently ignores `/docs` (commit `6403213`) | Decide whether `docs/` (or `docs/architecture.md`, `docs/decisions/`) should be tracked in Git |
-| **Figma Assets** | 27 PNGs in `docs/figma/` | Plan references `figma/screens/`, `figma/components/`, `figma/tokens.json` |
-| **Supabase / Tests** | Not initialized yet (`supabase/` missing, Vitest/Playwright not installed) | Local Supabase stack + pgTAP + Vitest + Playwright |
+| **Next.js / React** | `next@16.5.1`, `react@19.3.1`, `react-dom@19.3.1`, `cacheComponents` + `partialPrefetching` | Next.js App Router, React Server Components, TS `strict` |
+| **Styling** | `tailwindcss@4.3.3`, token CSS variables (`:root` / `.dark`) + `@theme inline`, Inter | Tailwind v4 with CSS-variable tokens from Section 4 |
+| **Package Manager** | `pnpm@10` + `pnpm-lock.yaml` | `pnpm` + `pnpm-lock.yaml` only |
+| **Directory Layout** | `src/` (`app`, `components`, `features`, `i18n`, `lib`, `messages`, `types`), `@/*` → `./src/*` | Same |
+| **Env** | `src/lib/env.ts` (zod), committed `.env.example`, secrets in `.env.local` | Same |
+| **Tests / CI** | Vitest (`vitest.config.mts`), Playwright mobile + desktop with axe, CI on `master` | Same + pgTAP |
+| **Supabase** | Not initialized yet (S1.1) | Hosted project + migrations + pgTAP |
 
 ---
 
@@ -81,7 +79,7 @@ All 27 exported PNGs and their target implementation phase:
 
 | Section | Phase(s) | Focus | Depends On | Status |
 | --- | --- | --- | --- | --- |
-| **Section 1** | **P0** | Foundation, Next.js 16 Alignment, Tooling & Tokens | — | `[ ]` |
+| **Section 1** | **P0** | Foundation, Next.js 16 Alignment, Tooling & Tokens | — | `[x]` |
 | **Section 2** | **P1** | Database Schema, RLS, Storage, Seed & pgTAP | Section 1 | `[ ]` |
 | **Section 3** | **P2** | Design System, Shell (`TopBar`, `BottomNav`, `OfferBar`) & Shared UI | Section 1 | `[ ]` |
 | **Section 4** | **P3, P4, P5** | Public Storefront: Home, Services, Shop & Gallery | Sections 2 & 3 | `[ ]` |
@@ -98,7 +96,6 @@ Use this table whenever multiple agents or developers work concurrently so edits
 ### Active Multi-Agent Claims
 | Step ID | Agent / Owner | Branch / Workspace | Owned Paths (Exclusive) | Claimed At | Status |
 | --- | --- | --- | --- | --- | --- |
-| `S0.4` | `main-agent` | `gemini` | `.env.example`, `src/`, `docs/figma/tokens.json` | 2026-12-11 | `[-]` |
 
 ### Parallel-Safe Rules
 1. **Claim before coding:** Mark your step `[-]` below and add a row above with your exclusive paths before editing files.
@@ -128,16 +125,17 @@ Use this table whenever multiple agents or developers work concurrently so edits
   - Install runtime packages: `@supabase/supabase-js`, `@supabase/ssr`, `zod`, `react-hook-form`, `@hookform/resolvers`, `@tanstack/react-query`, `@tanstack/react-table`, `zustand`, `nuqs`, `next-intl`, `next-themes`, `sonner`, `date-fns`, `date-fns-tz`, `libphonenumber-js`, `lucide-react`, `server-only`.
   - Install dev packages: `supabase`, `vitest`, `@testing-library/react`, `@playwright/test`, `prettier`, `@types/node`, `@axe-core/playwright`.
   - Initialize `shadcn/ui`, configure ESLint (`eslint-plugin-jsx-a11y`), Prettier, `vitest.config.ts`, `playwright.config.ts` (mobile `390x844` + desktop `1440x900`), and `package.json` scripts (`typecheck`, `test`, `test:e2e`, `db:*`, `gen:types`).
-- [-] **S0.4 – Environment Validation, Design Tokens, Fonts & Theme Plumbing**
+- [x] **S0.4 – Environment Validation, Design Tokens, Fonts & Theme Plumbing**
   - Create `.env.example` and `src/lib/env.ts` (zod-validated env vars; never read `process.env` elsewhere).
   - Create `docs/figma/tokens.json` from Section 4 tokens.
   - Replace default Geist/CSS in `src/app/layout.tsx` & `src/app/globals.css` with `Inter` (`next/font/google`, weights 400/500/600/700, `display: swap`), `:root` + `.dark` CSS variables, `@theme` mappings, and `next-themes` provider.
   - Configure `next-intl` (cookie-based `en` locale, `src/messages/en.json`) and `QueryClientProvider`.
   - Build a minimal token/theme smoke page + `/api/health` stub + CI workflow skeleton (`.github/workflows/ci.yml` including `SUPABASE_SERVICE_ROLE_KEY` client-bundle check).
-- [ ] **S0.5 – P0 Acceptance Gate & Doc Sync**
+- [x] **S0.5 – P0 Acceptance Gate & Doc Sync**
   - Verify `pnpm dev`, `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm test` all pass with zero warnings/errors.
   - Verify light & dark toggle works on smoke page.
   - Update this tracker and record P0 completion note in `docs/decisions/`.
+  - *Done 2026-12-11 (`phase-01-claude`, took over S0.4 from `gemini`): see `docs/decisions/ADR-002-p0-foundation-complete.md`. `success` token darkened for AA; open contrast follow-up in `docs/issues/001-token-contrast.md` (S2.2).*
 
 ---
 
