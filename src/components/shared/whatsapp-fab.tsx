@@ -1,0 +1,29 @@
+"use client";
+
+import { MessageCircle } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { whatsappHref } from "@/lib/whatsapp";
+
+// Questions only; hidden where it would compete with placing the order.
+const HIDDEN_ON = ["/cart", "/checkout"];
+
+export function WhatsAppFab() {
+  const pathname = usePathname();
+  const t = useTranslations();
+
+  if (HIDDEN_ON.some((path) => pathname === path || pathname.startsWith(`${path}/`))) return null;
+
+  return (
+    <a
+      href={whatsappHref(t("shell.whatsappFabMessage"))}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${t("shell.whatsappFab")} ${t("common.opensInNewTab")}`}
+      // Sits above the mobile BottomNav (min-h-14 + safe area); bottom corner on md+.
+      className="fixed right-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 inline-flex size-14 items-center justify-center rounded-full bg-whatsapp text-on-whatsapp shadow-elevated transition-opacity hover:opacity-90 md:right-6 md:bottom-6"
+    >
+      <MessageCircle aria-hidden="true" className="size-6" />
+    </a>
+  );
+}

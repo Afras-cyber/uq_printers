@@ -23,7 +23,7 @@ export function ThemeToggle() {
       type="button"
       aria-label={t("toggle")}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-text-primary transition-colors hover:bg-surface-alt"
+      className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-surface-alt text-text-primary transition-colors hover:bg-brand-soft"
     >
       {isDark ? (
         <Sun className="h-5 w-5" aria-hidden="true" />

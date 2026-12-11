@@ -53,15 +53,20 @@
     "ui": {
       "metaTitle": "UI components",
       "title": "UI components",
-      "subtitle": "Base primitives built only from design tokens. Toggle the theme to check dark mode.",
+      "subtitle": "Base primitives and shared components built only from design tokens. Use the theme toggle in the sample top bar to check dark mode.",
       "sections": {
         "buttons": "Buttons",
         "badges": "Badges",
         "chips": "Chips",
         "form": "Form",
-        "cards": "Cards",
         "skeleton": "Loading",
-        "overlays": "Dialogs, sheets & toasts"
+        "overlays": "Dialogs, sheets & toasts",
+        "shell": "Shell",
+        "status": "Shop status",
+        "services": "Service tiles",
+        "offers": "Offers",
+        "products": "Product cards",
+        "gallery": "Gallery cards"
       },
       "buttons": {
         "primary": "Order invitations",
@@ -104,10 +109,6 @@
         "searchPlaceholder": "Search by name or occasion",
         "submit": "Check"
       },
-      "cards": {
-        "title": "Invitation printing",
-        "body": "From Rs. 60 / card"
-      },
       "overlays": {
         "openDialog": "Open dialog",
         "openSheet": "Open filters sheet",
@@ -123,7 +124,95 @@
         "sheetClear": "Clear all",
         "successMessage": "Added to cart",
         "errorMessage": "Could not reach the server. Please try again."
+      },
+      "samples": {
+        "offerBadge": "20% OFF",
+        "offerTitle": "Wedding invitation sale",
+        "offerDescription": "Order any wedding card set before 15 Dec and save.",
+        "freeBadge": "FREE",
+        "freeTitle": "School term free delivery",
+        "freeDescription": "Free local delivery on school book orders this week.",
+        "openTitle": "Open now · closes 6:30 PM",
+        "openMessage": "Order in-store, online or on WhatsApp.",
+        "closedTitle": "Closed today · Poya day",
+        "closedMessage": "Opens Saturday, 8:30 AM. You can still place an order — we will process it when we open.",
+        "services": {
+          "invitations": {
+            "title": "Invitation printing",
+            "subtitle": "From Rs. 60 / card"
+          },
+          "certificates": {
+            "title": "Certificate printing",
+            "subtitle": "School & company"
+          },
+          "photocopy": {
+            "title": "Photocopying",
+            "subtitle": "B&W and colour"
+          },
+          "laminating": {
+            "title": "Laminating",
+            "subtitle": "A4, A3 & ID cards"
+          },
+          "reload": {
+            "title": "Mobile reload",
+            "subtitle": "All networks"
+          },
+          "posters": {
+            "title": "Posters & flyers",
+            "subtitle": "Custom sizes"
+          }
+        },
+        "products": {
+          "exercise": "A4 Exercise Book 80 pages",
+          "pastPaper": "Grade 10 Past Papers (printed)",
+          "pens": "Blue ballpoint pens (10 pack)"
+        },
+        "designs": {
+          "wedding": "Wedding",
+          "floral": "Floral gold foil",
+          "floralSpecs": "A5,Art card,Gold foil",
+          "ivory": "Minimal ivory",
+          "ivorySpecs": "A6,Textured paper"
+        }
       }
     }
+  },
+  "shell": {
+    "mainNav": "Main",
+    "homeLink": "Unique Printers home",
+    "cartLabel": "{count, plural, =0 {Cart, empty} one {Cart, # item} other {Cart, # items}}",
+    "sectionSwitcher": "Services or gallery",
+    "whatsappFab": "Ask a question on WhatsApp",
+    "whatsappFabMessage": "Hi Unique Printers, I have a question.",
+    "footer": {
+      "copyright": "© {year} Unique Printers · Avissawella",
+      "links": "More information",
+      "offers": "Offers",
+      "contact": "Contact",
+      "faq": "FAQ",
+      "about": "About",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "refunds": "Refunds",
+      "delivery": "Delivery"
+    }
+  },
+  "offers": {
+    "bar": "Current offer",
+    "endsIn": "Ends in",
+    "countdown": "{days}d {hours}h {minutes}m",
+    "ended": "This offer has ended.",
+    "dismiss": "Dismiss offer",
+    "countdownPending": "–d ––h ––m"
+  },
+  "catalog": {
+    "outOfStock": "Out of stock",
+    "lowStock": "Only {count} left",
+    "wasPrice": "Was",
+    "nowPrice": "Now",
+    "addToCart": "Add to cart"
+  },
+  "gallery": {
+    "trending": "Trending"
   }
 }
