@@ -37,7 +37,7 @@ Every section and step below follows one strict execution loop so code, database
 | **Directory Layout** | `src/` (`app`, `components`, `features`, `i18n`, `lib`, `messages`, `types`), `@/*` → `./src/*` | Same |
 | **Env** | `src/lib/env.ts` (zod), committed `.env.example`, secrets in `.env.local` | Same |
 | **Tests / CI** | Vitest (`vitest.config.mts`), Playwright mobile + desktop with axe, CI on `master` | Same + pgTAP |
-| **Supabase** | Not initialized yet (S1.1) | Hosted project + migrations + pgTAP |
+| **Supabase** | Hosted dev project `ahvfnoagfcbirugyjayr` via pooler URL (ADR-003); migration `20261211120000_extensions_enums` applied | Hosted project + migrations + pgTAP |
 
 ---
 
@@ -143,9 +143,10 @@ Use this table whenever multiple agents or developers work concurrently so edits
 
 **Goal:** Build the entire Postgres schema, security model, storage buckets, seed data, and pgTAP test suite locally using Supabase CLI. *(Ref: Sections 6, 6.1, 7, 8.2, 8.3, 15)*
 
-- [ ] **S1.1 – Initialize Supabase Local Stack & Base Extensions/Enums**
+- [x] **S1.1 – Initialize Supabase Local Stack & Base Extensions/Enums**
   - Run `supabase init`, configure `supabase/config.toml` (disable public sign-ups, set auth rules, `pg_cron` / `pg_net` readiness).
   - Migration 1: Extensions (`pgcrypto`, `pg_trgm`, `pgtap` in test/extensions schema) + all enums (`order_kind`, `order_status`, `payment_method`, `payment_status`, `fulfilment`, `product_kind`, `offer_kind`, `staff_role`, `offer_target_type`, `closure_kind`, `order_file_kind`, `design_event_kind`) + `updated_at` trigger helper + `order_code_seq` (`UP-1001`).
+  - *Done 2026-12-11 (`phase-01-claude`): hosted dev DB instead of local stack (ADR-003); `supabase/config.jsonc` (CLI v3) with `enable_signup: false`; pgTAP `00_extensions_enums` 19/19; types generated. `pgtap` is preinstalled on hosted. `pg_cron`/`pg_net` to be enabled when first needed (S5.1 / S12.1).*
 - [ ] **S1.2 – Catalogue, Gallery & Offers Migrations**
   - Migration 2 (Catalogue): `categories`, `products` (with `name_i18n`, `search tsvector` GIN, `stock_qty`, `low_stock_at`, book/past-paper columns), `product_images`, `services` (`config jsonb`, `name_i18n`).
   - Migration 3 (Gallery): `gallery_designs` (GIN-indexed arrays `sizes`, `papers`, `finishes`, `languages`, `colours`, `occasions`, `pinned`, `trend_score`), `design_images`, `design_events`.

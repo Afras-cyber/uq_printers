@@ -246,6 +246,9 @@ pnpm add @supabase/supabase-js @supabase/ssr zod react-hook-form @hookform/resol
 pnpm add -D supabase vitest @playwright/test prettier @types/node
 npx shadcn@latest init
 
+# This repo uses a hosted dev project instead of `supabase start` (see docs/decisions/ADR-003).
+# Put SUPABASE_DB_URL (session pooler) + API keys in .env.local, then:
+#   pnpm db:push:dry && pnpm db:push && pnpm db:test && pnpm gen:types
 supabase init                 # creates supabase/ folder
 supabase start                # starts Postgres, Auth, Storage, Realtime, Studio, Inbucket
 cp .env.example .env.local    # then paste the keys printed by `supabase status`
