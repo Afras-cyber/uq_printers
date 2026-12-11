@@ -80,7 +80,7 @@ All 27 exported PNGs and their target implementation phase:
 | Section | Phase(s) | Focus | Depends On | Status |
 | --- | --- | --- | --- | --- |
 | **Section 1** | **P0** | Foundation, Next.js 16 Alignment, Tooling & Tokens | — | `[x]` |
-| **Section 2** | **P1** | Database Schema, RLS, Storage, Seed & pgTAP | Section 1 | `[ ]` |
+| **Section 2** | **P1** | Database Schema, RLS, Storage, Seed & pgTAP | Section 1 | `[x]` |
 | **Section 3** | **P2** | Design System, Shell (`TopBar`, `BottomNav`, `OfferBar`) & Shared UI | Section 1 | `[ ]` |
 | **Section 4** | **P3, P4, P5** | Public Storefront: Home, Services, Shop & Gallery | Sections 2 & 3 | `[ ]` |
 | **Section 5** | **P6, P7, P8** | Customer Transactional Flows: Cart, Checkout, Quotes, Uploads, Reload & Tracking | Section 4 | `[ ]` |
@@ -163,11 +163,12 @@ Use this table whenever multiple agents or developers work concurrently so edits
   - Migration 10: Storage buckets (`catalog` public 2 MB, `incoming` private 20 MB per D3, `orders` private) + storage RLS policies.
   - Migration 11: Status-change guard trigger (blocks direct `orders.status` updates outside `set_order_status`), customer-counter triggers, and `get_shop_status(now)` SQL function.
   - *Done 2026-12-11 (`phase-01-claude`): migrations `20261211150000_rls_policies`, `…150100_storage`, `…150200_order_guard_counters_shop_status`; pgTAP `03_rls_storage_status_guard` 69/69 (186 total); security advisor clean; live REST probe with the publishable key: public tables readable, `orders`/`customers`/`bank_details`/`staff_profiles`/`audit_log` → 42501, `transition_order` not exposed. Decisions: helpers `is_staff()`, `staff_role_of()`, `current_staff_id()`, `has_staff_role(roles)`; anon has **no table privileges** on non-public tables and only `select` on public ones; TRUNCATE revoked from anon/authenticated; default privileges give future tables/functions no anon access (public RPCs must `grant execute` explicitly); owner-only `shop_settings` fields enforced by trigger `guard_shop_settings_owner_fields`; staff can read all staff profiles (needed for actor names) — deviation from §6 "own row"; customer spend columns are visible to all staff at the DB level — hide from `staff` role in the admin UI/RPC (S11.2). Status changes only via internal `transition_order(order, to, actor_type, actor_id, note)` (not callable by anon/authenticated); orders must be inserted as `received`; every change writes `order_events`. `get_shop_status` returns `is_open, reason, message, closes_at, next_open_at`. Storage: `catalog` (public, 2 MB, webp/jpeg/png), `incoming` + `orders` (private, 20 MB, octet-stream allowed for AI/PSD/CDR pending S7.1 magic-byte checks).*
-- [ ] **S1.5 – Seed Data, Type Generation & pgTAP Security Suite**
+- [x] **S1.5 – Seed Data, Type Generation & pgTAP Security Suite**
   - Create `supabase/seed.sql` (5 services, category tree, sample products incl. out-of-stock & low-stock, 10 gallery designs, default hours with Friday closed, sample delivery areas, 2 sample offers, `shop_settings`).
   - Run `supabase db reset` and `pnpm gen:types` → `src/types/database.ts`.
   - Write `supabase/tests/` pgTAP suite: RLS checks for `anon` vs `staff`/`manager`/`owner` on all tables, `get_shop_status` precedence (emergency > closure > Friday/hours), status transition guard.
   - **Gate & Doc Sync:** `supabase db reset && pnpm db:test && pnpm typecheck` pass; update Section 6/19 docs if any column/enum changed.
+  - *Done 2026-12-11 (`phase-01-claude`): idempotent `supabase/seed.sql` (Figma-based sample data) loaded with `pnpm db:seed`: 1 settings row (placeholder contacts), hours 08:30–18:30 Friday closed, 3 delivery areas, 5 services, 8 categories, 12 products (2 out-of-stock, 2 low-stock, 2 unlimited, 1 draft), 10 designs, 2 offers + `SCHOOL10` coupon. No bank details or Poya closures (owner enters). Gate on the hosted dev DB (no `db reset`, ADR-003): `pnpm db:test` 186/186 before and after seeding; tests clear seed-owned tables inside their rolled-back transaction so they don't depend on the seed; `pnpm typecheck`/`lint`/`test` pass; types current.*
 
 ---
 

@@ -2,6 +2,24 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
+-- Start from empty seed-owned tables (restored by the final rollback).
+delete from coupons;
+delete from offer_targets;
+delete from offers;
+delete from design_events;
+delete from design_images;
+delete from gallery_designs;
+delete from product_images;
+delete from products;
+delete from categories where parent_id is not null;
+delete from categories;
+delete from services;
+delete from opening_hours;
+delete from closures;
+delete from delivery_areas;
+delete from bank_details;
+delete from shop_settings;
+
 select plan(59);
 
 -- Tables exist
