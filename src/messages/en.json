@@ -1,0 +1,35 @@
+{
+  "common": {
+    "brand": "Unique Printers",
+    "tagline": "Printing, stationery, books & past papers in Avissawella",
+    "open": "Open",
+    "closed": "Closed",
+    "theme": {
+      "toggle": "Toggle theme",
+      "light": "Light mode",
+      "dark": "Dark mode",
+      "system": "System theme"
+    },
+    "nav": {
+      "home": "Home",
+      "services": "Services",
+      "gallery": "Gallery",
+      "shop": "Shop",
+      "track": "Track",
+      "cart": "Cart"
+    },
+    "actions": {
+      "loading": "Loading...",
+      "retry": "Try again",
+      "back": "Back",
+      "close": "Close",
+      "save": "Save"
+    }
+  },
+  "foundation": {
+    "title": "Unique Printers Foundation",
+    "subtitle": "Next.js 16 + Design Tokens + Light/Dark Theme Ready",
+    "statusCheck": "All core tokens and i18n messages loaded.",
+    "healthLink": "Check /api/health"
+  }
+}

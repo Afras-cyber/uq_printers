@@ -49,16 +49,16 @@ These concrete discrepancies were found by cross-checking `Unique Printers – T
 
 | ID | Topic | Architecture Plan Says | Figma PNG / Current Repo Shows | Recommended Resolution & Where to Fix | Status |
 | --- | --- | --- | --- | --- | --- |
-| **D1** | **BottomNav 5th Tab** | Sections 4 & 10: `Home, Services, Gallery, Shop, Track` | `Components.png` & all 27 screens: **`Home, Services, Shop, Track, Cart`** (with `Services \| Gallery` segmented switch on Services & Gallery pages) | Adopt Figma (`Home, Services, Shop, Track, Cart` + `Services \| Gallery` top toggle) and update Plan Sections 4 & 10 | `[ ]` |
-| **D2** | **TopBar Contents** | Section 10: `logo, search, theme toggle, cart` | `Components.png` & all screens: `Unique Printers` logo + **`• Open/Closed` status pill** + **theme toggle** + **cart badge** (search is on `/shop`) | Adopt Figma TopBar (`Logo`, `Open/Closed pill`, `Theme toggle`, `Cart`); update Plan Section 10 | `[ ]` |
-| **D3** | **Upload Size & Allowed Types** | Sections 6 & 9: `10 MB` max, `PDF, PNG, JPG, AI, PSD, CDR` | `Service – Invitations/Photocopy/Other`: **`PDF, JPG or PNG · up to 20 MB`**; `Service – Certificates`: **`Excel, CSV, PDF, JPG or PNG · up to 20 MB`**; `Bank transfer`: **`JPG, PNG or PDF · up to 10 MB`** | Standardize per purpose: `10 MB` for payment slips (`PDF, JPG, PNG`); `20 MB` for print/quote uploads (`PDF, JPG, PNG, AI, PSD, CDR` + `XLSX/CSV` for Certificates names list). Update Plan Sections 6 & 9 + `incoming` bucket limit (`20 MB`) | `[ ]` |
-| **D4** | **Gallery Sort & View Toggle** | Section 8.9: sort `trending`, `newest` | `Gallery – Light.png` & `Filters sheet`: sort **`Trending, Newest, Popular`**, plus **Grid/List toggle** and **"Load more designs"** button | Support `trending`, `newest`, `popular` (views/quotes), Grid/List toggle, and "Load more" (or infinite scroll with button fallback). Update Plan Section 8.9 | `[ ]` |
-| **D5** | **Reload & Quote UI Extras** | Sections 8.1, 8.7, 9 | `Mobile reload`: has **`I will visit the shop`** button; `Track order – Quote ready`: has **`Ask for changes`** button; `Invitations`: has **`Event date`** & **`Notes`** (no email field visible) | Keep `email` optional/expandable; implement `Ask for changes` (opens message box to shop) and `I will visit the shop` (creates shop-pay reload or informational flow — clarify!). Update Plan Sections 8.7, 9, 10 | `[ ]` |
-| **D6** | **Checkout New Fields vs Figma** | Sections 6.1, 8.4a, 10: `COD handling charge` line, `Free delivery` reason, `marketing_opt_in` checkbox | `Checkout – Light.png` omits COD fee line and `marketing_opt_in` checkbox (added later in spec) | Keep Figma visual style and add COD fee line (when applicable), Free delivery reason, and unticked `marketing_opt_in` checkbox cleanly. Note in Plan Section 4 | `[ ]` |
-| **D7** | **Floating WhatsApp FAB** | Section 10: "small floating WhatsApp button appears on service and product pages only" | Figma shows floating green WhatsApp FAB on **Home**, **Services**, **Gallery**, **Product detail**, **Track**, **Bank transfer** | Decide exact pages for floating FAB vs inline WhatsApp button (e.g., show on public info/service/product/track pages, hide on checkout/cart) and align Plan Section 10 | `[ ]` |
-| **D8** | **Repo Path & Package Manager** | Sections 3 & 5: `pnpm`, `src/` directory, `figma/`, `docs/architecture.md` | Currently `npm` (`package-lock.json`), root `app/`, `docs/figma/`, `docs/Unique Printers – Technical Architecture & Build Plan.md` | Convert to `pnpm-lock.yaml`, migrate `app/` → `src/app/`, keep/symlink or standardize `docs/figma/` vs `figma/`, update `.gitignore` if `docs/` should be tracked | `[ ]` |
-| **D9** | **Next.js 16.5.1 Breaking APIs** | Plan mentions `middleware.ts`, `revalidateTag(tag)`, `revalidate` exports | Next.js `16.5.1` uses `proxy.ts`, `cacheComponents: true` (`'use cache'`, `cacheLife`, `cacheTag`), 2-arg `revalidateTag`, async `cookies()`/`params` | Read `node_modules/next/dist/docs/` in Step `S0.1` and document exact Next 16 conventions in `AGENTS.md` + Architecture Plan | `[ ]` |
-| **D10** | **`tokens.json` Missing** | Section 3 & 4: `figma/tokens.json` is exported truth | `docs/figma/` has 27 PNGs only, no `tokens.json` | Generate `tokens.json` from Section 4 token table during P0 (`S0.3`) and verify against `Components.png` | `[ ]` |
+| **D1** | **BottomNav 5th Tab** | Sections 4 & 10: `Home, Services, Gallery, Shop, Track` | `Components.png` & all 27 screens: **`Home, Services, Shop, Track, Cart`** (with `Services \| Gallery` segmented switch on Services & Gallery pages) | Adopt Figma (`Home, Services, Shop, Track, Cart` + `Services \| Gallery` top toggle) and update Plan Sections 4 & 10 | `[x]` |
+| **D2** | **TopBar Contents** | Section 10: `logo, search, theme toggle, cart` | `Components.png` & all screens: `Unique Printers` logo + **`• Open/Closed` status pill** + **theme toggle** + **cart badge** (search is on `/shop`) | Adopt Figma TopBar (`Logo`, `Open/Closed pill`, `Theme toggle`, `Cart`); update Plan Section 10 | `[x]` |
+| **D3** | **Upload Size & Allowed Types** | Sections 6 & 9: `10 MB` max, `PDF, PNG, JPG, AI, PSD, CDR` | `Service – Invitations/Photocopy/Other`: **`PDF, JPG or PNG · up to 20 MB`**; `Service – Certificates`: **`Excel, CSV, PDF, JPG or PNG · up to 20 MB`**; `Bank transfer`: **`JPG, PNG or PDF · up to 10 MB`** | Standardize per purpose: `10 MB` for payment slips (`PDF, JPG, PNG`); `20 MB` for print/quote uploads (`PDF, JPG, PNG, AI, PSD, CDR` + `XLSX/CSV` for Certificates names list). Update Plan Sections 6 & 9 + `incoming` bucket limit (`20 MB`) | `[x]` |
+| **D4** | **Gallery Sort & View Toggle** | Section 8.9: sort `trending`, `newest` | `Gallery – Light.png` & `Filters sheet`: sort **`Trending, Newest, Popular`**, plus **Grid/List toggle** and **"Load more designs"** button | Support `trending`, `newest`, `popular` (views/quotes), Grid/List toggle, and "Load more" (or infinite scroll with button fallback). Update Plan Section 8.9 | `[x]` |
+| **D5** | **Reload & Quote UI Extras** | Sections 8.1, 8.7, 9 | `Mobile reload`: has **`I will visit the shop`** button; `Track order – Quote ready`: has **`Ask for changes`** button; `Invitations`: has **`Event date`** & **`Notes`** (no email field visible) | Keep `email` optional/expandable; implement `Ask for changes` (opens message box to shop) and `I will visit the shop` (creates shop-pay reload or informational flow — clarify!). Update Plan Sections 8.7, 9, 10 | `[x]` |
+| **D6** | **Checkout New Fields vs Figma** | Sections 6.1, 8.4a, 10: `COD handling charge` line, `Free delivery` reason, `marketing_opt_in` checkbox | `Checkout – Light.png` omits COD fee line and `marketing_opt_in` checkbox (added later in spec) | Keep Figma visual style and add COD fee line (when applicable), Free delivery reason, and unticked `marketing_opt_in` checkbox cleanly. Note in Plan Section 4 | `[x]` |
+| **D7** | **Floating WhatsApp FAB** | Section 10: "small floating WhatsApp button appears on service and product pages only" | Figma shows floating green WhatsApp FAB on **Home**, **Services**, **Gallery**, **Product detail**, **Track**, **Bank transfer** | Decide exact pages for floating FAB vs inline WhatsApp button (e.g., show on public info/service/product/track pages, hide on checkout/cart) and align Plan Section 10 | `[x]` |
+| **D8** | **Repo Path & Package Manager** | Sections 3 & 5: `pnpm`, `src/` directory, `figma/`, `docs/architecture.md` | Currently `npm` (`package-lock.json`), root `app/`, `docs/figma/`, `docs/Unique Printers – Technical Architecture & Build Plan.md` | Convert to `pnpm-lock.yaml`, migrate `app/` → `src/app/`, keep/symlink or standardize `docs/figma/` vs `figma/`, update `.gitignore` if `docs/` should be tracked | `[x]` |
+| **D9** | **Next.js 16.5.1 Breaking APIs** | Plan mentions `middleware.ts`, `revalidateTag(tag)`, `revalidate` exports | Next.js `16.5.1` uses `proxy.ts`, `cacheComponents: true` (`'use cache'`, `cacheLife`, `cacheTag`), 2-arg `revalidateTag`, async `cookies()`/`params` | Read `node_modules/next/dist/docs/` in Step `S0.1` and document exact Next 16 conventions in `AGENTS.md` + Architecture Plan | `[x]` |
+| **D10** | **`tokens.json` Missing** | Section 3 & 4: `figma/tokens.json` is exported truth | `docs/figma/` has 27 PNGs only, no `tokens.json` | Generate `tokens.json` from Section 4 token table during P0 (`S0.3`) and verify against `Components.png` | `[x]` |
 
 ---
 
@@ -98,7 +98,7 @@ Use this table whenever multiple agents or developers work concurrently so edits
 ### Active Multi-Agent Claims
 | Step ID | Agent / Owner | Branch / Workspace | Owned Paths (Exclusive) | Claimed At | Status |
 | --- | --- | --- | --- | --- | --- |
-| *(none)* | — | — | — | — | — |
+| `S0.4` | `main-agent` | `gemini` | `.env.example`, `src/`, `docs/figma/tokens.json` | 2026-12-11 | `[-]` |
 
 ### Parallel-Safe Rules
 1. **Claim before coding:** Mark your step `[-]` below and add a row above with your exclusive paths before editing files.
@@ -115,20 +115,20 @@ Use this table whenever multiple agents or developers work concurrently so edits
 
 **Goal:** Align the existing Next.js `16.5.1` scaffold with the architecture, resolve P0 document discrepancies, install core dependencies, and get a clean, tested, dark/light-capable shell running locally.
 
-- [ ] **S0.1 – Audit Next.js 16.5.1 Docs & Resolve Repo/Doc Discrepancies**
+- [x] **S0.1 – Audit Next.js 16.5.1 Docs & Resolve Repo/Doc Discrepancies**
   - Read `node_modules/next/dist/docs/` for `proxy.ts`, `cacheComponents`, `'use cache'`, `revalidateTag`, and async Request APIs.
   - Confirm decisions for **D1–D10** with the project owner and update `docs/Unique Printers – Technical Architecture & Build Plan.md` + `.gitignore` (track `docs/` if desired, or keep canonical `docs/architecture.md`).
   - Create `docs/decisions/` folder with `ADR-001-nextjs16-and-figma-reconciliation.md`.
-- [ ] **S0.2 – Normalize Repo Structure & Package Manager (`pnpm` + `src/`)**
+- [x] **S0.2 – Normalize Repo Structure & Package Manager (`pnpm` + `src/`)**
   - Remove `package-lock.json`, generate `pnpm-lock.yaml`, pin versions.
   - Move `app/` → `src/app/` and update `tsconfig.json` (`@/*` → `./src/*`, verify `strict: true`).
   - Create empty feature/lib scaffolding from Section 3 (`src/features/`, `src/components/shared/`, `src/lib/`, `src/messages/en.json`, `src/types/`).
   - Update `AGENTS.md`: **preserve** `nextjs-agent-rules` & `nextjs-agent-upgrade` blocks, append Unique Printers rules from Plan Section 18.
-- [ ] **S0.3 – Install Core Dependencies & Configure Tooling**
+- [x] **S0.3 – Install Core Dependencies & Configure Tooling**
   - Install runtime packages: `@supabase/supabase-js`, `@supabase/ssr`, `zod`, `react-hook-form`, `@hookform/resolvers`, `@tanstack/react-query`, `@tanstack/react-table`, `zustand`, `nuqs`, `next-intl`, `next-themes`, `sonner`, `date-fns`, `date-fns-tz`, `libphonenumber-js`, `lucide-react`, `server-only`.
   - Install dev packages: `supabase`, `vitest`, `@testing-library/react`, `@playwright/test`, `prettier`, `@types/node`, `@axe-core/playwright`.
   - Initialize `shadcn/ui`, configure ESLint (`eslint-plugin-jsx-a11y`), Prettier, `vitest.config.ts`, `playwright.config.ts` (mobile `390x844` + desktop `1440x900`), and `package.json` scripts (`typecheck`, `test`, `test:e2e`, `db:*`, `gen:types`).
-- [ ] **S0.4 – Environment Validation, Design Tokens, Fonts & Theme Plumbing**
+- [-] **S0.4 – Environment Validation, Design Tokens, Fonts & Theme Plumbing**
   - Create `.env.example` and `src/lib/env.ts` (zod-validated env vars; never read `process.env` elsewhere).
   - Create `docs/figma/tokens.json` from Section 4 tokens.
   - Replace default Geist/CSS in `src/app/layout.tsx` & `src/app/globals.css` with `Inter` (`next/font/google`, weights 400/500/600/700, `display: swap`), `:root` + `.dark` CSS variables, `@theme` mappings, and `next-themes` provider.

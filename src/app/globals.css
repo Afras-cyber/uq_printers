@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-page: #fffbf5;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f7efe3;
+  --text-primary: #121212;
+  --text-secondary: #6b6257;
+  --border: #e9dfd0;
+  --brand: #9a652f;
+  --brand-soft: #f3e7d8;
+  --accent: #7a4b1e;
+  --on-brand: #fffbf5;
+  --on-accent: #fffbf5;
+  --success: #12805c;
+  --success-soft: #e2f3e8;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e4;
+  --warning: #8a5a00;
+  --warning-soft: #fff0d1;
+  --whatsapp: #128c47;
+  --on-whatsapp: #ffffff;
+  --offer-bg: #121212;
+  --offer-text: #fffbf5;
+  --offer-badge: #e0b070;
+  --on-offer-badge: #121212;
+  --shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.dark {
+  --bg-page: #121212;
+  --bg-surface: #1c1a17;
+  --bg-surface-alt: #26221d;
+  --text-primary: #fffbf5;
+  --text-secondary: #b7ab9b;
+  --border: #3a332b;
+  --brand: #d9a56a;
+  --brand-soft: #3a2c1c;
+  --accent: #e0b070;
+  --on-brand: #121212;
+  --on-accent: #121212;
+  --success: #5bd39a;
+  --success-soft: #14352a;
+  --danger: #ff8a7a;
+  --danger-soft: #3d1f1b;
+  --warning: #ffd36b;
+  --warning-soft: #3a2e12;
+  --whatsapp: #3ddc84;
+  --on-whatsapp: #06210f;
+  --offer-bg: #2a241c;
+  --offer-text: #fffbf5;
+  --offer-badge: #e0b070;
+  --on-offer-badge: #121212;
+  --shadow-elevated: 0 0 0 1px var(--border);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-surface-alt: var(--bg-surface-alt);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-on-brand: var(--on-brand);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-whatsapp: var(--whatsapp);
+  --color-on-whatsapp: var(--on-whatsapp);
+  --color-offer-bg: var(--offer-bg);
+  --color-offer-text: var(--offer-text);
+  --color-offer-badge: var(--offer-badge);
+  --color-on-offer-badge: var(--on-offer-badge);
+
+  --shadow-elevated: var(--shadow-elevated);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    touch-action: manipulation;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
