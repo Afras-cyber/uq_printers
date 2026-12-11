@@ -3,6 +3,82 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      audit_log: {
+        Row: {
+          action: string;
+          actor: string | null;
+          actor_label: string;
+          created_at: string;
+          diff: NonNullable<Json>;
+          id: string;
+          row_id: string | null;
+          table_name: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          action: string;
+          actor?: string | null;
+          actor_label?: string;
+          created_at?: string;
+          diff?: NonNullable<Json>;
+          id?: string;
+          row_id?: string | null;
+          table_name?: string | null;
+        };
+        Update: {
+          action?: string;
+          actor?: string | null;
+          actor_label?: string;
+          created_at?: string;
+          diff?: NonNullable<Json>;
+          id?: string;
+          row_id?: string | null;
+          table_name?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "audit_log_actor_fkey";
+            columns: ["actor"];
+            isOneToOne: false;
+            referencedRelation: "staff_profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      bank_details: {
+        Row: {
+          account_name: string;
+          account_number: string;
+          bank_name: string;
+          branch: string | null;
+          created_at: string;
+          id: string;
+          singleton: boolean;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          account_name: string;
+          account_number: string;
+          bank_name: string;
+          branch?: string | null;
+          created_at?: string;
+          id?: string;
+          singleton?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          account_name?: string;
+          account_number?: string;
+          bank_name?: string;
+          branch?: string | null;
+          created_at?: string;
+          id?: string;
+          singleton?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       categories: {
         Row: {
           created_at: string;
@@ -51,6 +127,34 @@ export type Database = {
           },
         ];
       };
+      closures: {
+        Row: {
+          created_at: string;
+          date: string;
+          id: string;
+          kind: Database["public"]["Enums"]["closure_kind"];
+          reason: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          date: string;
+          id?: string;
+          kind?: Database["public"]["Enums"]["closure_kind"];
+          reason: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          date?: string;
+          id?: string;
+          kind?: Database["public"]["Enums"]["closure_kind"];
+          reason?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       coupon_redemptions: {
         Row: {
           coupon_id: string;
@@ -80,6 +184,13 @@ export type Database = {
             columns: ["coupon_id"];
             isOneToOne: false;
             referencedRelation: "coupons";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "coupon_redemptions_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: false;
+            referencedRelation: "orders";
             referencedColumns: ["id"];
           },
         ];
@@ -128,6 +239,156 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      customer_notes: {
+        Row: {
+          body: string;
+          created_at: string;
+          customer_id: string;
+          id: string;
+          staff_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          created_at?: string;
+          customer_id: string;
+          id?: string;
+          staff_id?: string | null;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          customer_id?: string;
+          id?: string;
+          staff_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "customer_notes_customer_id_fkey";
+            columns: ["customer_id"];
+            isOneToOne: false;
+            referencedRelation: "customers";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "customer_notes_staff_id_fkey";
+            columns: ["staff_id"];
+            isOneToOne: false;
+            referencedRelation: "staff_profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      customers: {
+        Row: {
+          anonymized_at: string | null;
+          blocked_reason: string | null;
+          cancelled_orders_count: number;
+          completed_orders_count: number;
+          created_at: string;
+          email: string | null;
+          first_order_at: string | null;
+          id: string;
+          is_blocked: boolean;
+          largest_order_cents: number;
+          last_order_at: string | null;
+          lifetime_spend_cents: number;
+          marketing_opt_in: boolean;
+          name: string | null;
+          orders_count: number;
+          phone_e164: string;
+          tags: string[];
+          updated_at: string;
+          whatsapp_phone: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          anonymized_at?: string | null;
+          blocked_reason?: string | null;
+          cancelled_orders_count?: number;
+          completed_orders_count?: number;
+          created_at?: string;
+          email?: string | null;
+          first_order_at?: string | null;
+          id?: string;
+          is_blocked?: boolean;
+          largest_order_cents?: number;
+          last_order_at?: string | null;
+          lifetime_spend_cents?: number;
+          marketing_opt_in?: boolean;
+          name?: string | null;
+          orders_count?: number;
+          phone_e164: string;
+          tags?: string[];
+          updated_at?: string;
+          whatsapp_phone?: string | null;
+        };
+        Update: {
+          anonymized_at?: string | null;
+          blocked_reason?: string | null;
+          cancelled_orders_count?: number;
+          completed_orders_count?: number;
+          created_at?: string;
+          email?: string | null;
+          first_order_at?: string | null;
+          id?: string;
+          is_blocked?: boolean;
+          largest_order_cents?: number;
+          last_order_at?: string | null;
+          lifetime_spend_cents?: number;
+          marketing_opt_in?: boolean;
+          name?: string | null;
+          orders_count?: number;
+          phone_e164?: string;
+          tags?: string[];
+          updated_at?: string;
+          whatsapp_phone?: string | null;
+        };
+        Relationships: [];
+      };
+      delivery_areas: {
+        Row: {
+          cod_allowed: boolean;
+          cod_fee_cents: number | null;
+          created_at: string;
+          fee_cents: number;
+          free_delivery_eligible: boolean;
+          id: string;
+          is_active: boolean;
+          local_delivery: boolean;
+          name: string;
+          sort: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          cod_allowed?: boolean;
+          cod_fee_cents?: number | null;
+          created_at?: string;
+          fee_cents?: number;
+          free_delivery_eligible?: boolean;
+          id?: string;
+          is_active?: boolean;
+          local_delivery?: boolean;
+          name: string;
+          sort?: number;
+          updated_at?: string;
+        };
+        Update: {
+          cod_allowed?: boolean;
+          cod_fee_cents?: number | null;
+          created_at?: string;
+          fee_cents?: number;
+          free_delivery_eligible?: boolean;
+          id?: string;
+          is_active?: boolean;
+          local_delivery?: boolean;
+          name?: string;
+          sort?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
       };
       design_events: {
         Row: {
@@ -279,6 +540,82 @@ export type Database = {
           },
         ];
       };
+      idempotency_keys: {
+        Row: {
+          created_at: string;
+          key: string;
+          response: Json | null;
+          scope: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          key: string;
+          response?: Json | null;
+          scope: string;
+        };
+        Update: {
+          created_at?: string;
+          key?: string;
+          response?: Json | null;
+          scope?: string;
+        };
+        Relationships: [];
+      };
+      notification_outbox: {
+        Row: {
+          attempts: number;
+          channel: string;
+          created_at: string;
+          id: string;
+          last_error: string | null;
+          next_attempt_at: string;
+          order_id: string | null;
+          payload: NonNullable<Json>;
+          sent_at: string | null;
+          status: string;
+          template: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          attempts?: number;
+          channel?: string;
+          created_at?: string;
+          id?: string;
+          last_error?: string | null;
+          next_attempt_at?: string;
+          order_id?: string | null;
+          payload?: NonNullable<Json>;
+          sent_at?: string | null;
+          status?: string;
+          template: string;
+          updated_at?: string;
+        };
+        Update: {
+          attempts?: number;
+          channel?: string;
+          created_at?: string;
+          id?: string;
+          last_error?: string | null;
+          next_attempt_at?: string;
+          order_id?: string | null;
+          payload?: NonNullable<Json>;
+          sent_at?: string | null;
+          status?: string;
+          template?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "notification_outbox_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: false;
+            referencedRelation: "orders";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       offer_targets: {
         Row: {
           created_at: string;
@@ -369,6 +706,438 @@ export type Database = {
           value?: number;
         };
         Relationships: [];
+      };
+      opening_hours: {
+        Row: {
+          closes: string | null;
+          created_at: string;
+          id: string;
+          is_closed: boolean;
+          opens: string | null;
+          updated_at: string;
+          weekday: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          closes?: string | null;
+          created_at?: string;
+          id?: string;
+          is_closed?: boolean;
+          opens?: string | null;
+          updated_at?: string;
+          weekday: number;
+        };
+        Update: {
+          closes?: string | null;
+          created_at?: string;
+          id?: string;
+          is_closed?: boolean;
+          opens?: string | null;
+          updated_at?: string;
+          weekday?: number;
+        };
+        Relationships: [];
+      };
+      order_events: {
+        Row: {
+          actor_id: string | null;
+          actor_type: string;
+          created_at: string;
+          from_status: Database["public"]["Enums"]["order_status"] | null;
+          id: string;
+          note: string | null;
+          order_id: string;
+          to_status: Database["public"]["Enums"]["order_status"];
+        };
+        ComputedFields: never;
+        Insert: {
+          actor_id?: string | null;
+          actor_type: string;
+          created_at?: string;
+          from_status?: Database["public"]["Enums"]["order_status"] | null;
+          id?: string;
+          note?: string | null;
+          order_id: string;
+          to_status: Database["public"]["Enums"]["order_status"];
+        };
+        Update: {
+          actor_id?: string | null;
+          actor_type?: string;
+          created_at?: string;
+          from_status?: Database["public"]["Enums"]["order_status"] | null;
+          id?: string;
+          note?: string | null;
+          order_id?: string;
+          to_status?: Database["public"]["Enums"]["order_status"];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "order_events_actor_id_fkey";
+            columns: ["actor_id"];
+            isOneToOne: false;
+            referencedRelation: "staff_profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "order_events_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: false;
+            referencedRelation: "orders";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      order_files: {
+        Row: {
+          created_at: string;
+          id: string;
+          kind: Database["public"]["Enums"]["order_file_kind"];
+          mime: string;
+          order_id: string;
+          original_name: string | null;
+          path: string;
+          size: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          kind: Database["public"]["Enums"]["order_file_kind"];
+          mime: string;
+          order_id: string;
+          original_name?: string | null;
+          path: string;
+          size: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          kind?: Database["public"]["Enums"]["order_file_kind"];
+          mime?: string;
+          order_id?: string;
+          original_name?: string | null;
+          path?: string;
+          size?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "order_files_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: false;
+            referencedRelation: "orders";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      order_items: {
+        Row: {
+          created_at: string;
+          id: string;
+          line_total_cents: number;
+          name: string;
+          order_id: string;
+          product_id: string | null;
+          qty: number;
+          unit_price_cents: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          line_total_cents: number;
+          name: string;
+          order_id: string;
+          product_id?: string | null;
+          qty: number;
+          unit_price_cents: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          line_total_cents?: number;
+          name?: string;
+          order_id?: string;
+          product_id?: string | null;
+          qty?: number;
+          unit_price_cents?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: false;
+            referencedRelation: "orders";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      order_messages: {
+        Row: {
+          body: string;
+          created_at: string;
+          from_staff: boolean;
+          id: string;
+          order_id: string;
+          staff_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          created_at?: string;
+          from_staff?: boolean;
+          id?: string;
+          order_id: string;
+          staff_id?: string | null;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          from_staff?: boolean;
+          id?: string;
+          order_id?: string;
+          staff_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "order_messages_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: false;
+            referencedRelation: "orders";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "order_messages_staff_id_fkey";
+            columns: ["staff_id"];
+            isOneToOne: false;
+            referencedRelation: "staff_profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      order_transitions: {
+        Row: {
+          allowed_roles: Database["public"]["Enums"]["staff_role"][];
+          customer_allowed: boolean;
+          from_status: Database["public"]["Enums"]["order_status"];
+          kind: Database["public"]["Enums"]["order_kind"];
+          system_allowed: boolean;
+          to_status: Database["public"]["Enums"]["order_status"];
+        };
+        ComputedFields: never;
+        Insert: {
+          allowed_roles?: Database["public"]["Enums"]["staff_role"][];
+          customer_allowed?: boolean;
+          from_status: Database["public"]["Enums"]["order_status"];
+          kind: Database["public"]["Enums"]["order_kind"];
+          system_allowed?: boolean;
+          to_status: Database["public"]["Enums"]["order_status"];
+        };
+        Update: {
+          allowed_roles?: Database["public"]["Enums"]["staff_role"][];
+          customer_allowed?: boolean;
+          from_status?: Database["public"]["Enums"]["order_status"];
+          kind?: Database["public"]["Enums"]["order_kind"];
+          system_allowed?: boolean;
+          to_status?: Database["public"]["Enums"]["order_status"];
+        };
+        Relationships: [];
+      };
+      orders: {
+        Row: {
+          address: Json | null;
+          cod_fee_cents: number;
+          code: string;
+          coupon_id: string | null;
+          courier_name: string | null;
+          created_at: string;
+          customer_id: string | null;
+          delivery_area_id: string | null;
+          delivery_fee_cents: number;
+          delivery_fee_pending: boolean;
+          discount_cents: number;
+          email: string | null;
+          expires_at: string | null;
+          fee_note: string | null;
+          fulfilment: Database["public"]["Enums"]["fulfilment"] | null;
+          id: string;
+          idempotency_key: string | null;
+          kind: Database["public"]["Enums"]["order_kind"];
+          name: string;
+          notes: string | null;
+          payment_method: Database["public"]["Enums"]["payment_method"] | null;
+          phone: string;
+          placed_at: string;
+          pricing_snapshot: NonNullable<Json>;
+          reload_phone: string | null;
+          reload_provider: string | null;
+          status: Database["public"]["Enums"]["order_status"];
+          subtotal_cents: number;
+          total_cents: number;
+          tracking_number: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          address?: Json | null;
+          cod_fee_cents?: number;
+          code?: string;
+          coupon_id?: string | null;
+          courier_name?: string | null;
+          created_at?: string;
+          customer_id?: string | null;
+          delivery_area_id?: string | null;
+          delivery_fee_cents?: number;
+          delivery_fee_pending?: boolean;
+          discount_cents?: number;
+          email?: string | null;
+          expires_at?: string | null;
+          fee_note?: string | null;
+          fulfilment?: Database["public"]["Enums"]["fulfilment"] | null;
+          id?: string;
+          idempotency_key?: string | null;
+          kind: Database["public"]["Enums"]["order_kind"];
+          name: string;
+          notes?: string | null;
+          payment_method?: Database["public"]["Enums"]["payment_method"] | null;
+          phone: string;
+          placed_at?: string;
+          pricing_snapshot?: NonNullable<Json>;
+          reload_phone?: string | null;
+          reload_provider?: string | null;
+          status?: Database["public"]["Enums"]["order_status"];
+          subtotal_cents?: number;
+          total_cents?: number;
+          tracking_number?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          address?: Json | null;
+          cod_fee_cents?: number;
+          code?: string;
+          coupon_id?: string | null;
+          courier_name?: string | null;
+          created_at?: string;
+          customer_id?: string | null;
+          delivery_area_id?: string | null;
+          delivery_fee_cents?: number;
+          delivery_fee_pending?: boolean;
+          discount_cents?: number;
+          email?: string | null;
+          expires_at?: string | null;
+          fee_note?: string | null;
+          fulfilment?: Database["public"]["Enums"]["fulfilment"] | null;
+          id?: string;
+          idempotency_key?: string | null;
+          kind?: Database["public"]["Enums"]["order_kind"];
+          name?: string;
+          notes?: string | null;
+          payment_method?: Database["public"]["Enums"]["payment_method"] | null;
+          phone?: string;
+          placed_at?: string;
+          pricing_snapshot?: NonNullable<Json>;
+          reload_phone?: string | null;
+          reload_provider?: string | null;
+          status?: Database["public"]["Enums"]["order_status"];
+          subtotal_cents?: number;
+          total_cents?: number;
+          tracking_number?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "orders_coupon_id_fkey";
+            columns: ["coupon_id"];
+            isOneToOne: false;
+            referencedRelation: "coupons";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "orders_customer_id_fkey";
+            columns: ["customer_id"];
+            isOneToOne: false;
+            referencedRelation: "customers";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "orders_delivery_area_id_fkey";
+            columns: ["delivery_area_id"];
+            isOneToOne: false;
+            referencedRelation: "delivery_areas";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      payments: {
+        Row: {
+          amount_cents: number;
+          created_at: string;
+          id: string;
+          method: Database["public"]["Enums"]["payment_method"];
+          order_id: string;
+          reject_reason: string | null;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          slip_file_id: string | null;
+          status: Database["public"]["Enums"]["payment_status"];
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_cents: number;
+          created_at?: string;
+          id?: string;
+          method: Database["public"]["Enums"]["payment_method"];
+          order_id: string;
+          reject_reason?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          slip_file_id?: string | null;
+          status?: Database["public"]["Enums"]["payment_status"];
+          updated_at?: string;
+        };
+        Update: {
+          amount_cents?: number;
+          created_at?: string;
+          id?: string;
+          method?: Database["public"]["Enums"]["payment_method"];
+          order_id?: string;
+          reject_reason?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          slip_file_id?: string | null;
+          status?: Database["public"]["Enums"]["payment_status"];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "payments_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: false;
+            referencedRelation: "orders";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "payments_reviewed_by_fkey";
+            columns: ["reviewed_by"];
+            isOneToOne: false;
+            referencedRelation: "staff_profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "payments_slip_file_id_fkey";
+            columns: ["slip_file_id"];
+            isOneToOne: false;
+            referencedRelation: "order_files";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       product_images: {
         Row: {
@@ -484,6 +1253,126 @@ export type Database = {
           },
         ];
       };
+      quote_lines: {
+        Row: {
+          amount_cents: number;
+          created_at: string;
+          id: string;
+          label: string;
+          quote_id: string;
+          sort: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_cents: number;
+          created_at?: string;
+          id?: string;
+          label: string;
+          quote_id: string;
+          sort?: number;
+        };
+        Update: {
+          amount_cents?: number;
+          created_at?: string;
+          id?: string;
+          label?: string;
+          quote_id?: string;
+          sort?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "quote_lines_quote_id_fkey";
+            columns: ["quote_id"];
+            isOneToOne: false;
+            referencedRelation: "quotes";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      quotes: {
+        Row: {
+          accepted_at: string | null;
+          created_at: string;
+          design_id: string | null;
+          id: string;
+          order_id: string;
+          sent_at: string | null;
+          service_slug: string;
+          spec: NonNullable<Json>;
+          status: string;
+          updated_at: string;
+          valid_until: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          accepted_at?: string | null;
+          created_at?: string;
+          design_id?: string | null;
+          id?: string;
+          order_id: string;
+          sent_at?: string | null;
+          service_slug: string;
+          spec?: NonNullable<Json>;
+          status?: string;
+          updated_at?: string;
+          valid_until?: string | null;
+        };
+        Update: {
+          accepted_at?: string | null;
+          created_at?: string;
+          design_id?: string | null;
+          id?: string;
+          order_id?: string;
+          sent_at?: string | null;
+          service_slug?: string;
+          spec?: NonNullable<Json>;
+          status?: string;
+          updated_at?: string;
+          valid_until?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "quotes_design_id_fkey";
+            columns: ["design_id"];
+            isOneToOne: false;
+            referencedRelation: "gallery_designs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "quotes_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: true;
+            referencedRelation: "orders";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "quotes_service_slug_fkey";
+            columns: ["service_slug"];
+            isOneToOne: false;
+            referencedRelation: "services";
+            referencedColumns: ["slug"];
+          },
+        ];
+      };
+      rate_limits: {
+        Row: {
+          count: number;
+          key: string;
+          window_start: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          count?: number;
+          key: string;
+          window_start: string;
+        };
+        Update: {
+          count?: number;
+          key?: string;
+          window_start?: string;
+        };
+        Relationships: [];
+      };
       services: {
         Row: {
           config: NonNullable<Json>;
@@ -524,6 +1413,131 @@ export type Database = {
           summary?: string | null;
           summary_i18n?: NonNullable<Json>;
           updated_at?: string;
+        };
+        Relationships: [];
+      };
+      shop_settings: {
+        Row: {
+          address: string | null;
+          cod_fee_cents: number;
+          cod_fee_enabled: boolean;
+          cod_fee_waive_above_cents: number | null;
+          cod_fee_waived_with_free_delivery: boolean;
+          courier_fee_hint: string | null;
+          created_at: string;
+          customer_retention_years: number;
+          email: string | null;
+          emergency_closed: boolean;
+          emergency_message: string | null;
+          free_delivery_banner: string | null;
+          free_delivery_enabled: boolean;
+          free_delivery_ends_at: string | null;
+          free_delivery_fulfilment: Database["public"]["Enums"]["fulfilment"][];
+          free_delivery_min_subtotal_cents: number | null;
+          free_delivery_starts_at: string | null;
+          id: string;
+          phone: string | null;
+          quote_valid_days: number;
+          reload_max_cents: number;
+          reload_min_cents: number;
+          reload_providers: string[];
+          shop_name: string;
+          singleton: boolean;
+          unpaid_expiry_days: number;
+          updated_at: string;
+          whatsapp_number: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          address?: string | null;
+          cod_fee_cents?: number;
+          cod_fee_enabled?: boolean;
+          cod_fee_waive_above_cents?: number | null;
+          cod_fee_waived_with_free_delivery?: boolean;
+          courier_fee_hint?: string | null;
+          created_at?: string;
+          customer_retention_years?: number;
+          email?: string | null;
+          emergency_closed?: boolean;
+          emergency_message?: string | null;
+          free_delivery_banner?: string | null;
+          free_delivery_enabled?: boolean;
+          free_delivery_ends_at?: string | null;
+          free_delivery_fulfilment?: Database["public"]["Enums"]["fulfilment"][];
+          free_delivery_min_subtotal_cents?: number | null;
+          free_delivery_starts_at?: string | null;
+          id?: string;
+          phone?: string | null;
+          quote_valid_days?: number;
+          reload_max_cents?: number;
+          reload_min_cents?: number;
+          reload_providers?: string[];
+          shop_name?: string;
+          singleton?: boolean;
+          unpaid_expiry_days?: number;
+          updated_at?: string;
+          whatsapp_number?: string | null;
+        };
+        Update: {
+          address?: string | null;
+          cod_fee_cents?: number;
+          cod_fee_enabled?: boolean;
+          cod_fee_waive_above_cents?: number | null;
+          cod_fee_waived_with_free_delivery?: boolean;
+          courier_fee_hint?: string | null;
+          created_at?: string;
+          customer_retention_years?: number;
+          email?: string | null;
+          emergency_closed?: boolean;
+          emergency_message?: string | null;
+          free_delivery_banner?: string | null;
+          free_delivery_enabled?: boolean;
+          free_delivery_ends_at?: string | null;
+          free_delivery_fulfilment?: Database["public"]["Enums"]["fulfilment"][];
+          free_delivery_min_subtotal_cents?: number | null;
+          free_delivery_starts_at?: string | null;
+          id?: string;
+          phone?: string | null;
+          quote_valid_days?: number;
+          reload_max_cents?: number;
+          reload_min_cents?: number;
+          reload_providers?: string[];
+          shop_name?: string;
+          singleton?: boolean;
+          unpaid_expiry_days?: number;
+          updated_at?: string;
+          whatsapp_number?: string | null;
+        };
+        Relationships: [];
+      };
+      staff_profiles: {
+        Row: {
+          created_at: string;
+          id: string;
+          is_active: boolean;
+          name: string;
+          role: Database["public"]["Enums"]["staff_role"];
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          name: string;
+          role?: Database["public"]["Enums"]["staff_role"];
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          name?: string;
+          role?: Database["public"]["Enums"]["staff_role"];
+          updated_at?: string;
+          user_id?: string;
         };
         Relationships: [];
       };

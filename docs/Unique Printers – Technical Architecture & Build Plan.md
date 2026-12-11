@@ -337,7 +337,8 @@ create type staff_role      as enum ('owner','manager','staff');
 |  | `offer_targets` | `offer_id`, `target_type` (`all`, `category`, `product`, `service`), `target_id` |
 |  | `coupons` | `code` (unique, upper case), `offer_id`, `max_uses`, `used_count`, `per_phone_limit`, `is_active` |
 |  | `coupon_redemptions` | `coupon_id`, `order_id`, `phone` |
-| Settings | `shop_settings` | Single row: shop name, phone, address, `courier_fee_hint`, `emergency_closed bool`, `emergency_message`, bank details, WhatsApp number |
+| Settings | `shop_settings` | Single row: shop name, phone, address, `courier_fee_hint`, `emergency_closed bool`, `emergency_message`, WhatsApp number, reload providers and limits, quote validity / unpaid expiry / retention periods |
+|  | `bank_details` | Single row, staff only: `bank_name`, `branch`, `account_name`, `account_number` |
 |  | `opening_hours` | `weekday 0..6`, `opens`, `closes`, `is_closed` (Friday defaults to closed) |
 |  | `closures` | `date`, `reason`, `kind` (`poya`, `holiday`, `other`). Entered by admin |
 |  | `delivery_areas` | `name`, `cod_allowed bool`, `local_delivery bool`, `fee_cents`. Avissawella and nearby areas have `cod_allowed = true` |
@@ -410,7 +411,8 @@ Enable RLS on every table, then add only the policies below. A table with no mat
 | categories, products, product\_images, services, gallery\_designs, design\_images | `select` where published / active | full access; delete only for `owner` and `manager` |
 | offers, offer\_targets | `select` where active and inside the date window | full access |
 | coupons, coupon\_redemptions | none (validated inside `place_order`) | full access |
-| shop\_settings, opening\_hours, closures, delivery\_areas | `select` (bank details are in a separate private view for staff only) | `update` for `owner` and `manager` |
+| shop\_settings, opening\_hours, closures, delivery\_areas | `select` (bank details are in the separate staff-only `bank_details` table) | `update` for `owner` and `manager` |
+| bank\_details | none (shown to customers only through server-side RPCs) | `select` for staff; `update` for `owner` only |
 | orders, order\_items, quotes, quote\_lines, payments, order\_files, order\_events, order\_messages | **none** | `select` and status updates through RPC only; direct `update` of `status` is blocked by trigger |
 | staff\_profiles | none | `select` own row; full access for `owner` |
 | audit\_log, rate\_limits, idempotency\_keys, notification\_outbox | none | `select` on audit\_log for `owner` and `manager` |
