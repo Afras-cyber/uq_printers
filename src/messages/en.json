@@ -31,5 +31,17 @@
     "subtitle": "Next.js 16 + Design Tokens + Light/Dark Theme Ready",
     "statusCheck": "All core tokens and i18n messages loaded.",
     "healthLink": "Check /api/health"
+  },
+  "errors": {
+    "validation": "Please check the highlighted fields.",
+    "rate_limited": "Too many attempts. Please wait a few minutes and try again.",
+    "bot_check": "We could not verify you are human. Please try again.",
+    "closed": "The shop is closed right now. Your order will be handled on the next working day.",
+    "out_of_stock": "Some items are no longer in stock. Please review your cart.",
+    "invalid_coupon": "This coupon code is not valid.",
+    "not_found": "We could not find that order. Check the phone number and order ID.",
+    "forbidden": "You do not have access to this.",
+    "conflict": "This was already submitted or changed. Please refresh and try again.",
+    "server": "Something went wrong on our side. Please try again."
   }
 }

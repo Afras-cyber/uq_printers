@@ -28,6 +28,8 @@ export const publicEnv = publicEnvSchema.parse({
   NEXT_PUBLIC_WHATSAPP_NUMBER: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || undefined,
 });
 
+export const isProduction = process.env.NODE_ENV === "production";
+
 let cachedServerEnv: z.infer<typeof serverEnvSchema> | null = null;
 
 export function getServerEnv() {
