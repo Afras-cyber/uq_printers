@@ -15,3 +15,51 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+---
+
+# Unique Printers (`uniqueprinters.lk`) – Agent Rules
+
+## 1. Source of Truth & Execution Loop
+Always read before coding:
+1. **`docs/PROJECT_TRACKER.md`** — Current phase, step status (`[ ]` / `[-]` / `[x]`), active multi-agent claims, and open discrepancies (`D1`–`D10`).
+2. **`docs/Unique Printers – Technical Architecture & Build Plan.md`** — Sections 1–4 plus the section(s) referenced by your active step.
+3. **`docs/figma/`** — Reference PNGs for the screen/component you are building (do not invent layouts for designed screens; derive undesigned/dark screens from Section 4 tokens).
+4. **`node_modules/next/dist/docs/`** — Verify Next.js `16.5.1` APIs (`proxy.ts`, `cacheComponents`, `'use cache'`, 2-arg `revalidateTag`, async Request APIs) before writing routing/caching code.
+
+Follow the **Unbreakable Loop** for every step (`S<phase>.<step>`):
+1. **Claim**: Check `docs/PROJECT_TRACKER.md` §6 (Active Multi-Agent Claims) so no two agents edit the same files/step. Mark your step `[-]` and list your owned paths.
+2. **Build**: Implement only the claimed step inside the defined folder structure (`src/features/<name>`).
+3. **Verify**: Run `pnpm lint`, `pnpm typecheck`, `pnpm test`, and (for DB/UI steps) `pnpm db:test` + Playwright (`390x844` mobile & `1440x900` desktop).
+4. **Sync Docs**: Mark the step `[x]` in `docs/PROJECT_TRACKER.md`, release the claim, and immediately fix/update the Architecture Plan, `docs/decisions/` (ADRs), or `docs/issues/` if any spec gap or behavior changed.
+
+## 2. Hard Invariants (Never Break)
+- **TypeScript strict**: No `any`. No unused code. Small single-purpose files in `src/features/<name>/`.
+- **Server-first**: React Server Components by default; add `"use client"` only for interactive islands.
+- **Shared validation**: One `zod` schema per form in `schemas.ts`; used by `react-hook-form` AND re-validated on the server.
+- **Public writes via RPC only**: Customer mutations go through server actions (`src/lib/action.ts`: zod → Turnstile → rate limit → idempotency → Postgres RPC via `src/lib/supabase/admin.ts` with `import "server-only"`). Never trust browser prices, discounts, delivery fees, or stock.
+- **Money & time**: Integer cents in LKR (`100` = Rs. 1.00). Timestamps in UTC; shop hours/closures evaluated in `Asia/Colombo`.
+- **Database security**: RLS enabled on every `public` table. New table/column = append-only migration in `supabase/migrations/` + RLS policies + pgTAP test in `supabase/tests/` + `pnpm gen:types`. Never edit an applied migration.
+- **No customer accounts**: Customers verify orders with normalized E.164 phone + order code (`up_order_{code}` signed HttpOnly cookie). Staff-only `customers` table is never readable by `anon`.
+- **No WhatsApp ordering & no past-paper downloads**: WhatsApp is for questions only. Past papers are physical printed products only.
+- **i18n & Design tokens**: All visible copy in `src/messages/en.json` (no hard-coded UI strings). Colours strictly via CSS variable tokens (light + dark; zero hex values in components).
+- **Mobile-first & Accessible**: Build for `360px–430px` first, then `md`/`lg`. Admin screens must work cleanly on both phone and desktop (`ResponsiveList`: cards on mobile, TanStack Table on desktop). Labels, `44px` tap targets, visible focus rings, status by text + icon (not colour alone).
+
+## 3. Never
+- Expose `SUPABASE_SERVICE_ROLE_KEY` to client code or `NEXT_PUBLIC_*` variables.
+- Read `process.env` directly outside `src/lib/env.ts`.
+- Log phone numbers, addresses, or payment slip contents in logs or Sentry.
+- Use `dangerouslySetInnerHTML` without sanitization.
+- Add a dependency without recording the reason in the step notes / PR.
+
+## 4. Multi-Agent Coordination Rules
+- **One step = one owner**: Never start a step already claimed as `[-]` in `docs/PROJECT_TRACKER.md`.
+- **Parallel-safe phases**: Only run steps concurrently when dependency order allows (e.g., `P3`, `P4`, `P5` after `P2`; `P9` alongside `P6` after `P1`+`P2`).
+- **Shared-file discipline**: Avoid simultaneous edits to `package.json`, `src/messages/en.json`, `src/types/database.ts`, and `docs/PROJECT_TRACKER.md`. When running parallel agents, each worker edits only its feature folder (`src/features/<name>`) and returns message/type/tracker deltas to the coordinator (or merges sequentially).
+- **Migration serialization**: Only one agent may create a `supabase/migrations/<timestamp>_*.sql` file at a time so timestamps and `src/types/database.ts` never collide.
+
+## 5. Definition of Done
+1. Matches the mapped `docs/figma/*.png` screen (or Section 4 token pattern) in light and dark modes.
+2. `pnpm lint && pnpm typecheck && pnpm test` pass (plus `pnpm db:test` and Playwright mobile/desktop checks when DB or UI changed).
+3. Loading, empty, and error states implemented; no console errors.
+4. `docs/PROJECT_TRACKER.md` updated and any spec/ADR/issue docs fixed.

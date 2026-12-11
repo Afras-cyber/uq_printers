@@ -1,0 +1,12 @@
+---
+description: Core Unique Printers project rules, tracker workflow, and multi-agent coordination
+globs:
+alwaysApply: true
+---
+
+# Unique Printers (`uniqueprinters.lk`)
+
+- Follow `docs/PROJECT_TRACKER.md` step-by-step (`S<phase>.<step>`). Check Section 6 (Active Multi-Agent Claims) before editing and update status when done.
+- Read `AGENTS.md` and `docs/Unique Printers – Technical Architecture & Build Plan.md` (Sections 1–4 + active phase section) and check `docs/figma/*.png` before UI changes.
+- Verify Next.js `16.5.1` APIs in `node_modules/next/dist/docs/` (`cacheComponents: true`, `proxy.ts`, `'use cache'`, async Request APIs). Preserve Next.js blocks in `AGENTS.md`.
+- Enforce strict invariants: TypeScript `strict` (no `any`), Server Components default, shared `zod` schemas, public writes via server actions → Postgres RPCs only, RLS on every table + pgTAP tests, integer LKR cents, `Asia/Colombo` business time, `src/messages/en.json` for all copy, CSS variable tokens only (light + dark), mobile-first (`360px`+) and responsive admin (`ResponsiveList`).
