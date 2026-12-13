@@ -7,8 +7,17 @@ import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { CatalogImage } from "../types";
 
-/** Main image with thumbnails when there are several; a book placeholder when there are none. */
-export function ProductGallery({ images, badge }: { images: CatalogImage[]; badge?: ReactNode }) {
+/** Main image with thumbnails when there are several; a placeholder icon when there are none. */
+export function ProductGallery({
+  images,
+  badge,
+  placeholder = <BookOpen aria-hidden="true" className="size-16" />,
+}: {
+  images: CatalogImage[];
+  badge?: ReactNode;
+  /** Shown when there are no images (book for products, envelope for designs). */
+  placeholder?: ReactNode;
+}) {
   const t = useTranslations("product");
   const [active, setActive] = useState(0);
   const current = images[active];
@@ -26,7 +35,7 @@ export function ProductGallery({ images, badge }: { images: CatalogImage[]; badg
             className="object-cover"
           />
         ) : (
-          <BookOpen aria-hidden="true" className="size-16" />
+          placeholder
         )}
         {badge && <div className="absolute top-4 left-4">{badge}</div>}
       </div>

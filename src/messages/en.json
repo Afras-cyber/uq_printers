@@ -252,8 +252,107 @@
       "sports": "Sports",
       "corporate": "Corporate",
       "engagement": "Engagement",
-      "none": "None"
-    }
+      "none": "None",
+      "sinhala": "Sinhala",
+      "tamil": "Tamil",
+      "english": "English",
+      "multi-language": "Multi-language",
+      "gold": "Gold",
+      "ivory": "Ivory",
+      "pink": "Pink",
+      "blue": "Blue",
+      "red": "Red",
+      "black": "Black",
+      "green": "Green",
+      "white": "White",
+      "other-printing": "Other printing",
+      "photocopy-laminating": "Photocopy & laminating"
+    },
+    "metaTitle": "Design gallery",
+    "metaDescription": "Wedding and event invitations, certificates and posters printed by Unique Printers in Avissawella. Filter by occasion, size, paper, finish and language.",
+    "title": "Our work",
+    "intro": "Real invitations, certificates and prints made in Avissawella.",
+    "occasions": "Occasions",
+    "all": "All",
+    "trendingTitle": "Trending this week",
+    "seeAll": "See all",
+    "seeAllTrendingLabel": "See all trending designs",
+    "sortLabel": "Sort",
+    "sorts": {
+      "trending": "Trending",
+      "newest": "Newest",
+      "popular": "Popular"
+    },
+    "filters": "Filters",
+    "applied": "Applied filters",
+    "remove": "Remove {label}",
+    "clearAll": "Clear all",
+    "results": "Designs",
+    "count": "{count, plural, =0 {No designs} one {# design} other {# designs}}",
+    "view": {
+      "label": "Layout",
+      "grid": "Grid view",
+      "list": "List view"
+    },
+    "loadMore": "Load more designs",
+    "loadingMore": "Loading more designs…",
+    "showing": "Showing {shown} of {total}",
+    "loadError": "Could not load more designs. Please try again.",
+    "empty": {
+      "title": "No designs match",
+      "body": "Try removing a filter, or tell us what you need and we will send you a quote.",
+      "clear": "Clear all filters",
+      "whatsapp": "Ask on WhatsApp",
+      "whatsappMessage": "Hi Unique Printers, I am looking for a design I could not find in the gallery."
+    },
+    "cta": {
+      "title": "Don’t see your style?",
+      "body": "Tell us what you need and we will send you a quote.",
+      "quote": "Request a quote",
+      "whatsapp": "Ask a question on WhatsApp",
+      "whatsappMessage": "Hi Unique Printers, I have a question about a design."
+    },
+    "sheet": {
+      "title": "Filters",
+      "reset": "Reset",
+      "close": "Close filters",
+      "show": "{count, plural, =0 {No designs} one {Show # design} other {Show # designs}}",
+      "counting": "Counting…",
+      "sections": {
+        "sort": "Sort by",
+        "service": "Service",
+        "occasion": "Occasion",
+        "size": "Size",
+        "paper": "Paper",
+        "finish": "Finish",
+        "colour": "Colour",
+        "language": "Language"
+      }
+    },
+    "detail": {
+      "back": "Back to gallery",
+      "heading": "Design details",
+      "trendingBadge": "Trending this week",
+      "fromPrice": "From {price} / {unit}",
+      "priceNote": "Final price depends on quantity. We confirm it after you request a quote.",
+      "spec": {
+        "service": "Service",
+        "occasion": "Occasion",
+        "size": "Size",
+        "paper": "Paper",
+        "finish": "Finish",
+        "language": "Language",
+        "colour": "Colours"
+      },
+      "quote": "Get a quote for this design",
+      "ask": "Ask about this design",
+      "askMessage": "Hi Unique Printers, I have a question about the design “{title}” ({url}).",
+      "note": "Your request includes this design automatically. Questions? Chat with us on WhatsApp.",
+      "similar": "Similar designs",
+      "seeAllLabel": "See all similar designs",
+      "share": "Share this design"
+    },
+    "activeSuffix": "active"
   },
   "pages": {
     "notFound": {

@@ -157,3 +157,16 @@ body:has([data-cart-bar]) [data-whatsapp-fab] {
     bottom: 6.5rem;
   }
 }
+
+/* Gallery colour-filter swatches: real ink/paper colours, the same in light and dark themes.
+   Components use var(--swatch-<slug>); unknown slugs fall back to a neutral swatch. */
+:root {
+  --swatch-ivory: #fffbf0;
+  --swatch-white: #ffffff;
+  --swatch-black: #121212;
+  --swatch-red: #b3261e;
+  --swatch-gold: #d9a56a;
+  --swatch-blue: #1f4e8c;
+  --swatch-green: #2e7d5b;
+  --swatch-pink: #c86b8a;
+}

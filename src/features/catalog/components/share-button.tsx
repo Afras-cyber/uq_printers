@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { buttonVariants } from "@/components/ui/button";
 
 /** Native share sheet on phones; copies the link elsewhere. */
-export function ShareButton({ title }: { title: string }) {
+export function ShareButton({ title, label }: { title: string; label?: string }) {
   const t = useTranslations("product");
 
   const share = async () => {
@@ -31,7 +31,7 @@ export function ShareButton({ title }: { title: string }) {
     <button
       type="button"
       onClick={share}
-      aria-label={t("share")}
+      aria-label={label ?? t("share")}
       className={buttonVariants({ variant: "secondary", size: "icon" })}
     >
       <Share2 aria-hidden="true" />
