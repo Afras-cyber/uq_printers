@@ -296,7 +296,7 @@ pnpm dev
 | `lint`, `typecheck` | ESLint and `tsc --noEmit` |
 | `test` | Vitest unit tests |
 | `test:integration` | Vitest feature queries against the hosted dev DB as `anon` (needs `.env.local`; select syntax, RLS, mapping) |
-| `test:e2e` | Playwright against a local build |
+| `test:e2e` | Playwright against a local build. `e2e/home-status.spec.ts` flips `opening_hours`, `closures` and `emergency_closed` on the hosted dev DB with the service-role key from `.env.local` (desktop project only, restored afterwards; skipped without the key) |
 | `db:start`, `db:stop`, `db:reset` | Wrap the Supabase CLI |
 | `db:test` | `supabase test db` (pgTAP) |
 | `db:diff` | `supabase db diff -f <name>` to create a migration from Studio changes |
@@ -804,7 +804,7 @@ Zustand store persisted to `localStorage` with a version number: items hold only
 
 ### Key screens and behaviours
 
-- **Home:** shop status chip (open or closed with next open time), offer countdown bar, service tiles, Trending designs strip, offers, featured products. Closed state changes the chip and checkout notice only; the rest of the page is unchanged.
+- **Home:** shop status chip (open or closed with next open time), offer countdown bar, service tiles, Trending designs strip, offers, featured products. Closed state changes the chip and checkout notice only; the rest of the page is unchanged. The TopBar status pill and the offer countdown bar stream on every public page (`PublicShell`); a failed status or offer query hides them instead of failing the page. Open-state copy never invites WhatsApp ordering. The home "Track your order" shortcut validates with the shared `trackOrderSchema` (`features/tracking/schemas.ts`) and hands `{phone, code}` to `/track` through `sessionStorage['up_track_prefill']`, never the URL; `/track` reads and clears it.
 - **Gallery:** filter chips (service, occasion, size, paper, finish, language, colour), sort (Trending, Newest), no-results state with a "Request a custom design" button, design detail with spec and quote button.
 - **Shop:** category chips, search, out-of-stock badge, low-stock hint, past papers filtered by grade, subject, year and medium.
 - **Checkout:** contact details, fulfilment choice, address, area check (shows COD or prepaid rules immediately), coupon field, order summary with totals, shop-closed notice, submit.
