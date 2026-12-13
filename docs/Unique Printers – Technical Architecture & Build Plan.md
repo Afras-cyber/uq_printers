@@ -789,7 +789,7 @@ Use two-argument `revalidateTag(tag, 'max')` (or `updateTag(tag)` in Server Acti
 
 ### Cart
 
-Zustand store persisted to `localStorage` with a version number: items hold only `productId` and `qty`. Prices shown in the cart come from a fresh fetch of those ids on page load, never from storage. The server recomputes everything at checkout.
+Zustand store persisted to `localStorage` with a version number: items hold only `productId` and `qty`. Prices shown in the cart come from a fresh fetch of those ids on page load, never from storage. The server recomputes everything at checkout. Implementation: `src/features/cart/store.ts` (key `up_cart`, version 1, rehydrated after mount by `CartHydrator`), fresh prices via `useCartLines()` → read-only `GET /api/cart/lines?ids=` (≤ 50 uuids, cached `minutes`, tagged `product:{id}`).
 
 ### Data fetching rules
 

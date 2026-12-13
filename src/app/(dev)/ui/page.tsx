@@ -15,6 +15,7 @@ import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { CartButton } from "@/components/shared/cart-button";
 import { GalleryCard } from "@/components/shared/gallery-card";
 import { OfferBar } from "@/components/shared/offer-bar";
 import { OfferCard } from "@/components/shared/offer-card";
@@ -123,7 +124,7 @@ export default function UiShowcasePage() {
             title={t("samples.offerTitle")}
             endsAt={SAMPLE_ENDS_AT}
           />
-          <TopBar status={<ShopStatusPill isOpen />} cartCount={2} />
+          <TopBar status={<ShopStatusPill isOpen />} cart={<CartButton count={2} />} />
         </div>
         <div className="flex gap-2">
           <ShopStatusPill isOpen />

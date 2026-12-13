@@ -37,5 +37,27 @@ export type ProductSummary = {
   priceCents: number;
   compareAtCents: number | null;
   stock: StockState;
+  /** Most a customer can add: counted stock (capped) or MAX_LINE_QTY when unlimited. */
+  maxQty: number;
   image: CatalogImage | null;
+};
+
+/** Product page: summary plus description, book/past-paper specs and every image. */
+export type ProductDetail = ProductSummary & {
+  description: string | null;
+  category: { id: string; slug: string; name: string };
+  /** Slugs, e.g. "grade-10", "sinhala", "mathematics". */
+  grade: string | null;
+  medium: string | null;
+  subject: string | null;
+  year: number | null;
+  images: CatalogImage[];
+};
+
+/** Past-paper sub-filter options, taken from the published products. */
+export type PastPaperFacets = {
+  grades: string[];
+  subjects: string[];
+  years: number[];
+  media: string[];
 };

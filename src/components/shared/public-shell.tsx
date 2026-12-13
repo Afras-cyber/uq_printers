@@ -1,4 +1,5 @@
 import { Suspense, type ReactNode } from "react";
+import { LiveCartButton } from "@/features/cart/components/live-cart-button";
 import { LiveOfferBar } from "@/features/offers/components/live-offer-bar";
 import {
   LiveShopStatusPill,
@@ -19,6 +20,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
         <LiveOfferBar />
       </Suspense>
       <TopBar
+        cart={<LiveCartButton />}
         status={
           <Suspense fallback={<ShopStatusPillSkeleton />}>
             <LiveShopStatusPill />

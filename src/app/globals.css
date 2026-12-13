@@ -146,3 +146,14 @@
     outline-offset: 2px;
   }
 }
+
+/* Keep the WhatsApp FAB clear of the floating cart bar (shop pages). Unlayered on purpose:
+   it has to beat the FAB's Tailwind bottom-* utility, and utilities outrank @layer base. */
+body:has([data-cart-bar]) [data-whatsapp-fab] {
+  bottom: calc(9rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 48rem) {
+  body:has([data-cart-bar]) [data-whatsapp-fab] {
+    bottom: 6.5rem;
+  }
+}

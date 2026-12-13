@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { CartButton } from "./cart-button";
 import { DesktopNav } from "./desktop-nav";
 import { ThemeToggle } from "./theme-toggle";
 
 type TopBarProps = {
   /** Usually <ShopStatusPill />, streamed in by the page (it depends on live shop hours). */
   status?: ReactNode;
-  cartCount?: number;
+  /** Cart link with its badge: the live cart in the shell, a static <CartButton /> in /ui. */
+  cart: ReactNode;
 };
 
-export function TopBar({ status, cartCount }: TopBarProps) {
+export function TopBar({ status, cart }: TopBarProps) {
   const t = useTranslations();
 
   return (
@@ -31,7 +31,7 @@ export function TopBar({ status, cartCount }: TopBarProps) {
         <div className="flex items-center gap-2">
           {status}
           <ThemeToggle />
-          <CartButton count={cartCount} />
+          {cart}
         </div>
       </div>
     </header>

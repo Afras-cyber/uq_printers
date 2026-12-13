@@ -531,5 +531,79 @@
       "whatsappMessage": "Hi Unique Printers, I have a question about {service}.",
       "noCharge": "We reply with a price and timeline. Nothing is charged until you confirm."
     }
+  },
+  "cart": {
+    "add": "Add to cart",
+    "addWithPrice": "Add to cart · {price}",
+    "added": "{name} added to cart.",
+    "limited": "Only {count} of {name} available. Your cart already has the most we can sell.",
+    "outOfStock": "Out of stock",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "items": "{count, plural, one {# item} other {# items}}",
+    "totalPending": "Rs. …",
+    "view": "View cart"
+  },
+  "shop": {
+    "metaTitle": "Shop",
+    "metaDescription": "School books, story books, printed past papers and stationery from Unique Printers, Avissawella. Cash on delivery in Avissawella, courier islandwide.",
+    "title": "Shop",
+    "search": "Search products",
+    "searchPlaceholder": "Search books, pens, past papers…",
+    "categories": "Categories",
+    "all": "All",
+    "count": "{count, plural, =0 {No items} one {# item} other {# items}}",
+    "updating": "Updating results…",
+    "sort": {
+      "label": "Sort",
+      "popular": "Popular",
+      "newest": "Newest",
+      "price-asc": "Price: low to high",
+      "price-desc": "Price: high to low"
+    },
+    "filters": {
+      "label": "Past paper filters",
+      "grade": "Grade",
+      "subject": "Subject",
+      "year": "Year",
+      "medium": "Medium",
+      "any": "Any",
+      "mediumValue": "{medium} medium"
+    },
+    "empty": {
+      "title": "No products match",
+      "body": "Try another search or category.",
+      "clear": "Clear filters"
+    },
+    "showMore": "Show more",
+    "results": "Products"
+  },
+  "product": {
+    "back": "Back to shop",
+    "share": "Share this product",
+    "copied": "Link copied.",
+    "printedOnly": "Printed copy only. We do not sell digital downloads.",
+    "inStock": "In stock",
+    "details": "Details",
+    "images": "Product images",
+    "showImage": "Show image {n} of {total}",
+    "spec": {
+      "type": "Type",
+      "category": "Category",
+      "grade": "Grade",
+      "subject": "Subject",
+      "year": "Year",
+      "medium": "Language"
+    },
+    "types": {
+      "past_paper": "Printed copy",
+      "stationery": "Stationery",
+      "school_book": "School book",
+      "story_book": "Story book"
+    },
+    "related": "You may also need",
+    "browseAll": "Browse all",
+    "browseAllLabel": "Browse all {category}"
   }
 }
