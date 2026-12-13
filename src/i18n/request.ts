@@ -1,4 +1,5 @@
 import { getRequestConfig } from "next-intl/server";
+import { SHOP_TIME_ZONE } from "@/lib/dates";
 import enMessages from "@/messages/en.json";
 
 export default getRequestConfig(async () => {
@@ -8,5 +9,7 @@ export default getRequestConfig(async () => {
   return {
     locale,
     messages: enMessages,
+    // Dates and times are always shown in shop time, whatever the server or browser zone.
+    timeZone: SHOP_TIME_ZONE,
   };
 });

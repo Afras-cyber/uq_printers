@@ -43,7 +43,8 @@ export function toOffer(row: OfferRow): Offer {
   };
 }
 
-const isLive = (offer: Offer, now: Date) =>
+/** The list is cached for minutes, so check the date window again against `now`. */
+export const isLive = (offer: Offer, now: Date) =>
   Date.parse(offer.startsAt) <= now.getTime() &&
   (offer.endsAt === null || Date.parse(offer.endsAt) > now.getTime());
 

@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { connection } from "next/server";
+import { cache } from "react";
 import { cacheTags } from "@/lib/cache-tags";
 import { shopDateKey } from "@/lib/dates";
 import { QueryError } from "@/lib/query-error";
@@ -10,14 +11,15 @@ import type { ShopInfo, ShopStatus } from "./types";
 
 /**
  * Live open/closed state. Not cached: it depends on the current time, so render it inside
- * <Suspense> (TopBar pill, ShopStatus banner, checkout notice).
+ * <Suspense> (TopBar pill, ShopStatus banner, checkout notice). Deduplicated per request
+ * with React `cache`, so the pill and the banner share one RPC call.
  */
-export async function getShopStatus(): Promise<ShopStatus> {
+export const getShopStatus = cache(async (): Promise<ShopStatus> => {
   await connection();
   const { data, error } = await createPublicClient().rpc("get_shop_status").single();
   if (error) throw new QueryError("getShopStatus", error);
   return toShopStatus(data);
-}
+});
 
 /** Contact details, weekly hours and upcoming closures ("Visit us", footer, checkout). */
 export async function getShopInfo(): Promise<ShopInfo> {

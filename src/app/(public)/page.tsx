@@ -1,34 +1,88 @@
-import Link from "next/link";
+import { Flame } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Suspense } from "react";
+import { Card } from "@/components/ui/card";
+import { CategoryLinks } from "@/features/catalog/components/category-links";
+import { FeaturedProducts } from "@/features/catalog/components/featured-products";
+import { ServiceTiles } from "@/features/catalog/components/service-tiles";
+import { TrendingStrip } from "@/features/gallery/components/trending-strip";
+import { DeliveryCard } from "@/features/home/components/delivery-card";
+import { Hero } from "@/features/home/components/hero";
+import { HomeSection } from "@/features/home/components/home-section";
+import { HowItWorks } from "@/features/home/components/how-it-works";
+import { VisitUsCard } from "@/features/home/components/visit-us-card";
+import { OffersStrip, OffersStripSkeleton } from "@/features/offers/components/offers-strip";
+import {
+  ShopStatusBanner,
+  ShopStatusBannerSkeleton,
+} from "@/features/shop-status/components/shop-status-banner";
+import { QuickTrackForm } from "@/features/tracking/components/quick-track-form";
 
+// Cached sections (services, trending, shop, visit us) prerender into the static shell;
+// the shop status and offers depend on the current time and stream in <Suspense>.
 export default function HomePage() {
-  const t = useTranslations();
+  const t = useTranslations("home");
 
   return (
-    <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col justify-center gap-6 px-4 py-10">
-      <section className="rounded-2xl border border-border bg-surface p-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-brand">
-          {t("common.tagline")}
-        </p>
-        <h1 className="mt-2 text-[28px] font-bold leading-[34px] text-text-primary">
-          {t("foundation.title")}
-        </h1>
-        <p className="mt-2 text-[16px] leading-[24px] text-text-secondary">
-          {t("foundation.subtitle")}
-        </p>
+    <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 px-4 py-4 md:gap-12 md:py-8">
+      <div className="flex flex-col gap-5">
+        <Suspense fallback={<ShopStatusBannerSkeleton />}>
+          <ShopStatusBanner />
+        </Suspense>
+        <Hero />
+      </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <span className="inline-flex min-h-11 items-center rounded-full bg-success-soft px-4 py-2 text-[14px] font-medium text-success">
-            {t("foundation.statusCheck")}
-          </span>
-          <Link
-            href="/api/health"
-            className="inline-flex min-h-11 items-center rounded-xl bg-brand px-5 py-2.5 text-[15px] font-semibold text-on-brand transition-opacity hover:opacity-90"
-          >
-            {t("foundation.healthLink")}
-          </Link>
-        </div>
-      </section>
+      <HomeSection
+        id="services"
+        title={t("services.title")}
+        link={{ href: "/services", text: t("services.viewAll"), label: t("services.viewAllLabel") }}
+      >
+        <ServiceTiles />
+      </HomeSection>
+
+      <HomeSection
+        id="trending"
+        title={t("trending.title")}
+        icon={<Flame />}
+        link={{ href: "/gallery", text: t("trending.seeAll"), label: t("trending.seeAllLabel") }}
+      >
+        <TrendingStrip />
+      </HomeSection>
+
+      <HomeSection
+        id="offers"
+        title={t("offers.title")}
+        link={{ href: "/offers", text: t("offers.seeAll"), label: t("offers.seeAllLabel") }}
+      >
+        <Suspense fallback={<OffersStripSkeleton />}>
+          <OffersStrip />
+        </Suspense>
+      </HomeSection>
+
+      <HomeSection
+        id="shop"
+        title={t("shop.title")}
+        link={{ href: "/shop", text: t("shop.browseAll"), label: t("shop.browseAllLabel") }}
+      >
+        <CategoryLinks />
+        <FeaturedProducts />
+      </HomeSection>
+
+      <div className="grid items-start gap-8 md:grid-cols-2 md:gap-6">
+        <HomeSection id="how" title={t("howItWorks.title")}>
+          <HowItWorks />
+        </HomeSection>
+        <Card className="p-4">
+          <section aria-labelledby="track-heading" className="flex flex-col gap-4">
+            <h2 id="track-heading" className="text-h3 text-text-primary">
+              {t("track.title")}
+            </h2>
+            <QuickTrackForm />
+          </section>
+        </Card>
+        <DeliveryCard />
+        <VisitUsCard />
+      </div>
     </main>
   );
 }

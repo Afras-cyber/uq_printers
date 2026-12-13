@@ -31,12 +31,6 @@
     },
     "opensInNewTab": "(opens in a new tab)"
   },
-  "foundation": {
-    "title": "Unique Printers Foundation",
-    "subtitle": "Next.js 16 + Design Tokens + Light/Dark Theme Ready",
-    "statusCheck": "All core tokens and i18n messages loaded.",
-    "healthLink": "Check /api/health"
-  },
   "errors": {
     "validation": "Please check the highlighted fields.",
     "rate_limited": "Too many attempts. Please wait a few minutes and try again.",
@@ -210,17 +204,46 @@
     "countdown": "{days}d {hours}h {minutes}m",
     "ended": "This offer has ended.",
     "dismiss": "Dismiss offer",
-    "countdownPending": "–d ––h ––m"
+    "countdownPending": "–d ––h ––m",
+    "badge": "{kind, select, percent {{value}% OFF} fixed {{amount} OFF} other {FREE}}",
+    "description": "{kind, select, percent {Save {value}%} fixed {Save {amount}} other {Free delivery}} {auto, select, true {— applied automatically at checkout.} other {with a coupon code at checkout.}}",
+    "minSubtotal": "On orders of {amount} or more.",
+    "ongoing": "Ongoing offer",
+    "none": "No offers running right now. Check back soon."
   },
   "catalog": {
     "outOfStock": "Out of stock",
     "lowStock": "Only {count} left",
     "wasPrice": "Was",
     "nowPrice": "Now",
-    "addToCart": "Add to cart"
+    "addToCart": "Add to cart",
+    "discountBadge": "{percent}% OFF"
   },
   "gallery": {
-    "trending": "Trending"
+    "trending": "Trending",
+    "options": {
+      "a4": "A4",
+      "a5": "A5",
+      "a6": "A6",
+      "dl": "DL",
+      "custom": "Custom size",
+      "art-card": "Art card",
+      "matte": "Matte",
+      "textured": "Textured paper",
+      "recycled": "Recycled paper",
+      "gold-foil": "Gold foil",
+      "embossed": "Embossed",
+      "gloss": "Gloss",
+      "matte-laminated": "Matte laminated",
+      "wedding": "Wedding",
+      "birthday": "Birthday",
+      "baby-shower": "Baby shower",
+      "religious": "Religious",
+      "other": "Other",
+      "invitations": "Invitations",
+      "certificates": "Certificates",
+      "posters-flyers": "Posters & flyers"
+    }
   },
   "pages": {
     "notFound": {
@@ -238,5 +261,141 @@
       "reference": "Reference: {digest}"
     },
     "loading": "Loading page…"
+  },
+  "validation": {
+    "phoneRequired": "Enter your phone number.",
+    "phoneInvalid": "Enter a valid phone number, e.g. 077 123 4567.",
+    "orderCodeRequired": "Enter your order ID.",
+    "orderCodeInvalid": "Order IDs look like UP-1042."
+  },
+  "shopStatus": {
+    "loading": "Checking whether the shop is open…",
+    "openTitle": "Open now · closes {time}",
+    "openMessage": "Order online any time, or visit us in Avissawella.",
+    "closedTitle": {
+      "emergency": "Closed right now",
+      "closure": "Closed today",
+      "closed_day": "Closed today",
+      "before_hours": "Closed now",
+      "after_hours": "Closed for today"
+    },
+    "closureWithNote": "Closed today · {note}",
+    "opensToday": "Opens today at {time}.",
+    "opensTomorrow": "Opens tomorrow, {time}.",
+    "opensOn": "Opens {day}, {time}.",
+    "stillOrder": "You can still place an order — we will process it when we open."
+  },
+  "home": {
+    "hero": {
+      "overline": "Printing · Stationery · Books",
+      "title": "Invitations, certificates & everyday printing",
+      "body": "Order online in a few taps and track it with your order ID. Pay by cash on delivery or bank transfer.",
+      "cta": "Order invitations",
+      "whatsapp": "Questions? Chat with us",
+      "whatsappMessage": "Hi Unique Printers, I have a question about printing.",
+      "trust": {
+        "label": "Why order with us",
+        "cod": "COD in Avissawella",
+        "courier": "Courier islandwide",
+        "track": "Track with order ID"
+      }
+    },
+    "services": {
+      "title": "Printing services",
+      "viewAll": "View all",
+      "viewAllLabel": "View all printing services",
+      "fromPrice": "From {price} / {unit}",
+      "units": {
+        "card": "card",
+        "page": "page"
+      },
+      "tiles": {
+        "invitations": {
+          "title": "Invitation printing",
+          "subtitle": "Wedding, birthday & event cards"
+        },
+        "certificates": {
+          "title": "Certificate printing",
+          "subtitle": "School & company"
+        },
+        "photocopy": {
+          "title": "Photocopying",
+          "subtitle": "B&W and colour"
+        },
+        "laminating": {
+          "title": "Laminating",
+          "subtitle": "A4, A3 & ID cards"
+        },
+        "reload": {
+          "title": "Mobile reload",
+          "subtitle": "All networks"
+        },
+        "posters": {
+          "title": "Posters & flyers",
+          "subtitle": "Custom sizes"
+        }
+      }
+    },
+    "trending": {
+      "title": "Trending designs",
+      "seeAll": "See gallery",
+      "seeAllLabel": "See gallery of all designs",
+      "empty": "New designs are coming soon."
+    },
+    "offers": {
+      "title": "Offers & deals",
+      "seeAll": "See all",
+      "seeAllLabel": "See all offers"
+    },
+    "shop": {
+      "title": "Shop",
+      "browseAll": "Browse all",
+      "browseAllLabel": "Browse all shop products",
+      "categories": "Shop categories",
+      "featured": "Featured products",
+      "empty": "Products are coming soon."
+    },
+    "howItWorks": {
+      "title": "How ordering works",
+      "steps": {
+        "choose": {
+          "title": "Choose or request",
+          "body": "Pick a product, or fill in a short request for your invitation or certificate."
+        },
+        "confirm": {
+          "title": "Confirm & pay",
+          "body": "We confirm your price. Pay by COD (Avissawella) or bank transfer."
+        },
+        "track": {
+          "title": "Track your order",
+          "body": "Use your phone number and order ID. No account needed."
+        }
+      }
+    },
+    "track": {
+      "title": "Track your order",
+      "phone": "Phone number",
+      "phonePlaceholder": "07X XXX XXXX",
+      "code": "Order ID",
+      "codePlaceholder": "e.g. UP-1042",
+      "submit": "Track order",
+      "submitting": "Opening…"
+    },
+    "delivery": {
+      "title": "Delivery & payment",
+      "body": "Avissawella: delivery with cash on delivery. Other areas: courier, bank transfer only. The courier fee is confirmed by our team.",
+      "courierHint": "{hint}."
+    },
+    "visit": {
+      "title": "Visit us",
+      "address": "Address",
+      "hours": "Opening hours",
+      "phone": "Phone",
+      "openRange": "Open {days} · {opens} – {closes}",
+      "dayRange": "{from} – {to}",
+      "closedEvery": "Closed every {days} and on Poya days",
+      "closedPoya": "Closed on Poya days",
+      "closedDays": "Closed days"
+    }
   }
 }

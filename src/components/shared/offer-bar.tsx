@@ -10,7 +10,8 @@ type OfferBarProps = {
   /** Already formatted, e.g. "20% OFF". */
   badge: string;
   title: string;
-  endsAt: string;
+  /** Null for an open-ended offer: no countdown. */
+  endsAt: string | null;
 };
 
 const DISMISS_EVENT = "up:offer-dismissed";
@@ -61,9 +62,11 @@ export function OfferBar({ offerId, badge, title, endsAt }: OfferBarProps) {
         </span>
         <div className="flex min-w-0 flex-1 flex-col md:flex-row md:items-center md:gap-3">
           <p className="truncate text-body font-medium">{title}</p>
-          <p className="text-small">
-            {t("endsIn")} <Countdown endsAt={endsAt} />
-          </p>
+          {endsAt && (
+            <p className="text-small">
+              {t("endsIn")} <Countdown endsAt={endsAt} />
+            </p>
+          )}
         </div>
         <button
           type="button"
