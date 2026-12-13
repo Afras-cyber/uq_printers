@@ -1,6 +1,7 @@
 import { Flame } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Suspense } from "react";
+import { PageSection } from "@/components/shared/page-section";
 import { Card } from "@/components/ui/card";
 import { CategoryLinks } from "@/features/catalog/components/category-links";
 import { FeaturedProducts } from "@/features/catalog/components/featured-products";
@@ -8,7 +9,6 @@ import { ServiceTiles } from "@/features/catalog/components/service-tiles";
 import { TrendingStrip } from "@/features/gallery/components/trending-strip";
 import { DeliveryCard } from "@/features/home/components/delivery-card";
 import { Hero } from "@/features/home/components/hero";
-import { HomeSection } from "@/features/home/components/home-section";
 import { HowItWorks } from "@/features/home/components/how-it-works";
 import { VisitUsCard } from "@/features/home/components/visit-us-card";
 import { OffersStrip, OffersStripSkeleton } from "@/features/offers/components/offers-strip";
@@ -32,24 +32,24 @@ export default function HomePage() {
         <Hero />
       </div>
 
-      <HomeSection
+      <PageSection
         id="services"
         title={t("services.title")}
         link={{ href: "/services", text: t("services.viewAll"), label: t("services.viewAllLabel") }}
       >
         <ServiceTiles />
-      </HomeSection>
+      </PageSection>
 
-      <HomeSection
+      <PageSection
         id="trending"
         title={t("trending.title")}
         icon={<Flame />}
         link={{ href: "/gallery", text: t("trending.seeAll"), label: t("trending.seeAllLabel") }}
       >
         <TrendingStrip />
-      </HomeSection>
+      </PageSection>
 
-      <HomeSection
+      <PageSection
         id="offers"
         title={t("offers.title")}
         link={{ href: "/offers", text: t("offers.seeAll"), label: t("offers.seeAllLabel") }}
@@ -57,21 +57,21 @@ export default function HomePage() {
         <Suspense fallback={<OffersStripSkeleton />}>
           <OffersStrip />
         </Suspense>
-      </HomeSection>
+      </PageSection>
 
-      <HomeSection
+      <PageSection
         id="shop"
         title={t("shop.title")}
         link={{ href: "/shop", text: t("shop.browseAll"), label: t("shop.browseAllLabel") }}
       >
         <CategoryLinks />
         <FeaturedProducts />
-      </HomeSection>
+      </PageSection>
 
       <div className="grid items-start gap-8 md:grid-cols-2 md:gap-6">
-        <HomeSection id="how" title={t("howItWorks.title")}>
+        <PageSection id="how" title={t("howItWorks.title")}>
           <HowItWorks />
-        </HomeSection>
+        </PageSection>
         <Card className="p-4">
           <section aria-labelledby="track-heading" className="flex flex-col gap-4">
             <h2 id="track-heading" className="text-h3 text-text-primary">

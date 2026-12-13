@@ -1,5 +1,6 @@
 import type { StockState } from "@/components/shared/product-card";
 import type { Database } from "@/types/database";
+import type { ServiceConfig } from "./service-config";
 
 export type ProductKind = Database["public"]["Enums"]["product_kind"];
 
@@ -11,7 +12,12 @@ export type ServiceSummary = {
   fromCents: number | null;
   /** Unit of the price hint, e.g. "card" or "page". */
   priceUnit: string | null;
+  /** "Popular" badge on the services landing. */
+  popular: boolean;
 };
+
+/** Service page data: the summary plus everything parsed from services.config. */
+export type ServiceDetail = ServiceSummary & { config: ServiceConfig };
 
 export type Category = {
   id: string;

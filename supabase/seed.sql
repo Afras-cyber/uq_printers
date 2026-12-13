@@ -26,26 +26,21 @@ on conflict (name) do nothing;
 
 -- Services (Services – Landing – Light.png)
 insert into public.services (slug, name, name_i18n, summary, summary_i18n, config, sort) values
-  ('invitations', 'Invitation printing', '{"en":"Invitation printing"}',
-   'Wedding, birthday & event cards', '{"en":"Wedding, birthday & event cards"}',
-   '{"from_cents":6000,"popular":true,"sizes":["a6","a5","a4","dl","custom"],
-     "papers":["art-card","matte","textured","recycled"],
-     "finishes":["gold-foil","embossed","gloss","matte-laminated"],
-     "languages":["sinhala","tamil","english","multi-language"]}', 1),
-  ('certificates', 'Certificate printing', '{"en":"Certificate printing"}',
-   'School, university & company', '{"en":"School, university & company"}',
-   '{"from_cents":11000,"sizes":["a4","a5"],"papers":["art-card","textured"],
-     "finishes":["gold-foil","embossed","gloss"],"accepts_names_list":true}', 2),
-  ('photocopy-laminating', 'Photocopy & laminating', '{"en":"Photocopy & laminating"}',
-   'Walk in or upload', '{"en":"Walk in or upload"}',
-   '{"from_cents":800,"price_unit":"page","sizes":["a4","a3"],"colour_modes":["bw","colour"]}', 3),
-  ('other-printing', 'Other printing', '{"en":"Other printing"}',
-   'Posters, flyers, banners, business cards', '{"en":"Posters, flyers, banners, business cards"}',
-   '{"types":["poster","flyer","banner","business-card"]}', 4),
-  ('mobile-reload', 'Mobile reload', '{"en":"Mobile reload"}',
-   'All networks · pay at the shop or by bank transfer',
-   '{"en":"All networks · pay at the shop or by bank transfer"}',
-   '{"providers":["dialog","mobitel","hutch","airtel"],"preset_amounts_cents":[10000,20000,50000,100000]}', 5)
+  ('invitations', 'Invitation printing', '{"en": "Invitation printing"}',
+   'Wedding, birthday & event cards', '{"en": "Wedding, birthday & event cards"}',
+   '{"from_cents": 6000, "price_unit": "card", "popular": true, "occasions": ["wedding", "birthday", "baby-shower", "religious", "engagement", "other"], "sizes": ["a5", "a6", "a4", "dl", "custom"], "papers": ["art-card", "matte", "textured", "recycled"], "finishes": ["gloss", "gold-foil", "embossed", "matte-laminated"], "languages": ["sinhala", "tamil", "english", "multi-language"]}', 1),
+  ('certificates', 'Certificate printing', '{"en": "Certificate printing"}',
+   'School, university & company', '{"en": "School, university & company"}',
+   '{"from_cents": 11000, "price_unit": "certificate", "occasions": ["school", "university", "sports", "corporate"], "sizes": ["a4", "a3", "letter"], "papers": ["parchment", "art-card", "glossy"], "finishes": ["embossed", "gold-foil"], "accepts_names_list": true, "price_tables": [{"key": "per_certificate", "rows": [{"label": "1 – 9 certificates", "cents": 15000}, {"label": "10 – 49 certificates", "cents": 13000}, {"label": "50 or more", "cents": 11000}]}]}', 2),
+  ('photocopy-laminating', 'Photocopy & laminating', '{"en": "Photocopy & laminating"}',
+   'Walk in or upload', '{"en": "Walk in or upload"}',
+   '{"from_cents": 800, "price_unit": "page", "sizes": ["a4", "a3"], "colour_modes": ["bw", "colour"], "price_tables": [{"key": "photocopying", "rows": [{"label": "A4 black & white", "cents": 800, "unit": "page"}, {"label": "A4 colour", "cents": 4000, "unit": "page"}, {"label": "A3 black & white", "cents": 2000, "unit": "page"}, {"label": "A3 colour", "cents": 8000, "unit": "page"}]}, {"key": "laminating", "rows": [{"label": "ID card", "cents": 4000}, {"label": "A4", "cents": 9000}, {"label": "A3", "cents": 16000}]}]}', 3),
+  ('other-printing', 'Other printing', '{"en": "Other printing"}',
+   'Posters, flyers, banners, business cards', '{"en": "Posters, flyers, banners, business cards"}',
+   '{"types": ["poster", "flyer", "brochure", "business-card", "banner", "letterhead", "photo-print", "notes"]}', 4),
+  ('mobile-reload', 'Mobile reload', '{"en": "Mobile reload"}',
+   'All networks · pay at the shop or by bank transfer', '{"en": "All networks · pay at the shop or by bank transfer"}',
+   '{"providers": ["dialog", "mobitel", "hutch", "airtel"], "preset_amounts_cents": [10000, 20000, 50000, 100000]}', 5)
 on conflict (slug) do nothing;
 
 -- Category tree (Shop – Light.png chips)

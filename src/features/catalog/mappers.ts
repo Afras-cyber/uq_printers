@@ -1,8 +1,14 @@
-import { z } from "zod";
 import type { StockState } from "@/components/shared/product-card";
 import { catalogImageUrl } from "@/lib/storage";
 import type { Database } from "@/types/database";
-import type { CatalogImage, Category, ProductSummary, ServiceSummary } from "./types";
+import { parseServiceConfig } from "./service-config";
+import type {
+  CatalogImage,
+  Category,
+  ProductSummary,
+  ServiceDetail,
+  ServiceSummary,
+} from "./types";
 
 type Tables = Database["public"]["Tables"];
 export type ServiceRow = Pick<Tables["services"]["Row"], "slug" | "name" | "summary" | "config">;
@@ -23,21 +29,22 @@ export type ProductRow = Pick<
   | "low_stock_at"
 > & { product_images: ImageRow[] };
 
-// services.config is staff-edited JSON: read only the price hint and ignore anything malformed.
-const priceHintSchema = z.object({
-  from_cents: z.number().int().nonnegative().optional().catch(undefined),
-  price_unit: z.string().min(1).optional().catch(undefined),
-});
-
-export function toServiceSummary(row: ServiceRow): ServiceSummary {
-  const hint = priceHintSchema.safeParse(row.config);
+export function toServiceDetail(row: ServiceRow): ServiceDetail {
+  const config = parseServiceConfig(row.config);
   return {
     slug: row.slug,
     name: row.name,
     summary: row.summary,
-    fromCents: hint.success ? (hint.data.from_cents ?? null) : null,
-    priceUnit: hint.success ? (hint.data.price_unit ?? null) : null,
+    fromCents: config.fromCents,
+    priceUnit: config.priceUnit,
+    popular: config.popular,
+    config,
   };
+}
+
+export function toServiceSummary(row: ServiceRow): ServiceSummary {
+  const { slug, name, summary, fromCents, priceUnit, popular } = toServiceDetail(row);
+  return { slug, name, summary, fromCents, priceUnit, popular };
 }
 
 export function toCategory(row: CategoryRow): Category {

@@ -3,8 +3,8 @@ import { cacheLife, cacheTag } from "next/cache";
 import { cacheTags, productTag } from "@/lib/cache-tags";
 import { QueryError } from "@/lib/query-error";
 import { createPublicClient } from "@/lib/supabase/public";
-import { toCategory, toProductSummary, toServiceSummary } from "./mappers";
-import type { Category, ProductSummary, ServiceSummary } from "./types";
+import { toCategory, toProductSummary, toServiceDetail, toServiceSummary } from "./mappers";
+import type { Category, ProductSummary, ServiceDetail, ServiceSummary } from "./types";
 
 const PRODUCT_SUMMARY_COLUMNS =
   "id, slug, name, kind, price_cents, compare_at_cents, stock_qty, low_stock_at, product_images(path, alt, sort)";
@@ -21,6 +21,21 @@ export async function getServices(): Promise<ServiceSummary[]> {
     .order("sort");
   if (error) throw new QueryError("getServices", error);
   return data.map(toServiceSummary);
+}
+
+/** One active service with its parsed config (service pages); null when missing or inactive. */
+export async function getService(slug: string): Promise<ServiceDetail | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(cacheTags.services);
+
+  const { data, error } = await createPublicClient()
+    .from("services")
+    .select("slug, name, summary, config")
+    .eq("slug", slug)
+    .maybeSingle();
+  if (error) throw new QueryError("getService", error);
+  return data ? toServiceDetail(data) : null;
 }
 
 /** Active categories, parents and children, in display order. */

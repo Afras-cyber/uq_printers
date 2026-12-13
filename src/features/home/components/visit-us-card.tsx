@@ -3,16 +3,9 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { getShopInfo } from "@/features/shop-status/queries";
+import { formatClockTime, formatClosedDays, formatWeekday } from "@/features/shop-status/format";
 import { summarizeHours } from "@/features/shop-status/summary";
 import { formatPhone } from "@/lib/phone";
-
-// Fixed UTC dates, formatted in UTC, turn a weekday index or "HH:mm" into localized text.
-const SUNDAY = Date.UTC(2026, 0, 4);
-const weekdayDate = (weekday: number) => new Date(SUNDAY + weekday * 86_400_000);
-const timeDate = (hhmm: string) => {
-  const [h, m] = hhmm.split(":").map(Number);
-  return new Date(Date.UTC(2026, 0, 4, h, m));
-};
 
 function Row({
   icon: Icon,
@@ -40,10 +33,8 @@ export async function VisitUsCard() {
     getTranslations("home.visit"),
     getFormatter(),
   ]);
-  const day = (weekday: number, style: "short" | "long") =>
-    format.dateTime(weekdayDate(weekday), { weekday: style, timeZone: "UTC" });
-  const time = (hhmm: string) =>
-    format.dateTime(timeDate(hhmm), { hour: "numeric", minute: "2-digit", timeZone: "UTC" });
+  const day = (weekday: number) => formatWeekday(format, weekday, "short");
+  const time = (hhmm: string) => formatClockTime(format, hhmm);
   const { ranges, closedDays } = summarizeHours(info.hours);
 
   return (
@@ -65,10 +56,10 @@ export async function VisitUsCard() {
                   {t("openRange", {
                     days:
                       range.from === range.to
-                        ? day(range.from, "short")
+                        ? day(range.from)
                         : t("dayRange", {
-                            from: day(range.from, "short"),
-                            to: day(range.to, "short"),
+                            from: day(range.from),
+                            to: day(range.to),
                           }),
                     opens: time(range.opens),
                     closes: time(range.closes),
@@ -79,7 +70,7 @@ export async function VisitUsCard() {
           )}
           <Row icon={CalendarX} label={t("closedDays")}>
             {closedDays.length > 0
-              ? t("closedEvery", { days: format.list(closedDays.map((d) => day(d, "long"))) })
+              ? t("closedEvery", { days: formatClosedDays(format, closedDays) })
               : t("closedPoya")}
           </Row>
           {info.phone && (

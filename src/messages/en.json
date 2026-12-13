@@ -242,7 +242,17 @@
       "other": "Other",
       "invitations": "Invitations",
       "certificates": "Certificates",
-      "posters-flyers": "Posters & flyers"
+      "posters-flyers": "Posters & flyers",
+      "a3": "A3",
+      "letter": "Letter",
+      "parchment": "Parchment",
+      "glossy": "Glossy",
+      "school": "School",
+      "university": "University",
+      "sports": "Sports",
+      "corporate": "Corporate",
+      "engagement": "Engagement",
+      "none": "None"
     }
   },
   "pages": {
@@ -283,7 +293,13 @@
     "opensToday": "Opens today at {time}.",
     "opensTomorrow": "Opens tomorrow, {time}.",
     "opensOn": "Opens {day}, {time}.",
-    "stillOrder": "You can still place an order — we will process it when we open."
+    "stillOrder": "You can still place an order — we will process it when we open.",
+    "closedNote": {
+      "closedEvery": "Closed every {days} and on Poya days.",
+      "closedPoya": "Closed on Poya days.",
+      "requests": "Requests sent then are handled when we open.",
+      "reloads": "Reloads are processed when we open."
+    }
   },
   "home": {
     "hero": {
@@ -396,6 +412,124 @@
       "closedEvery": "Closed every {days} and on Poya days",
       "closedPoya": "Closed on Poya days",
       "closedDays": "Closed days"
+    }
+  },
+  "services": {
+    "landing": {
+      "metaTitle": "Printing services",
+      "metaDescription": "Invitation and certificate printing, photocopy and laminating, posters and flyers, and mobile reload in Avissawella. Request a quote online.",
+      "title": "Our services",
+      "intro": "Choose what you need. Request a quote online and track it with your order ID.",
+      "popular": "Popular",
+      "fromPrice": "from {price}",
+      "fromPriceUnit": "from {price} / {unit}",
+      "books": {
+        "title": "Books & stationery",
+        "body": "School books, story books, past papers and stationery",
+        "cta": "Visit the shop"
+      },
+      "custom": {
+        "title": "Need something else?",
+        "body": "Tell us what you need and we will send you a quote. Track it online with your order ID.",
+        "cta": "Request a quote",
+        "whatsapp": "Ask a question on WhatsApp",
+        "whatsappMessage": "Hi Unique Printers, I have a question about a printing job."
+      }
+    },
+    "units": {
+      "card": "card",
+      "page": "page",
+      "certificate": "certificate"
+    },
+    "detail": {
+      "back": "Back to services",
+      "recentWork": "Recent work",
+      "seeGallery": "See gallery",
+      "seeGalleryLabel": "See gallery of all designs",
+      "options": "Choose your options",
+      "occasion": "What is it for?",
+      "size": "Size",
+      "paper": "Paper",
+      "finish": "Finish",
+      "optionsNote": "Prices start from {price} per {unit} and depend on size, paper and quantity. We confirm the final price after you request a quote.",
+      "optionsNoteNoPrice": "Prices depend on size, paper and quantity. We confirm the final price after you request a quote."
+    },
+    "priceTables": {
+      "perUnit": "{price} / {unit}",
+      "per_certificate": {
+        "title": "Price per certificate",
+        "note": "Sample prices. Names are printed from your list. We confirm the final price after you request a quote."
+      },
+      "photocopying": {
+        "title": "Photocopying",
+        "note": "Double-sided is charged per side."
+      },
+      "laminating": {
+        "title": "Laminating",
+        "note": "Sample prices. Thickness: standard 125 micron."
+      }
+    },
+    "tips": {
+      "photocopy-laminating": "Most jobs are ready while you wait.",
+      "mobile-reload": "Place your request here, then pay at the shop or by bank transfer. Track it with your order ID."
+    },
+    "types": {
+      "label": "What we print",
+      "poster": {
+        "title": "Posters",
+        "subtitle": "A4 to A0"
+      },
+      "flyer": {
+        "title": "Flyers & leaflets",
+        "subtitle": "Single or double sided"
+      },
+      "brochure": {
+        "title": "Brochures",
+        "subtitle": "Folded & stapled"
+      },
+      "business-card": {
+        "title": "Business cards",
+        "subtitle": "Standard & premium"
+      },
+      "banner": {
+        "title": "Banners & stickers",
+        "subtitle": "Custom sizes"
+      },
+      "letterhead": {
+        "title": "Letterheads",
+        "subtitle": "Company stationery"
+      },
+      "photo-print": {
+        "title": "Photo prints",
+        "subtitle": "Glossy & matte"
+      },
+      "notes": {
+        "title": "Notes & exam papers",
+        "subtitle": "Bulk copies"
+      }
+    },
+    "reload": {
+      "network": "Choose network",
+      "amount": "Amount",
+      "other": "Other",
+      "providers": {
+        "dialog": "Dialog",
+        "mobitel": "Mobitel",
+        "hutch": "Hutch",
+        "airtel": "Airtel"
+      }
+    },
+    "request": {
+      "titles": {
+        "quote": "Request a quote",
+        "file": "Send your file",
+        "custom": "Tell us what you need",
+        "reload": "Request a reload"
+      },
+      "soon": "Online requests open soon. Until then, visit us in Avissawella or ask a question on WhatsApp.",
+      "whatsapp": "Ask a question on WhatsApp",
+      "whatsappMessage": "Hi Unique Printers, I have a question about {service}.",
+      "noCharge": "We reply with a price and timeline. Nothing is charged until you confirm."
     }
   }
 }

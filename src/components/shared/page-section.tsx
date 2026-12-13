@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type HomeSectionProps = {
+type PageSectionProps = {
   id: string;
   title: ReactNode;
   /** Optional decorative icon before the title (e.g. the Trending flame). */
@@ -13,8 +13,8 @@ type HomeSectionProps = {
   children: ReactNode;
 };
 
-/** Home section: H2 with an optional "View all" link, labelled by its heading. */
-export function HomeSection({ id, title, icon, link, className, children }: HomeSectionProps) {
+/** Page section: H2 with an optional "View all" link, labelled by its heading. */
+export function PageSection({ id, title, icon, link, className, children }: PageSectionProps) {
   const headingId = `${id}-heading`;
 
   return (

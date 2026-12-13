@@ -333,7 +333,7 @@ create type staff_role      as enum ('owner','manager','staff');
 | Catalogue | `categories` | `slug`, `name`, `kind product_kind`, `sort`, `is_active` |
 |  | `products` | `slug`, `name`, `category_id`, `kind`, `description`, `price_cents`, `compare_at_cents`, `stock_qty` (null = unlimited), `low_stock_at`, `is_published`, `search tsvector` (GIN index). Grade, medium, subject and year as nullable columns for books and past papers |
 |  | `product_images` | `product_id`, `path`, `alt`, `sort` |
-|  | `services` | `slug`, `name`, `summary`, `config jsonb` (option lists, price hints), `is_active` |
+|  | `services` | `slug`, `name`, `summary`, `config jsonb` (option lists, price hints), `is_active`. `config` keys (parsed defensively by `features/catalog/service-config.ts`; a bad field falls back to empty): `from_cents`, `price_unit`, `popular`, `occasions`, `sizes`, `papers`, `finishes`, `types` (other printing), `providers` + `preset_amounts_cents` (reload), `price_tables` as an **array** `[{key, rows:[{label, cents, unit?}]}]` (jsonb reorders object keys; the array order is the page order) |
 | Gallery | `gallery_designs` | `slug`, `title`, `service_slug`, arrays `sizes text[]`, `papers text[]`, `finishes text[]`, `languages text[]`, `colours text[]`, `occasions text[]` (all GIN indexed), `pinned bool`, `trend_score numeric`, `view_count`, `quote_count`, `is_published` |
 |  | `design_images` | `design_id`, `path`, `alt`, `sort` |
 |  | `design_events` | `design_id`, `kind` (`view` or `quote`), `day date`. Aggregated counters, not per-visitor rows |

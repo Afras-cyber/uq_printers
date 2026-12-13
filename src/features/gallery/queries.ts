@@ -30,3 +30,23 @@ export async function getTrendingDesigns(limit = 6): Promise<DesignSummary[]> {
   if (designs.length > 0) cacheTag(...designs.map((d) => designTag(d.id)));
   return designs;
 }
+
+/** "Recent work" on a service page: that service's designs, highest trend score first. */
+export async function getServiceDesigns(serviceSlug: string, limit = 4): Promise<DesignSummary[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(cacheTags.gallery);
+
+  const { data, error } = await createPublicClient()
+    .from("gallery_designs")
+    .select(DESIGN_SUMMARY_COLUMNS)
+    .eq("service_slug", serviceSlug)
+    .order("trend_score", { ascending: false })
+    .order("id")
+    .limit(limit);
+  if (error) throw new QueryError("getServiceDesigns", error);
+
+  const designs = data.map(toDesignSummary);
+  if (designs.length > 0) cacheTag(...designs.map((d) => designTag(d.id)));
+  return designs;
+}

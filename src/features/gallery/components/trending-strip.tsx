@@ -1,12 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { GalleryCard } from "@/components/shared/gallery-card";
+import { optionLabel } from "../labels";
 import { getTrendingDesigns } from "../queries";
-
-// "gold-foil" → "Gold foil" for option slugs that have no message yet.
-const humanize = (slug: string) => {
-  const words = slug.replace(/-/g, " ");
-  return words.charAt(0).toUpperCase() + words.slice(1);
-};
 
 /** Home Trending strip: horizontal scroll on phones, a row of cards from md up. */
 export async function TrendingStrip() {
@@ -15,8 +10,7 @@ export async function TrendingStrip() {
     getTranslations("gallery"),
     getTranslations("home.trending"),
   ]);
-  const label = (slug: string) =>
-    t.has(`options.${slug}`) ? t(`options.${slug}`) : humanize(slug);
+  const label = (slug: string) => optionLabel(t, slug);
 
   if (designs.length === 0) {
     return <p className="text-body text-text-secondary">{tHome("empty")}</p>;
