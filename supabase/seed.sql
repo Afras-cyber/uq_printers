@@ -133,6 +133,18 @@ from (values
 ) as v (slug, title, service, sizes, papers, finishes, languages, colours, occasions, pinned, views, quotes)
 on conflict (slug) do nothing;
 
+-- Trending (S5.1): sample counters become today's design events, then the score is computed
+-- the same way the hourly pg_cron job does.
+insert into public.design_events (design_id, kind, day, count)
+select id, k.kind, (now() at time zone 'Asia/Colombo')::date,
+       case k.kind when 'view' then view_count else quote_count end
+from public.gallery_designs
+cross join (values ('view'::public.design_event_kind), ('quote'::public.design_event_kind)) as k (kind)
+where case k.kind when 'view' then view_count else quote_count end > 0
+on conflict (design_id, kind, day) do nothing;
+
+select public.refresh_trending();
+
 -- Offers. Each offer and its targets go in one statement so the deferred
 -- "at least one inclusion target" check passes even outside a transaction.
 with o as (

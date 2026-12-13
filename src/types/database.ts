@@ -1546,6 +1546,10 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      consume_rate_limit: {
+        Args: { p_key: string; p_limit: number; p_window_seconds: number };
+        Returns: boolean;
+      };
       current_staff_id: { Args: Record<PropertyKey, never>; Returns: string };
       get_shop_status: {
         Args: { p_now?: string };
@@ -1562,6 +1566,11 @@ export type Database = {
         Returns: boolean;
       };
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
+      record_design_event: {
+        Args: { p_design_id: string; p_kind: Database["public"]["Enums"]["design_event_kind"] };
+        Returns: boolean;
+      };
+      refresh_trending: { Args: Record<PropertyKey, never>; Returns: undefined };
       staff_role_of: {
         Args: Record<PropertyKey, never>;
         Returns: Database["public"]["Enums"]["staff_role"];

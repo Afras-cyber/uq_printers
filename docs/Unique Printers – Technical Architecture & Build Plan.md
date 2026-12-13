@@ -622,7 +622,7 @@ An offer can cover the whole site, some services, a type of product, or specific
 
 ### 8.8 Trending designs
 
-`trend_score = 1000 * pinned + 5 * quotes_last_30d + 1 * views_last_30d`, recalculated hourly by `pg_cron` from `design_events`. The gallery "Trending" sort orders by `trend_score desc`, and the home Trending strip shows the top 6. Admin can pin or unpin a design, which overrides the ranking. Views are counted once per visitor per day using a first-party cookie, never a raw per-request counter.
+`trend_score = 1000 * pinned + 5 * quotes_last_30d + 1 * views_last_30d`, recalculated hourly by `pg_cron` from `design_events`. The gallery "Trending" sort orders by `trend_score desc`, and the home Trending strip shows the top 6. Admin can pin or unpin a design, which overrides the ranking. Views are counted once per visitor per day using a first-party cookie, never a raw per-request counter. Implemented in S5.1: `record_design_event`, `refresh_trending` (also recomputes all-time counts for Popular), hourly `pg_cron` job `refresh-trending`, and a pin trigger so pinning reorders immediately; stats refreshes never change `gallery_designs.updated_at`.
 
 ### 8.9 Gallery filters
 
