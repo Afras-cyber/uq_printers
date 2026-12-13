@@ -44,6 +44,10 @@ export type ShopInfo = {
   email: string | null;
   address: string | null;
   courierFeeHint: string | null;
+  /** Policy values quoted on the FAQ and legal pages, so the copy matches what the DB enforces. */
+  quoteValidDays: number;
+  unpaidExpiryDays: number;
+  customerRetentionYears: number;
   /** All seven weekdays, Sunday first. */
   hours: OpeningHours[];
   /** Closures from today onwards, soonest first. */

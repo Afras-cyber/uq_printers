@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { Providers } from "@/components/providers";
 import { SHOP_TIME_ZONE } from "@/lib/dates";
+import { siteUrl } from "@/lib/seo";
 import enMessages from "@/messages/en.json";
 import "./globals.css";
 
@@ -15,6 +16,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  applicationName: "Unique Printers",
+  openGraph: { siteName: "Unique Printers", locale: "en_LK", type: "website" },
   title: {
     default: "Unique Printers | Avissawella",
     template: "%s | Unique Printers",

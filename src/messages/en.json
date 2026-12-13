@@ -605,5 +605,269 @@
     "related": "You may also need",
     "browseAll": "Browse all",
     "browseAllLabel": "Browse all {category}"
+  },
+  "content": {
+    "updated": "Last updated: 13 December 2026",
+    "draftNote": "This page is a draft and will be reviewed before the shop opens online.",
+    "offers": {
+      "metaTitle": "Offers & deals",
+      "metaDescription": "Current discounts, free delivery offers and coupon deals at Unique Printers, Avissawella.",
+      "title": "Offers & deals",
+      "intro": "Discounts apply automatically at checkout unless the offer says it needs a coupon code. We always confirm the final price before you pay.",
+      "couponNote": "Coupon codes are shared by our team in the shop and on our pages. Enter the code at checkout.",
+      "listHeading": "Current offers"
+    },
+    "contact": {
+      "metaTitle": "Contact & directions",
+      "metaDescription": "Visit Unique Printers in Avissawella, call us or ask a question on WhatsApp. Opening hours, Poya day closures and directions.",
+      "title": "Contact us",
+      "intro": "Visit the shop, call us, or ask a question on WhatsApp. To order, use the website so you get an order ID you can track.",
+      "visit": "Visit the shop",
+      "directions": "Get directions",
+      "mapTitle": "Map showing Unique Printers in Avissawella",
+      "call": "Call us",
+      "email": "Email",
+      "whatsapp": "Ask a question on WhatsApp",
+      "whatsappMessage": "Hi Unique Printers, I have a question.",
+      "whatsappNote": "WhatsApp is for questions only. Orders and quote requests are made on the website.",
+      "privacyRequest": "To correct or delete your personal details, contact us by phone or email with your order ID.",
+      "showMap": "Show map"
+    },
+    "faq": {
+      "metaTitle": "Frequently asked questions",
+      "metaDescription": "How ordering, quotes, payment, delivery and order tracking work at Unique Printers, Avissawella.",
+      "title": "Frequently asked questions",
+      "intro": "Can’t find your answer? Ask us on WhatsApp or call the shop.",
+      "groups": [
+        {
+          "title": "Ordering",
+          "items": [
+            {
+              "q": "How do I order?",
+              "a": "Add shop items to your cart and check out, or fill in a quote request on a printing service page. Every order gets an order ID that you can track on the website."
+            },
+            {
+              "q": "Can I order on WhatsApp?",
+              "a": "No. WhatsApp is only for questions. Please place orders and quote requests on the website so nothing gets lost and you can track your order."
+            },
+            {
+              "q": "Do I need an account?",
+              "a": "No. You track your order with your phone number and order ID."
+            },
+            {
+              "q": "Can I order when the shop is closed?",
+              "a": "Yes. We are closed every {closedDays} and on Poya days. Orders placed then are handled on the next working day."
+            }
+          ]
+        },
+        {
+          "title": "Quotes for printing",
+          "items": [
+            {
+              "q": "How do quotes work?",
+              "a": "Send a request with your sizes, paper, quantity and any design files. We reply with a price and timeline on your order page. Nothing is charged until you accept."
+            },
+            {
+              "q": "How long is a quote valid?",
+              "a": "A quote is valid for {quoteDays, plural, one {# day} other {# days}}. After that, send a new request and we will price it again."
+            }
+          ]
+        },
+        {
+          "title": "Payment",
+          "items": [
+            {
+              "q": "How can I pay?",
+              "a": "Cash on delivery in the Avissawella area, or bank transfer anywhere in Sri Lanka. For bank transfer you upload the payment slip on your order page."
+            },
+            {
+              "q": "What happens if I do not pay?",
+              "a": "Unpaid bank-transfer orders are cancelled after {unpaidDays, plural, one {# day} other {# days}}."
+            }
+          ]
+        },
+        {
+          "title": "Delivery",
+          "items": [
+            {
+              "q": "Do you deliver outside Avissawella?",
+              "a": "Yes, by courier, paid in advance by bank transfer. Our team confirms the courier fee for your address ({courierHint})."
+            },
+            {
+              "q": "Can I collect my order?",
+              "a": "Yes. Choose pickup at checkout and collect it from the shop in Avissawella when it is ready."
+            }
+          ]
+        },
+        {
+          "title": "Past papers",
+          "items": [
+            {
+              "q": "Can I download past papers?",
+              "a": "No. We sell printed copies only. We do not sell or send digital downloads."
+            }
+          ]
+        }
+      ]
+    },
+    "about": {
+      "metaTitle": "About us",
+      "metaDescription": "Unique Printers is a printing and stationery shop in Avissawella: invitations, certificates, photocopies, books, past papers and mobile reload.",
+      "title": "About Unique Printers",
+      "sections": [
+        {
+          "heading": "Your local print shop",
+          "paragraphs": [
+            "Unique Printers is a printing and stationery shop in Avissawella, Western Province. We print wedding and event invitations, certificates, posters and flyers, and we do photocopying and laminating while you wait.",
+            "We also sell school books, story books, printed past papers and everyday stationery, and offer mobile reload for all networks."
+          ]
+        },
+        {
+          "heading": "Order online, track anywhere",
+          "paragraphs": [
+            "You can order shop items and request printing quotes on this website without creating an account. Every order has an order ID, so you can check its progress any time with your phone number."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "metaTitle": "Privacy policy",
+      "metaDescription": "How Unique Printers collects, uses and protects your personal data under Sri Lanka’s Personal Data Protection Act.",
+      "title": "Privacy policy",
+      "sections": [
+        {
+          "heading": "What we collect",
+          "paragraphs": [
+            "When you order or request a quote we collect your name, phone number, delivery address and, if you give it, your email address. We also keep the files you upload for printing and any payment slips."
+          ]
+        },
+        {
+          "heading": "Why we use it",
+          "items": [
+            "To process, deliver and support your orders and quotes.",
+            "To contact you about your order by phone, SMS, WhatsApp or email.",
+            "To send offers, only if you tick the marketing box at checkout. You can ask us to stop at any time."
+          ]
+        },
+        {
+          "heading": "How long we keep it",
+          "paragraphs": [
+            "We keep order records for {retentionYears, plural, one {# year} other {# years}} after your last order, then delete or anonymise your personal details. Files that are never attached to an order are deleted within a day."
+          ]
+        },
+        {
+          "heading": "Who can see it",
+          "paragraphs": [
+            "Only our staff can see your details. We share your name, phone and address with a courier only when your order is sent by courier. We do not sell your data."
+          ]
+        },
+        {
+          "heading": "Your rights",
+          "paragraphs": [
+            "Under the Personal Data Protection Act, No. 9 of 2022, you can ask to see, correct or delete your personal data. Contact us with your order ID and we will respond."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "metaTitle": "Terms of service",
+      "metaDescription": "Terms for ordering printing, books, past papers and stationery from Unique Printers, Avissawella.",
+      "title": "Terms of service",
+      "sections": [
+        {
+          "heading": "Orders and prices",
+          "paragraphs": [
+            "Prices are in Sri Lankan rupees. The price, discounts and delivery fee are confirmed by our system when you place an order, and the confirmed total is shown on your order page."
+          ]
+        },
+        {
+          "heading": "Printing quotes",
+          "paragraphs": [
+            "Printing jobs start after you accept a quote and, for bank transfer, after your payment is confirmed. A quote is valid for {quoteDays, plural, one {# day} other {# days}}."
+          ]
+        },
+        {
+          "heading": "Your designs and content",
+          "paragraphs": [
+            "You must have the right to print any design, text or image you send us. We may refuse jobs that are unlawful or that we cannot print well."
+          ]
+        },
+        {
+          "heading": "Past papers",
+          "paragraphs": [
+            "Past papers are sold as printed copies only. We do not sell or send digital files."
+          ]
+        },
+        {
+          "heading": "Questions",
+          "paragraphs": [
+            "WhatsApp is for questions only and is not an ordering channel. If something goes wrong with an order, contact us with your order ID."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "metaTitle": "Refunds & cancellations",
+      "metaDescription": "When you can cancel an order and how refunds work at Unique Printers.",
+      "title": "Refunds & cancellations",
+      "sections": [
+        {
+          "heading": "Cancelling an order",
+          "paragraphs": [
+            "You can cancel a shop order before we start packing it, and a printing order before printing starts, from your order page or by contacting us."
+          ]
+        },
+        {
+          "heading": "Custom printing",
+          "paragraphs": [
+            "Printed items made to your design cannot be returned once printing has started, unless there is a fault on our side."
+          ]
+        },
+        {
+          "heading": "Faulty or wrong items",
+          "paragraphs": [
+            "If an item is damaged or not what you ordered, contact us within 7 days with your order ID and a photo. We will reprint, replace or refund it."
+          ]
+        },
+        {
+          "heading": "How refunds are paid",
+          "paragraphs": [
+            "Refunds for bank transfer orders are paid back to your bank account. Cash on delivery orders are refunded in the shop or by bank transfer."
+          ]
+        }
+      ]
+    },
+    "delivery": {
+      "metaTitle": "Delivery & pickup",
+      "metaDescription": "Local delivery with cash on delivery in Avissawella, pickup from the shop, and islandwide courier from Unique Printers.",
+      "title": "Delivery & pickup",
+      "sections": [
+        {
+          "heading": "Avissawella area",
+          "paragraphs": [
+            "We deliver locally in the Avissawella area. You can pay cash on delivery or by bank transfer."
+          ]
+        },
+        {
+          "heading": "Pickup",
+          "paragraphs": [
+            "Choose pickup at checkout and collect your order from the shop when your order page says it is ready."
+          ]
+        },
+        {
+          "heading": "Rest of Sri Lanka",
+          "paragraphs": [
+            "We send orders by courier, paid in advance by bank transfer. Our team confirms the courier fee for your address before you pay ({courierHint})."
+          ]
+        },
+        {
+          "heading": "Closed days",
+          "paragraphs": [
+            "We are closed every {closedDays} and on Poya days. Orders placed on those days are handled on the next working day."
+          ]
+        }
+      ]
+    },
+    "courierHintFallback": "usually Rs. 300 to 500"
   }
 }

@@ -9,10 +9,15 @@ import { buttonVariants } from "@/components/ui/button";
 import { getServices } from "@/features/catalog/queries";
 import { TrendingStrip } from "@/features/gallery/components/trending-strip";
 import { ServiceRow } from "@/features/services/components/service-row";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("services.landing");
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return pageMetadata({
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    path: "/services",
+  });
 }
 
 export default async function ServicesPage() {

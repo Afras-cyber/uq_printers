@@ -980,6 +980,7 @@ Goal: people in Sri Lanka searching for "invitation printing Avissawella", "cert
 - `Product` with `offers` (price, currency `LKR`, availability `InStock` or `OutOfStock`) on product pages.
 - `BreadcrumbList` on nested pages, `FAQPage` on the FAQ page, `ImageObject` or `CreativeWork` on gallery designs.
 - Validate with Google's Rich Results Test before launch.
+- Implemented in S4.3: builders in `src/lib/seo.ts`, `features/shop-status/json-ld.ts` (`Store`) and `features/catalog/json-ld.ts`, rendered by `components/shared/json-ld.tsx` (escapes `<`). `geo`, `sameAs` and `priceRange` wait for owner data (`docs/issues/002`).
 
 ### Local SEO
 

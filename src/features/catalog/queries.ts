@@ -256,13 +256,16 @@ export async function getProductsByIds(ids: string[]): Promise<ProductSummary[]>
   return items;
 }
 
-/** Published product slugs, for prerendering product pages at build. */
-export async function getProductSlugs(): Promise<string[]> {
+/** Published product slugs and edit times: product page prerendering and the sitemap. */
+export async function getProductIndex(): Promise<{ slug: string; updatedAt: string }[]> {
   "use cache";
   cacheLife("hours");
   cacheTag(cacheTags.catalog);
 
-  const { data, error } = await createPublicClient().from("products").select("slug");
-  if (error) throw new QueryError("getProductSlugs", error);
-  return data.map((row) => row.slug);
+  const { data, error } = await createPublicClient()
+    .from("products")
+    .select("slug, updated_at")
+    .order("slug");
+  if (error) throw new QueryError("getProductIndex", error);
+  return data.map((row) => ({ slug: row.slug, updatedAt: row.updated_at }));
 }

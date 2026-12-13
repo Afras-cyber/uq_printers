@@ -10,13 +10,25 @@ import {
   ShopResultsSkeleton,
 } from "@/features/catalog/components/shop-results";
 import { loadShopParams, toShopQuery } from "@/features/catalog/shop-params";
-
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("shop");
-  return { title: t("metaTitle"), description: t("metaDescription") };
-}
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+
+/**
+ * Plan §13: filtered URLs are canonical to /shop, except a bare main-category filter
+ * (?category=past-papers), which is worth indexing on its own.
+ */
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const [t, params] = await Promise.all([getTranslations("shop"), searchParams]);
+  const keys = Object.keys(params);
+  const category = typeof params.category === "string" ? params.category : "";
+  const mainCategory = category !== "" && keys.length === 1 && /^[a-z0-9-]+$/.test(category);
+  return pageMetadata({
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    path: mainCategory ? `/shop?category=${category}` : "/shop",
+  });
+}
 
 async function Filters() {
   const [categories, facets] = await Promise.all([getCategories(), getPastPaperFacets()]);

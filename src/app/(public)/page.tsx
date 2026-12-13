@@ -1,6 +1,8 @@
 import { Flame } from "lucide-react";
+import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { Suspense } from "react";
+import { JsonLd } from "@/components/shared/json-ld";
 import { PageSection } from "@/components/shared/page-section";
 import { Card } from "@/components/ui/card";
 import { CategoryLinks } from "@/features/catalog/components/category-links";
@@ -16,7 +18,16 @@ import {
   ShopStatusBanner,
   ShopStatusBannerSkeleton,
 } from "@/features/shop-status/components/shop-status-banner";
+import { localBusinessJsonLd } from "@/features/shop-status/json-ld";
+import { getShopInfo } from "@/features/shop-status/queries";
 import { QuickTrackForm } from "@/features/tracking/components/quick-track-form";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+/** Store JSON-LD from the cached shop info (hours, closures, contact). */
+async function BusinessJsonLd() {
+  return <JsonLd data={localBusinessJsonLd(await getShopInfo())} />;
+}
 
 // Cached sections (services, trending, shop, visit us) prerender into the static shell;
 // the shop status and offers depend on the current time and stream in <Suspense>.
@@ -25,6 +36,7 @@ export default function HomePage() {
 
   return (
     <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 px-4 py-4 md:gap-12 md:py-8">
+      <BusinessJsonLd />
       <div className="flex flex-col gap-5">
         <Suspense fallback={<ShopStatusBannerSkeleton />}>
           <ShopStatusBanner />

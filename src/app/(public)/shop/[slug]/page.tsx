@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { JsonLd } from "@/components/shared/json-ld";
 import { PageSection } from "@/components/shared/page-section";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -11,35 +12,40 @@ import { ProductPurchase } from "@/features/cart/components/product-purchase";
 import { ProductGallery } from "@/features/catalog/components/product-gallery";
 import { ProductSpecs } from "@/features/catalog/components/product-specs";
 import { ShareButton } from "@/features/catalog/components/share-button";
+import { productJsonLd } from "@/features/catalog/json-ld";
 import { ShopProductCard } from "@/features/catalog/components/shop-results";
 import { StockBadge } from "@/features/catalog/components/stock-badge";
 import {
   getCategories,
   getProduct,
-  getProductSlugs,
+  getProductIndex,
   getRelatedProducts,
 } from "@/features/catalog/queries";
 import { DeliveryCard } from "@/features/home/components/delivery-card";
 import { discountPercent } from "@/features/offers/display";
 import { InfoBanner } from "@/features/services/components/info-banner";
 import { formatLKR } from "@/lib/money";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
 // Published products prerender at build; new ones render on their first request.
 export async function generateStaticParams() {
-  return (await getProductSlugs()).map((slug) => ({ slug }));
+  return (await getProductIndex()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const result = await getProduct((await params).slug);
   if (!result || !("product" in result)) return {};
   const { product } = result;
-  return {
+  const base = pageMetadata({
     title: product.name,
-    description: product.description ?? undefined,
-    openGraph: product.image ? { images: [{ url: product.image.src }] } : undefined,
-  };
+    description: product.description ?? product.name,
+    path: `/shop/${product.slug}`,
+  });
+  return product.image
+    ? { ...base, openGraph: { ...base.openGraph, images: [{ url: product.image.src }] } }
+    : base;
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -49,11 +55,12 @@ export default async function ProductPage({ params }: Props) {
   if ("redirectTo" in result) permanentRedirect(`/shop/${result.redirectTo}`);
   const { product } = result;
 
-  const [related, categories, t, tCatalog] = await Promise.all([
+  const [related, categories, t, tCatalog, tShop] = await Promise.all([
     getRelatedProducts(product),
     getCategories(),
     getTranslations("product"),
     getTranslations("catalog"),
+    getTranslations("shop"),
   ]);
   // "Browse all" opens the product's top-level shop category.
   const own = categories.find((c) => c.id === product.category.id);
@@ -63,6 +70,14 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-4 py-4 md:py-8">
+      <JsonLd data={productJsonLd(product)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: tShop("title"), path: "/shop" },
+          ...(topLevel ? [{ name: topLevel.name, path: `/shop?category=${topLevel.slug}` }] : []),
+          { name: product.name, path: `/shop/${product.slug}` },
+        ])}
+      />
       <div className="flex items-center justify-between">
         <Link
           href="/shop"

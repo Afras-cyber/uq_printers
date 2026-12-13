@@ -5,7 +5,15 @@ import { shopClosedReasons, type OpeningHours, type ShopInfo, type ShopStatus } 
 type Tables = Database["public"]["Tables"];
 export type ShopSettingsRow = Pick<
   Tables["shop_settings"]["Row"],
-  "shop_name" | "phone" | "whatsapp_number" | "email" | "address" | "courier_fee_hint"
+  | "shop_name"
+  | "phone"
+  | "whatsapp_number"
+  | "email"
+  | "address"
+  | "courier_fee_hint"
+  | "quote_valid_days"
+  | "unpaid_expiry_days"
+  | "customer_retention_years"
 >;
 export type OpeningHoursRow = Pick<
   Tables["opening_hours"]["Row"],
@@ -60,6 +68,10 @@ export function toShopInfo(
     email: settings?.email ?? null,
     address: settings?.address ?? null,
     courierFeeHint: settings?.courier_fee_hint ?? null,
+    // Column defaults from the settings migration, used only if the row is missing.
+    quoteValidDays: settings?.quote_valid_days ?? 7,
+    unpaidExpiryDays: settings?.unpaid_expiry_days ?? 3,
+    customerRetentionYears: settings?.customer_retention_years ?? 3,
     hours: toOpeningHours(hours),
     upcomingClosures: closures.map(({ date, reason, kind }) => ({ date, reason, kind })),
   };

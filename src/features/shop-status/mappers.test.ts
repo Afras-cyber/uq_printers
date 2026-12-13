@@ -56,6 +56,11 @@ describe("toShopInfo", () => {
     const info = toShopInfo(null, [], [{ date: "2026-12-23", reason: "Poya day", kind: "poya" }]);
     expect(info.name).toBe("Unique Printers");
     expect(info.phone).toBeNull();
+    expect(info).toMatchObject({
+      quoteValidDays: 7,
+      unpaidExpiryDays: 3,
+      customerRetentionYears: 3,
+    });
     expect(info.upcomingClosures).toEqual([
       { date: "2026-12-23", reason: "Poya day", kind: "poya" },
     ]);
