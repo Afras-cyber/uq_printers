@@ -41,7 +41,9 @@ async function openCart(
 
 const summary = (page: Page) => page.getByRole("region", { name: "Order summary" });
 const value = (page: Page, label: string) =>
-  summary(page).locator("dt", { hasText: new RegExp(`^${label.replace(/[()]/g, "\\$&")}$`) }).locator("+ dd");
+  summary(page)
+    .locator("dt", { hasText: new RegExp(`^${label.replace(/[()]/g, "\\$&")}$`) })
+    .locator("+ dd");
 
 test.describe("cart page", () => {
   test("empty cart points to the shop", async ({ page }) => {
@@ -79,7 +81,9 @@ test.describe("cart page", () => {
 
     await page.getByRole("button", { name: "Remove Geometry Box" }).click();
     await expect(value(page, "Total (excl. delivery)")).toHaveText("Rs. 540");
-    await expect(page.getByRole("banner").getByRole("link", { name: "Cart, 3 items" })).toBeVisible();
+    await expect(
+      page.getByRole("banner").getByRole("link", { name: "Cart, 3 items" }),
+    ).toBeVisible();
   });
 
   test("coupon: format check, unknown code, applied discount that survives a reload", async ({

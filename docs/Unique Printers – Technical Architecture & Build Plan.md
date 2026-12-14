@@ -811,7 +811,7 @@ Zustand store persisted to `localStorage` with a version number: items hold only
 - **Checkout:** contact details, fulfilment choice, address, area check (shows COD or prepaid rules immediately), coupon field, order summary with totals, shop-closed notice, submit.
 - **Track:** phone + code form, status timeline, quote breakdown with Accept or Decline, messages from shop, payment slip upload when required.
 
-**Checkout price lines.** The order summary lists subtotal, offer discount, delivery (or "Free delivery" with the reason, or "To be confirmed" for courier), COD handling charge (only when COD is chosen, with the amount), and the total. Every change to address, payment method or coupon calls `previewTotals` and updates these lines. A small unticked checkbox asks whether the shop may send offers to the phone number (`marketing_opt_in`).
+**Checkout price lines.** The order summary lists subtotal, offer discount, delivery (or "Free delivery" with the reason, or "To be confirmed" for courier), COD handling charge (only when COD is chosen, with the amount), and the total. Every change to address, payment method or coupon calls `previewTotals` and updates these lines. A small unticked checkbox asks whether the shop may send offers to the phone number (`marketing_opt_in`). At submit the coupon is sent only while its live verdict is `applied` or `better_offer_applied` (anything else would make `place_order` fail with `invalid_coupon`); if `place_order` still rejects it, checkout removes the coupon and shows the new total. Choosing a delivery option that does not allow COD clears a selected COD. The server derives `local_delivery` vs `courier` from the chosen delivery area, never from the browser.
 
 ## 11. Admin panel
 

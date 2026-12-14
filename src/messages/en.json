@@ -376,7 +376,16 @@
     "phoneInvalid": "Enter a valid phone number, e.g. 077 123 4567.",
     "orderCodeRequired": "Enter your order ID.",
     "orderCodeInvalid": "Order IDs look like UP-1042.",
-    "couponInvalid": "Coupon codes use letters, numbers, - and _ (3 to 32 characters)."
+    "couponInvalid": "Coupon codes use letters, numbers, - and _ (3 to 32 characters).",
+    "nameRequired": "Enter your name (at least 2 characters).",
+    "nameTooLong": "Names can be up to 80 characters.",
+    "tooLong": "This is too long.",
+    "emailInvalid": "Enter a valid email address, or leave it empty.",
+    "addressRequired": "Enter your address for delivery.",
+    "townRequired": "Enter your town or city.",
+    "deliveryRequired": "Choose pickup or a delivery area.",
+    "paymentRequired": "Choose how you will pay.",
+    "botCheck": "Complete the security check to place your order."
   },
   "shopStatus": {
     "loading": "Checking whether the shop is open…",
@@ -1026,5 +1035,133 @@
       ]
     },
     "courierHintFallback": "usually Rs. 300 to 500"
+  },
+  "checkout": {
+    "metaTitle": "Checkout",
+    "metaDescription": "Place your order with Unique Printers. No account needed.",
+    "title": "Checkout",
+    "subtitle": "No account needed",
+    "back": "Back to cart",
+    "itemsHeading": "Your items",
+    "detailsHeading": "Your details",
+    "name": {
+      "label": "Full name",
+      "placeholder": "Your name"
+    },
+    "phone": {
+      "label": "Phone / WhatsApp number",
+      "placeholder": "07X XXX XXXX",
+      "hint": "You need this number with your order ID to track the order."
+    },
+    "email": {
+      "label": "Email (optional)",
+      "placeholder": "you@example.com",
+      "hint": "We email order updates when you give one."
+    },
+    "address": {
+      "label": "Address",
+      "placeholder": "House no., street"
+    },
+    "town": {
+      "label": "Town / city",
+      "placeholder": "e.g. Avissawella"
+    },
+    "notes": {
+      "label": "Notes for the shop (optional)",
+      "placeholder": "Anything we should know"
+    },
+    "marketing": "Send me offers on this number now and then. You can stop any time.",
+    "delivery": {
+      "heading": "Delivery area",
+      "pickup": "Pick up at the shop",
+      "pickupBody": "Collect from our shop. Pay cash when you collect, or by bank transfer.",
+      "local": "Delivery with cash on delivery or bank transfer",
+      "localBankOnly": "Delivery · bank transfer only",
+      "fee": "Delivery fee {fee}",
+      "freeFee": "No delivery fee",
+      "courier": "Courier · bank transfer only · fee confirmed by our team",
+      "courierHint": "Courier · bank transfer only · fee confirmed by our team ({hint})"
+    },
+    "payment": {
+      "heading": "Payment method",
+      "cod": "Cash on delivery",
+      "codBody": "Pay in cash when your order arrives, or when you collect it.",
+      "codUnavailable": "Not available for this delivery option",
+      "bank": "Bank transfer",
+      "bankBody": "Upload your payment slip after placing the order."
+    },
+    "closed": "We are closed right now. Your order is saved and we will process it when we open.",
+    "closedOpens": "We are closed right now. Your order is saved and we will process it when we open. {opens}",
+    "botCheckLabel": "Security check",
+    "submit": "Place order",
+    "submitting": "Placing your order…",
+    "redirecting": "Order placed. Opening your confirmation…",
+    "footnote": "You will get an order ID. Track it with your phone number — no account needed.",
+    "outOfStock": "Some items sold out while you were checking out. Your cart has been updated; please review it.",
+    "couponRemoved": "Your coupon no longer applies, so we removed it. Please check the new total."
+  },
+  "order": {
+    "confirmed": {
+      "metaTitle": "Order placed",
+      "title": "Order placed!",
+      "intro": "Thank you. We will confirm your order shortly. You can track it any time.",
+      "idLabel": "Your order ID",
+      "copy": "Copy order ID",
+      "copied": "Order ID copied.",
+      "keepId": "Keep this ID. To track your order you need it together with your phone number: {phone}.",
+      "summaryHeading": "Order summary",
+      "line": "{name} × {qty}",
+      "savings": "Offer savings",
+      "delivery": "Delivery",
+      "deliveryPickup": "Pickup at the shop",
+      "deliveryCourier": "Courier · fee to be confirmed",
+      "deliveryFee": "Delivery fee",
+      "codFee": "COD handling charge",
+      "payment": "Payment",
+      "total": "Total to pay",
+      "totalExclDelivery": "Total (excl. delivery)",
+      "nextHeading": "What happens next",
+      "steps": {
+        "confirm": {
+          "title": "We confirm your order",
+          "body": "Our team checks your order and updates its status."
+        },
+        "deliverCod": {
+          "title": "We prepare and deliver",
+          "body": "Pay cash when your order arrives."
+        },
+        "pickupCod": {
+          "title": "We get it ready",
+          "body": "Pay cash when you collect it at the shop."
+        },
+        "courierFee": {
+          "title": "We confirm the courier fee",
+          "body": "Usually within a working day. We update your order with the final total."
+        },
+        "payBank": {
+          "title": "Pay by bank transfer",
+          "body": "Transfer the total and upload your payment slip."
+        },
+        "payBankAfterFee": {
+          "title": "Then pay by bank transfer",
+          "body": "Transfer the final total and upload your payment slip."
+        },
+        "track": {
+          "title": "Track any time",
+          "body": "Use your phone number and order ID."
+        }
+      },
+      "uploadSlip": "Upload payment slip",
+      "chat": "Chat with us about this order",
+      "chatMessage": "Hi! I have a question about my order {code}.",
+      "track": "Track this order",
+      "continue": "Continue shopping",
+      "question": "Have a question? Chat with us and mention your order ID.",
+      "noAccessTitle": "Open your order from the track page",
+      "noAccessBody": "For your privacy this page only opens on the device that placed the order. Track it with your phone number and order ID instead.",
+      "loading": "Loading your order…",
+      "deliveryAreaCod": "{area} · COD",
+      "savingsAmount": "− {amount}"
+    }
   }
 }

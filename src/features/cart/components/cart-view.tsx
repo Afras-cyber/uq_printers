@@ -141,7 +141,7 @@ export function CartView() {
   );
 }
 
-function EmptyCart() {
+export function EmptyCart() {
   const t = useTranslations("cart.page");
   return (
     <Card className="flex flex-col items-center gap-4 px-6 py-12 text-center">
@@ -157,7 +157,7 @@ function EmptyCart() {
   );
 }
 
-function CartSkeleton({ label }: { label: string }) {
+export function CartSkeleton({ label }: { label: string }) {
   return (
     <div aria-busy="true" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
       <span className="sr-only">{label}</span>
