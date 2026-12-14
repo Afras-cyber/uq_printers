@@ -12,6 +12,8 @@ const info: ShopInfo = {
   quoteValidDays: 7,
   unpaidExpiryDays: 3,
   customerRetentionYears: 3,
+  reloadMinCents: 5000,
+  reloadMaxCents: 500000,
   hours: Array.from({ length: 7 }, (_, weekday) =>
     weekday === 5
       ? { weekday, isClosed: true, opens: null, closes: null }

@@ -60,6 +60,8 @@ describe("toShopInfo", () => {
       quoteValidDays: 7,
       unpaidExpiryDays: 3,
       customerRetentionYears: 3,
+      reloadMinCents: 5000,
+      reloadMaxCents: 500000,
     });
     expect(info.upcomingClosures).toEqual([
       { date: "2026-12-23", reason: "Poya day", kind: "poya" },

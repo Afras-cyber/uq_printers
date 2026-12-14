@@ -12,7 +12,7 @@ import { InfoBanner } from "./info-banner";
 import { JobTypes } from "./job-types";
 import { PriceTable } from "./price-table";
 import { RecentWork } from "./recent-work";
-import { RequestSlot, type RequestKind } from "./request-slot";
+import { RequestSection, type RequestKind } from "./request-section";
 import { ServiceHeader } from "./service-header";
 import { ServicePickers } from "./service-pickers";
 
@@ -54,6 +54,11 @@ export async function ServicePage({ service }: { service: ServiceDetail }) {
       options: config.finishes.length > 0 ? options(["none", ...config.finishes]) : [],
     },
   ];
+  // The occasion chips and spec pickers whose URL choices the quote form sends along.
+  const optionKeys = [
+    { key: "occasion", values: config.occasions },
+    ...specGroups.map((g) => ({ key: g.key, values: g.options.map((o) => o.value) })),
+  ].filter((k) => k.values.length > 0);
   const unit =
     config.priceUnit && t.has(`units.${config.priceUnit}`) ? t(`units.${config.priceUnit}`) : null;
   const isReload = service.slug === "mobile-reload";
@@ -138,9 +143,10 @@ export async function ServicePage({ service }: { service: ServiceDetail }) {
         return <ClosedDaysNote kind={isReload ? "reloads" : "requests"} />;
       default:
         return (
-          <RequestSlot
+          <RequestSection
             kind={block.slice("request:".length) as RequestKind}
-            serviceName={service.name}
+            service={service}
+            optionKeys={optionKeys}
           />
         );
     }

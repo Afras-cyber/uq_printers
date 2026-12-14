@@ -32,7 +32,7 @@ export async function getShopInfo(): Promise<ShopInfo> {
     supabase
       .from("shop_settings")
       .select(
-        "shop_name, phone, whatsapp_number, email, address, courier_fee_hint, quote_valid_days, unpaid_expiry_days, customer_retention_years",
+        "shop_name, phone, whatsapp_number, email, address, courier_fee_hint, quote_valid_days, unpaid_expiry_days, customer_retention_years, reload_min_cents, reload_max_cents",
       )
       .maybeSingle(),
     supabase.from("opening_hours").select("weekday, opens, closes, is_closed").order("weekday"),

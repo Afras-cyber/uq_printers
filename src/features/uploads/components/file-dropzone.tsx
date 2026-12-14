@@ -17,10 +17,20 @@ type FileDropzoneProps = {
   onRemove: (key: string) => void;
   /** Already-translated field error (e.g. "add at least one file"). */
   error?: string;
+  /** Overrides the "Tap to upload…" line, e.g. "Upload your design (optional)". */
+  title?: string;
 };
 
 /** "Tap to upload" area + file rows (Bank transfer – Upload slip – Light.png). */
-export function FileDropzone({ purpose, items, full, onAdd, onRemove, error }: FileDropzoneProps) {
+export function FileDropzone({
+  purpose,
+  items,
+  full,
+  onAdd,
+  onRemove,
+  error,
+  title,
+}: FileDropzoneProps) {
   const t = useTranslations("uploads");
   const id = useId();
   const [dragging, setDragging] = useState(false);
@@ -51,7 +61,7 @@ export function FileDropzone({ purpose, items, full, onAdd, onRemove, error }: F
       >
         <Upload aria-hidden="true" className="size-7 text-accent" />
         <span className="text-body-lg font-medium text-text-primary">
-          {t(purpose === "slip" ? "tapSlip" : "tapPrint")}
+          {title ?? t(purpose === "slip" ? "tapSlip" : "tapPrint")}
         </span>
         <span id={hintId} className="text-small text-text-secondary">
           {t(purpose === "slip" ? "hintSlip" : "hintPrint", { max: rules.maxFiles })}

@@ -386,7 +386,15 @@
     "townRequired": "Enter your town or city.",
     "deliveryRequired": "Choose pickup or a delivery area.",
     "paymentRequired": "Choose how you will pay.",
-    "botCheck": "Complete the security check to place your order."
+    "botCheck": "Complete the security check to place your order.",
+    "quantityRequired": "Enter how many you need.",
+    "quantityInvalid": "Enter a whole number from 1 to 10,000.",
+    "dateInvalid": "Enter a valid date.",
+    "descriptionRequired": "Tell us what you need printed.",
+    "paperSizeRequired": "Choose a paper size.",
+    "fileRequired": "Upload the file you want printed.",
+    "mobileInvalid": "Enter a Sri Lankan mobile number, e.g. 077 123 4567.",
+    "amountRange": "Enter a whole-rupee amount from {min} to {max}."
   },
   "shopStatus": {
     "loading": "Checking whether the shop is open…",
@@ -636,7 +644,6 @@
         "custom": "Tell us what you need",
         "reload": "Request a reload"
       },
-      "soon": "Online requests open soon. Until then, visit us in Avissawella or ask a question on WhatsApp.",
       "whatsapp": "Ask a question on WhatsApp",
       "whatsappMessage": "Hi Unique Printers, I have a question about {service}.",
       "noCharge": "We reply with a price and timeline. Nothing is charged until you confirm."
@@ -1184,6 +1191,60 @@
       "network": "Upload failed. Check your connection and try again.",
       "tooMany": "You can add up to {count} files.",
       "rate_limited": "Too many uploads. Please wait a few minutes and try again."
+    }
+  },
+  "requests": {
+    "fields": {
+      "name": "Full name",
+      "namePlaceholder": "Your name",
+      "phone": "Phone / WhatsApp number",
+      "phonePlaceholder": "07X XXX XXXX",
+      "quantity": "Quantity",
+      "quantityPlaceholder": "e.g. 150",
+      "copies": "Copies",
+      "copiesPlaceholder": "e.g. 20",
+      "eventDate": "Event date",
+      "neededBy": "Needed by",
+      "notes": "Notes",
+      "notesPlaceholder": "Wording, colours, language…",
+      "description": "What do you need printed?",
+      "descriptionPlaceholder": "e.g. 20 posters, A3, colour",
+      "paperSize": "Paper size",
+      "reloadPhone": "Mobile number to reload",
+      "reloadPhoneHint": "We also use this number to find your order.",
+      "customAmount": "Amount (Rs.)",
+      "customAmountPlaceholder": "e.g. 750",
+      "customAmountHint": "Whole rupees from {min} to {max}."
+    },
+    "paperSizes": {
+      "a4": "A4",
+      "a3": "A3"
+    },
+    "upload": {
+      "quote": "Upload your design (optional)",
+      "file": "Upload your file",
+      "custom": "Upload your artwork (optional)"
+    },
+    "submit": {
+      "quote": "Request a quote",
+      "file": "Submit request",
+      "custom": "Request a quote",
+      "reload": "Request reload"
+    },
+    "sending": "Sending…",
+    "waitForUploads": "Please wait until your files finish uploading.",
+    "startingDesign": "Starting from the design “{title}”. Your options are filled in from it.",
+    "botCheckLabel": "Security check",
+    "reloadSummary": "{network} reload of {amount}, paid by bank transfer.",
+    "reloadPickAmount": "Choose an amount, or enter one from {min} to {max}.",
+    "visitShop": "I will visit the shop",
+    "sent": {
+      "quoteTitle": "Request sent!",
+      "reloadTitle": "Reload requested!",
+      "quoteBody": "We will check your request and send a price and timeline. You can track it any time with your phone number and order ID.",
+      "reloadBody": "Transfer {amount} and upload your payment slip. We top up the number once the payment is confirmed.",
+      "missingFiles": "Some of your files did not reach us. Please send them on WhatsApp and mention your order ID.",
+      "keepId": "Keep this ID. You need it with your phone number to track your request."
     }
   }
 }

@@ -788,7 +788,7 @@ Use two-argument `revalidateTag(tag, 'max')` (or `updateTag(tag)` in Server Acti
 - One zod schema per form in `features/*/schemas.ts`. The client uses `zodResolver`; the server action calls `schema.safeParse` again.
 - Use `Controller` only for custom inputs; prefer `register`. Submit buttons show a pending state and are disabled while submitting to prevent double orders. Generate the idempotency key once per form mount.
 - Show field errors under inputs in `danger` colour with an icon, never colour alone. Focus the first invalid field.
-- Long forms (quote request) are split into steps with a progress indicator, with the state kept in the form and saved to `sessionStorage` so a refresh does not lose it.
+- Long forms (quote request) are split into steps with a progress indicator, with the state kept in the form and saved to `sessionStorage` so a refresh does not lose it. Implemented (S7.3) as one short form per service, matching Figma, with typed answers saved to `sessionStorage['up_request_<slug>']`; picker choices and a starting gallery design live in the URL (`?design=&size=&paper=&finish=&occasion=`), so the gallery's quote button pre-fills the form. Every request form asks for the customer's name (the RPCs need it, even where Figma omits it); the reload form's single number is both the reloaded and the tracking number.
 
 ### Cart
 

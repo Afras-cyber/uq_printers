@@ -48,6 +48,9 @@ export type ShopInfo = {
   quoteValidDays: number;
   unpaidExpiryDays: number;
   customerRetentionYears: number;
+  /** Mobile reload amount limits (whole rupees, checked again by place_reload). */
+  reloadMinCents: number;
+  reloadMaxCents: number;
   /** All seven weekdays, Sunday first. */
   hours: OpeningHours[];
   /** Closures from today onwards, soonest first. */
