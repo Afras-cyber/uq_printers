@@ -678,7 +678,7 @@ type ActionResult<T> =
       message: string; fieldErrors?: Record<string, string[]> };
 ```
 
-Every public action runs the same pipeline: parse with zod → verify Turnstile → check rate limit and idempotency key → call the Postgres function with the admin client → map the result to `ActionResult`. Put the pipeline in one helper (`lib/action.ts`) so no action can skip a step.
+Every public action runs the same pipeline: parse with zod → verify Turnstile → check rate limit and idempotency key → call the Postgres function with the admin client → map the result to `ActionResult`. Put the pipeline in one helper (`lib/action.ts`) so no action can skip a step. Implementation: `createAction(schema, handler, { guards })` runs zod, then server-only guards from `lib/action-guards.ts` in order (`rateLimitByIp`, `turnstile`), then the handler; `rpcFailure` maps the RPC's `P0001` code to the result. The idempotency key is checked inside `place_order` itself. Display-only `previewTotals` is rate limited but has no Turnstile step (it runs on every cart change).
 
 ### Public actions
 
@@ -790,7 +790,7 @@ Use two-argument `revalidateTag(tag, 'max')` (or `updateTag(tag)` in Server Acti
 
 ### Cart
 
-Zustand store persisted to `localStorage` with a version number: items hold only `productId` and `qty`. Prices shown in the cart come from a fresh fetch of those ids on page load, never from storage. The server recomputes everything at checkout. Implementation: `src/features/cart/store.ts` (key `up_cart`, version 1, rehydrated after mount by `CartHydrator`), fresh prices via `useCartLines()` → read-only `GET /api/cart/lines?ids=` (≤ 50 uuids, cached `minutes`, tagged `product:{id}`).
+Zustand store persisted to `localStorage` with a version number: items hold only `productId` and `qty`. Prices shown in the cart come from a fresh fetch of those ids on page load, never from storage. The server recomputes everything at checkout. Implementation: `src/features/cart/store.ts` (key `up_cart`, version 1, rehydrated after mount by `CartHydrator`), fresh prices via `useCartLines()` → read-only `GET /api/cart/lines?ids=` (≤ 50 uuids, cached `minutes`, tagged `product:{id}`). The store also keeps the typed coupon code (`coupon`), shared by `/cart` and `/checkout`; whether it applies is always decided by `previewTotals` and again by `place_order`. Totals on `/cart` say "Total (excl. delivery)" because delivery is chosen at checkout.
 
 ### Data fetching rules
 

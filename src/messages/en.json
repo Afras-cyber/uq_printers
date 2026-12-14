@@ -375,7 +375,8 @@
     "phoneRequired": "Enter your phone number.",
     "phoneInvalid": "Enter a valid phone number, e.g. 077 123 4567.",
     "orderCodeRequired": "Enter your order ID.",
-    "orderCodeInvalid": "Order IDs look like UP-1042."
+    "orderCodeInvalid": "Order IDs look like UP-1042.",
+    "couponInvalid": "Coupon codes use letters, numbers, - and _ (3 to 32 characters)."
   },
   "shopStatus": {
     "loading": "Checking whether the shop is open…",
@@ -642,7 +643,64 @@
     "increase": "Increase quantity",
     "items": "{count, plural, one {# item} other {# items}}",
     "totalPending": "Rs. …",
-    "view": "View cart"
+    "view": "View cart",
+    "remove": "Remove {name}",
+    "page": {
+      "metaTitle": "Your cart",
+      "metaDescription": "Review your items, apply a coupon and see your total before checkout.",
+      "title": "Your cart",
+      "subtitle": "No account needed",
+      "itemsHeading": "Your items",
+      "loading": "Loading your cart…",
+      "emptyTitle": "Your cart is empty",
+      "emptyBody": "Add exercise books, stationery, story books or past papers from the shop.",
+      "browse": "Browse the shop",
+      "checkout": "Go to checkout",
+      "checkoutNote": "Delivery and payment are chosen at checkout. Prices are checked again when you place the order.",
+      "fixItems": "Fix the items marked above to continue.",
+      "previewFailed": "We could not update your totals.",
+      "retry": "Try again"
+    },
+    "stock": {
+      "out": "Out of stock. Remove it to continue.",
+      "short": "Only {count} left. Lower the quantity to continue."
+    },
+    "unavailable": {
+      "body": "{count, plural, one {# item in your cart is} other {# items in your cart are}} no longer available.",
+      "remove": "Remove unavailable items"
+    },
+    "coupon": {
+      "label": "Coupon code",
+      "placeholder": "Coupon code",
+      "apply": "Apply",
+      "remove": "Remove coupon {code}",
+      "applied": "Coupon {code} applied.",
+      "appliedOffer": "Coupon {code} applied: {title}",
+      "better_offer_applied": "A better offer is already applied, so {code} is not used.",
+      "invalid": "{code} is not a valid coupon code.",
+      "used_up": "Coupon {code} has been fully used.",
+      "limit_reached": "You have already used coupon {code} the maximum number of times.",
+      "not_eligible": "Coupon {code} does not apply to the items in your cart.",
+      "checking": "Checking coupon…"
+    },
+    "summary": {
+      "heading": "Order summary",
+      "offerApplied": "Offer applied: {title}",
+      "freeDelivery": "Free delivery: {label}",
+      "freeDeliveryPlain": "Free delivery applies to this order.",
+      "subtotal": "Subtotal",
+      "savings": "Offer savings",
+      "savingsAmount": "− {amount}",
+      "delivery": "Delivery",
+      "deliveryAtCheckout": "Chosen at checkout",
+      "deliveryPending": "Confirmed by our team",
+      "deliveryFree": "Free",
+      "codFee": "COD handling charge",
+      "total": "Total",
+      "totalExclDelivery": "Total (excl. delivery)",
+      "updating": "Updating totals…"
+    },
+    "quantityOf": "Quantity of {name}"
   },
   "shop": {
     "metaTitle": "Shop",

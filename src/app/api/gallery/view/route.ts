@@ -1,4 +1,3 @@
-import { createHmac } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import {
@@ -8,7 +7,8 @@ import {
   viewedToday,
   withView,
 } from "@/features/gallery/view-cookie";
-import { getServerEnv, isProduction } from "@/lib/env";
+import { isProduction } from "@/lib/env";
+import { clientIpFrom, consumeRateLimit, rateLimitKey } from "@/lib/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 const bodySchema = z.object({ designId: z.uuid() });
@@ -30,22 +30,14 @@ export async function POST(request: NextRequest) {
   const viewed = viewedToday(request.cookies.get(VIEW_COOKIE)?.value);
   if (viewed.includes(designId)) return done;
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const ipHash = createHmac("sha256", getServerEnv().ORDER_COOKIE_SECRET)
-    .update(`design-view:${ip}`)
-    .digest("base64url")
-    .slice(0, 22);
-
   try {
-    const supabase = createAdminClient();
-    const allowed = await supabase.rpc("consume_rate_limit", {
-      p_key: `design_view:${ipHash}`,
-      p_limit: VIEWS_PER_HOUR,
-      p_window_seconds: 3600,
-    });
-    if (allowed.error) throw allowed.error;
-    if (allowed.data) {
-      const recorded = await supabase.rpc("record_design_event", {
+    const allowed = await consumeRateLimit(
+      rateLimitKey("design_view", clientIpFrom(request.headers)),
+      VIEWS_PER_HOUR,
+      3600,
+    );
+    if (allowed) {
+      const recorded = await createAdminClient().rpc("record_design_event", {
         p_design_id: designId,
         p_kind: "view",
       });

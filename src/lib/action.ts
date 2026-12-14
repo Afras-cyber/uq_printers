@@ -30,11 +30,22 @@ export function fail(code: ActionErrorCode, fieldErrors?: Record<string, string[
   return { ok: false, code, message: `errors.${code}`, ...(fieldErrors && { fieldErrors }) };
 }
 
-// Pipeline every action goes through. Today: zod parse → handler → error mapping.
-// S6.2 adds Turnstile, rate limit and idempotency steps here so no action can skip them.
+/** A pipeline step before the handler: `null` lets the call through, a failure stops it. */
+export type ActionGuard<Input> = (input: Input) => Promise<ActionFailure | null>;
+
+type ActionOptions<Input> = {
+  /**
+   * Run in order after zod parsing (server-only guards in `action-guards.ts`: rate limit,
+   * Turnstile). Idempotency keys are enforced inside the order RPCs themselves.
+   */
+  guards?: ActionGuard<Input>[];
+};
+
+// Pipeline every action goes through: zod parse → guards → handler → error mapping.
 export function createAction<Schema extends z.ZodType, T>(
   schema: Schema,
   handler: (input: z.output<Schema>) => Promise<ActionResult<T>>,
+  { guards = [] }: ActionOptions<z.output<Schema>> = {},
 ) {
   return async (rawInput: unknown): Promise<ActionResult<T>> => {
     const parsed = schema.safeParse(rawInput);
@@ -44,6 +55,10 @@ export function createAction<Schema extends z.ZodType, T>(
     }
 
     try {
+      for (const guard of guards) {
+        const failure = await guard(parsed.data);
+        if (failure) return failure;
+      }
       return await handler(parsed.data);
     } catch (error) {
       // Log only the error class: driver messages can contain phone numbers or addresses.
@@ -54,4 +69,20 @@ export function createAction<Schema extends z.ZodType, T>(
       return fail("server");
     }
   };
+}
+
+// Order RPCs raise P0001 with an ActionResult code as the message (S6.1 migration).
+const RPC_FAILURE_CODES = new Set<ActionErrorCode>([
+  "validation",
+  "out_of_stock",
+  "invalid_coupon",
+  "forbidden",
+  "conflict",
+]);
+
+/** Maps a domain error raised by an order RPC to its failure, or null for anything else. */
+export function rpcFailure(error: { code?: string; message: string }): ActionFailure | null {
+  if (error.code !== "P0001") return null;
+  const code = error.message as ActionErrorCode;
+  return RPC_FAILURE_CODES.has(code) ? fail(code) : null;
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { createAction, fail, ok } from "./action";
+import { createAction, fail, ok, rpcFailure } from "./action";
 import en from "@/messages/en.json";
 
 const schema = z.object({ name: z.string().min(1), qty: z.number().int().positive() });
@@ -27,6 +27,66 @@ describe("createAction", () => {
     await expect(action({ name: "Pen", qty: 1 })).resolves.toEqual(fail("server"));
     expect(JSON.stringify(log.mock.calls)).not.toContain("+94771234567");
     log.mockRestore();
+  });
+});
+
+describe("createAction guards", () => {
+  it("runs guards in order after parsing and stops at the first failure", async () => {
+    const calls: string[] = [];
+    const handler = vi.fn(async () => ok("done"));
+    const action = createAction(schema, handler, {
+      guards: [
+        async (input) => {
+          calls.push(`rate:${input.name}`);
+          return null;
+        },
+        async () => {
+          calls.push("bot");
+          return fail("bot_check");
+        },
+        async () => {
+          calls.push("never");
+          return null;
+        },
+      ],
+    });
+    await expect(action({ name: "Pen", qty: 1 })).resolves.toEqual(fail("bot_check"));
+    expect(calls).toEqual(["rate:Pen", "bot"]);
+    expect(handler).not.toHaveBeenCalled();
+  });
+
+  it("does not run guards for invalid input", async () => {
+    const guard = vi.fn(async () => null);
+    await createAction(schema, async () => ok(1), { guards: [guard] })({ name: "" });
+    expect(guard).not.toHaveBeenCalled();
+  });
+
+  it("reports a throwing guard as a server failure", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const action = createAction(schema, async () => ok(1), {
+      guards: [
+        async () => {
+          throw new Error("rate limit db down");
+        },
+      ],
+    });
+    await expect(action({ name: "Pen", qty: 1 })).resolves.toEqual(fail("server"));
+    log.mockRestore();
+  });
+});
+
+describe("rpcFailure", () => {
+  it("maps order RPC domain errors to their failure code", () => {
+    expect(rpcFailure({ code: "P0001", message: "out_of_stock" })).toEqual(fail("out_of_stock"));
+    expect(rpcFailure({ code: "P0001", message: "invalid_coupon" })).toEqual(
+      fail("invalid_coupon"),
+    );
+  });
+
+  it("ignores other errors so the action reports them as server failures", () => {
+    expect(rpcFailure({ code: "P0001", message: "server" })).toBeNull();
+    expect(rpcFailure({ code: "P0001", message: "duplicate key" })).toBeNull();
+    expect(rpcFailure({ code: "23505", message: "validation" })).toBeNull();
   });
 });
 
