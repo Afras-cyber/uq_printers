@@ -155,7 +155,8 @@ select lives_ok($$update shop_settings set cod_fee_enabled = true$$, 'manager: c
 select throws_ok(
   $$update shop_settings set shop_name = 'Other'$$, '42501', null, 'manager: cannot change shop info'
 );
-select is((select count(*)::int from audit_log), 1, 'manager: reads audit_log');
+-- Staff writes above are audited too (S9.1 trigger, tested in 09); check the fixture row.
+select is((select count(*)::int from audit_log where action = 'fixture'), 1, 'manager: reads audit_log');
 update customers set tags = '{vip}' where id = '50000000-0000-0000-0000-000000000001';
 select throws_ok(
   $$insert into staff_profiles (user_id, name) values ('10000000-0000-0000-0000-000000000004', 'New')$$,

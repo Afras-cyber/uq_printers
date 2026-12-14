@@ -1,7 +1,10 @@
 import { randomInt } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { uniqueClientAddress } from "./support/client-address";
 import { cancelOrders, createServiceClient } from "./support/db";
+
+test.use(uniqueClientAddress);
 
 // Requests create real orders on the dev DB (they cannot be deleted: order_events is
 // append-only). Names start with "E2E", each worker uses its own random phone and cancels its

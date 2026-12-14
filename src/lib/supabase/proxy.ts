@@ -3,7 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { publicEnv } from "@/lib/env";
 import type { Database } from "@/types/database";
 
-// Refreshes the staff session cookies and reports whether a verified user is signed in.
+// Refreshes the staff session cookies and returns the verified claims (null when signed out).
+// `response()` reads the latest response, so cookies set by a later signOut() are included.
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
 
@@ -34,5 +35,5 @@ export async function updateSession(request: NextRequest) {
   // getClaims() verifies the JWT; never trust getSession() on the server.
   const { data } = await supabase.auth.getClaims();
 
-  return { response, userId: data?.claims.sub ?? null };
+  return { supabase, claims: data?.claims ?? null, response: () => response };
 }

@@ -1,6 +1,7 @@
 import { randomInt } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { uniqueClientAddress } from "./support/client-address";
 import { cancelOrders, createServiceClient } from "./support/db";
 
 // Orders are created straight through the service-role RPCs (as the request forms do) and
@@ -47,13 +48,7 @@ async function track(page: Page, phone: string, code: string) {
   await page.getByRole("button", { name: "Track order" }).click();
 }
 
-// An address per test (IPv6 documentation range), so the per-address limits and failure
-// count never span tests, projects or earlier runs.
-test.use({
-  extraHTTPHeaders: async ({}, provide) => {
-    await provide({ "x-forwarded-for": `2001:db8::${randomInt(1, 2 ** 32).toString(16)}` });
-  },
-});
+test.use(uniqueClientAddress);
 
 test.beforeEach(() => {
   test.skip(!db, "needs Supabase keys in .env.local");

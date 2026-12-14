@@ -17,7 +17,8 @@
     "db:seed": "sh -c 'set -a && . ./.env.local && set +a && test -n \"$SUPABASE_DB_URL\" && supabase db push --include-seed --remote=\"$SUPABASE_DB_URL\"'",
     "db:test": "sh -c 'set -a && . ./.env.local && set +a && test -n \"$SUPABASE_DB_URL\" && supabase test db --remote=\"$SUPABASE_DB_URL\" --yes'",
     "gen:types": "sh -c 'set -a && . ./.env.local && set +a && test -n \"$SUPABASE_DB_URL\" && supabase gen types --lang=typescript --remote=\"$SUPABASE_DB_URL\" --schema public > src/types/database.ts && prettier --write src/types/database.ts'",
-    "db:migrations": "sh -c 'set -a && . ./.env.local && set +a && test -n \"$SUPABASE_DB_URL\" && supabase migration list --remote=\"$SUPABASE_DB_URL\"'"
+    "db:migrations": "sh -c 'set -a && . ./.env.local && set +a && test -n \"$SUPABASE_DB_URL\" && supabase migration list --remote=\"$SUPABASE_DB_URL\"'",
+    "seed:admin": "node scripts/seed-admin.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.13",

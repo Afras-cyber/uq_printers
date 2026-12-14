@@ -1,6 +1,7 @@
 import { randomInt } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { uniqueClientAddress } from "./support/client-address";
 import { cancelOrders, createServiceClient, e2eStaffId, sendQuote } from "./support/db";
 
 // Bank transfer slip upload (S8.3). Orders are created through the same service-role RPCs the
@@ -77,13 +78,7 @@ async function paymentRecord(code: string) {
   return data;
 }
 
-// An address per test (IPv6 documentation range), so the per-address track limit (5 / 15 min)
-// never spans tests, projects or earlier runs.
-test.use({
-  extraHTTPHeaders: async ({}, provide) => {
-    await provide({ "x-forwarded-for": `2001:db8::${randomInt(1, 2 ** 32).toString(16)}` });
-  },
-});
+test.use(uniqueClientAddress);
 
 test.beforeEach(() => {
   test.skip(!db, "needs Supabase keys in .env.local");

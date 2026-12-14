@@ -1699,6 +1699,16 @@ export type Database = {
         };
         Returns: undefined;
       };
+      write_audit: {
+        Args: {
+          p_action: string;
+          p_actor: string;
+          p_diff?: Json;
+          p_row_id?: string;
+          p_table?: string;
+        };
+        Returns: string;
+      };
     };
     Enums: {
       closure_kind: "poya" | "holiday" | "other";

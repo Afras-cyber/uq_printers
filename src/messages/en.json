@@ -396,7 +396,12 @@
     "mobileInvalid": "Enter a Sri Lankan mobile number, e.g. 077 123 4567.",
     "amountRange": "Enter a whole-rupee amount from {min} to {max}.",
     "messageRequired": "Write a message first.",
-    "slipRequired": "Upload your payment slip first."
+    "slipRequired": "Upload your payment slip first.",
+    "emailRequired": "Enter your email address.",
+    "loginEmailInvalid": "Enter a valid email address.",
+    "passwordRequired": "Enter your password.",
+    "totpInvalid": "Enter the 6-digit code from your authenticator app.",
+    "totpWrong": "That code did not work. Check the time on your phone and try the newest code."
   },
   "shopStatus": {
     "loading": "Checking whether the shop is open…",
@@ -1483,5 +1488,58 @@
     "trackOrder": "Track this order",
     "chat": "Ask us about this payment",
     "chatMessage": "Hi! I have a question about paying for order {code}."
+  },
+  "admin": {
+    "auth": {
+      "metaTitle": "Staff sign in",
+      "brand": "Unique Printers",
+      "title": "Staff sign in",
+      "subtitle": "For shop staff only. Customers can track orders on the main site.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "expired": "For your security you were signed out after 12 hours. Please sign in again.",
+      "loading": "Loading…",
+      "toSite": "Go to the shop website",
+      "errors": {
+        "invalid": "Email or password is incorrect, or this account has no staff access."
+      },
+      "totp": {
+        "title": "Two-step sign-in",
+        "subtitle": "Enter the 6-digit code from your authenticator app.",
+        "code": "6-digit code",
+        "submit": "Verify",
+        "submitting": "Checking…",
+        "otherAccount": "Use a different account"
+      },
+      "setup": {
+        "metaTitle": "Set up two-step sign-in",
+        "title": "Set up two-step sign-in",
+        "subtitle": "Owner accounts need a second step. Set it up once with an authenticator app such as Google Authenticator or Microsoft Authenticator.",
+        "start": "Show QR code",
+        "starting": "Preparing…",
+        "scan": "1. Scan this QR code with your authenticator app.",
+        "qrAlt": "QR code for the authenticator app",
+        "manual": "Can't scan it? Enter this key in the app instead:",
+        "copyKey": "Copy key",
+        "copied": "Key copied.",
+        "enter": "2. Enter the 6-digit code the app shows.",
+        "confirm": "Turn on two-step sign-in",
+        "confirming": "Checking…"
+      },
+      "signOut": "Sign out"
+    },
+    "panel": {
+      "metaTitle": "Admin",
+      "title": "Dashboard",
+      "welcome": "Signed in as {name} ({role}).",
+      "pending": "The dashboard, orders and settings arrive in the next admin steps.",
+      "roles": {
+        "owner": "Owner",
+        "manager": "Manager",
+        "staff": "Staff"
+      }
+    }
   }
 }

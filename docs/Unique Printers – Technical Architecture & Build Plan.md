@@ -460,6 +460,7 @@ The site takes phone numbers, addresses, uploaded files and payment slips, so se
 - Supabase Auth with email + password. Public sign-up is **disabled** in `config.toml` and in the hosted dashboard. Staff are invited by an `owner` from the admin panel.
 - `src/proxy.ts` (Next.js 16 proxy) refreshes the session and redirects any `/admin/*` request without a valid staff session to `/admin/login`. The check is repeated in the admin layout (server) and again by RLS, so one layer failing does not open the panel.
 - Roles: `owner` (everything, staff management, settings, bank details), `manager` (orders, catalogue, offers, gallery, settings except bank and staff), `staff` (view and process orders, update stock, reply to customers). Exact permissions are in section 11.
+- Implementation (S9.1, ADR-004): the session age is counted from the JWT `amr` sign-in time (12 h, enforced in the proxy and the layout); login limits are 10 attempts per address and 5 failures per email per 15 minutes; owners must set up TOTP at first sign-in (`/admin/login/setup`); a role below a page's minimum gets a 404; every staff-writable table has an `audit_staff_write` trigger, and service-role admin writes call `write_audit`. `pnpm seed:admin` creates the first owner.
 
 ### Order access without accounts
 

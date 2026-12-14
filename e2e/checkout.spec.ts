@@ -1,7 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { randomInt } from "node:crypto";
+import { uniqueClientAddress } from "./support/client-address";
 import { cancelOrders, createServiceClient } from "./support/db";
+
+test.use(uniqueClientAddress);
 
 async function expectNoAxeViolations(page: Page) {
   for (const colorScheme of ["light", "dark"] as const) {
