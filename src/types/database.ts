@@ -1546,6 +1546,18 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      compute_order_pricing: {
+        Args: {
+          p_coupon_code?: string;
+          p_delivery_area_id?: string;
+          p_fulfilment?: Database["public"]["Enums"]["fulfilment"];
+          p_items: Json;
+          p_now?: string;
+          p_payment_method?: Database["public"]["Enums"]["payment_method"];
+          p_phone?: string;
+        };
+        Returns: Json;
+      };
       consume_rate_limit: {
         Args: { p_key: string; p_limit: number; p_window_seconds: number };
         Returns: boolean;
@@ -1566,6 +1578,38 @@ export type Database = {
         Returns: boolean;
       };
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
+      offer_covers_product: {
+        Args: { p_offer_id: string; p_product_id: string };
+        Returns: boolean;
+      };
+      place_order: {
+        Args: {
+          p_address?: Json;
+          p_coupon_code?: string;
+          p_delivery_area_id?: string;
+          p_email?: string;
+          p_fulfilment: Database["public"]["Enums"]["fulfilment"];
+          p_idempotency_key: string;
+          p_items: Json;
+          p_marketing_opt_in?: boolean;
+          p_name: string;
+          p_notes?: string;
+          p_payment_method: Database["public"]["Enums"]["payment_method"];
+          p_phone: string;
+        };
+        Returns: Json;
+      };
+      preview_totals: {
+        Args: {
+          p_coupon_code?: string;
+          p_delivery_area_id?: string;
+          p_fulfilment?: Database["public"]["Enums"]["fulfilment"];
+          p_items: Json;
+          p_payment_method?: Database["public"]["Enums"]["payment_method"];
+          p_phone?: string;
+        };
+        Returns: Json;
+      };
       record_design_event: {
         Args: { p_design_id: string; p_kind: Database["public"]["Enums"]["design_event_kind"] };
         Returns: boolean;

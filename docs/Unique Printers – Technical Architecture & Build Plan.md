@@ -687,7 +687,7 @@ Every public action runs the same pipeline: parse with zod → verify Turnstile 
 | `placeShopOrder` | name, phone, email?, items\[{productId, qty}\], fulfilment, address, deliveryAreaId, paymentMethod, couponCode?, notes, idempotencyKey, turnstileToken | RPC `place_order` | order code, totals, next step |
 | `submitQuoteRequest` | service, spec fields, name, phone, email?, fileIds\[\], designId?, idempotencyKey, turnstileToken | RPC `submit_quote` | order code |
 | `submitReloadOrder` | provider, mobile number, amount, name, phone, idempotencyKey, turnstileToken | RPC `place_reload` | order code, bank details |
-| `validateCoupon` | code, cart summary | RPC `preview_discount` | discount preview (display only, final check happens in `place_order`) |
+| `validateCoupon` | code, cart summary | RPC `preview_totals` (`coupon.status`) | discount preview (display only, final check happens in `place_order`) |
 | `trackOrder` | phone, code, turnstileToken? | RPC `track_order` | trimmed order view + sets cookie |
 | `acceptQuote` / `declineQuote` | code (cookie required) | RPC `customer_quote_action` | new status |
 | `createUploadUrl` | filename, mime, size, purpose | Storage signed upload URL | signed URL, file id |
@@ -725,6 +725,7 @@ All are `security definer`, set `search_path = public`, validate their inputs ag
 
 | Function | Core responsibilities |
 | --- | --- |
+| `preview_totals` | Display-only totals for cart and checkout through the shared `compute_order_pricing` (subtotal, best discount, coupon status, free delivery, delivery and COD fees). Errors in all order RPCs use the `ActionResult` code as the message (`validation`, `out_of_stock`, `invalid_coupon`, `forbidden`, `conflict`) |
 | `place_order` | Check idempotency key; check shop rules and payment matrix; lock products; validate stock; recompute prices; apply best offer or coupon; create `orders`, `order_items`, `payments`, `order_events`; decrement stock; enqueue email; return code and totals |
 | `submit_quote` | Validate service and spec, link uploaded files, create `orders` (kind `quote`) and `quotes`, bump `design_events` if from a design |
 | `place_reload` | Validate provider, number and amount limits, create the order |
