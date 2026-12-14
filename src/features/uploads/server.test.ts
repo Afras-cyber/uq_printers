@@ -8,7 +8,8 @@ const bucket = {
   move: vi.fn(),
   list: vi.fn(),
 };
-const insert = vi.fn();
+const single = vi.fn();
+const insert = vi.fn(() => ({ select: () => ({ single }) }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/admin", () => ({
   createAdminClient: () => ({ storage: { from: () => bucket }, from: () => ({ insert }) }),
@@ -41,7 +42,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   bucket.remove.mockResolvedValue({ data: [], error: null });
   bucket.move.mockResolvedValue({ data: {}, error: null });
-  insert.mockResolvedValue({ error: null });
+  single.mockResolvedValue({ data: { id: "file-1" }, error: null });
 });
 
 describe("inspectUpload", () => {
@@ -83,7 +84,7 @@ describe("attachUploads", () => {
     stored(5000, "%PDF-1.7");
     await expect(
       attachUploads("order-1", "design", [{ fileId: PDF_ID, originalName: "Wedding card.pdf" }]),
-    ).resolves.toBe(1);
+    ).resolves.toEqual(["file-1"]);
     expect(bucket.move).toHaveBeenCalledWith(
       PDF_ID,
       "order-1/0f8c1d2e-aaaa-4bbb-8ccc-1234567890ab.pdf",
@@ -103,7 +104,7 @@ describe("attachUploads", () => {
 
   it("skips rejected files", async () => {
     stored(5000, "MZ not a pdf");
-    await expect(attachUploads("order-1", "design", [{ fileId: PDF_ID }])).resolves.toBe(0);
+    await expect(attachUploads("order-1", "design", [{ fileId: PDF_ID }])).resolves.toEqual([]);
     expect(bucket.move).not.toHaveBeenCalled();
     expect(insert).not.toHaveBeenCalled();
   });

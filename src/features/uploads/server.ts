@@ -55,16 +55,16 @@ type AttachFile = { fileId: string; originalName?: string };
 
 /**
  * Plan §8.10 step 3: after the order exists, re-checks each upload, moves it to
- * `orders/{orderId}/…` and records it in `order_files`. Returns how many were attached;
+ * `orders/{orderId}/…` and records it in `order_files`. Returns the new `order_files` ids;
  * missing or rejected files are skipped (the RPC already verified the ids exist).
  */
 export async function attachUploads(
   orderId: string,
   kind: "design" | "slip",
   files: AttachFile[],
-): Promise<number> {
+): Promise<string[]> {
   const supabase = createAdminClient();
-  let attached = 0;
+  const attached: string[] = [];
   for (const file of files) {
     const upload = await inspectUpload(file.fileId);
     if (!upload) continue;
@@ -73,16 +73,20 @@ export async function attachUploads(
       .from(INCOMING_BUCKET)
       .move(file.fileId, target, { destinationBucket: ORDERS_BUCKET });
     if (moved.error) throw moved.error;
-    const { error } = await supabase.from("order_files").insert({
-      order_id: orderId,
-      path: target,
-      kind,
-      original_name: file.originalName?.slice(0, 200) || null,
-      mime: upload.mime,
-      size: upload.size,
-    });
+    const { data, error } = await supabase
+      .from("order_files")
+      .insert({
+        order_id: orderId,
+        path: target,
+        kind,
+        original_name: file.originalName?.slice(0, 200) || null,
+        mime: upload.mime,
+        size: upload.size,
+      })
+      .select("id")
+      .single();
     if (error) throw error;
-    attached++;
+    attached.push(data.id);
   }
   return attached;
 }

@@ -395,7 +395,8 @@
     "fileRequired": "Upload the file you want printed.",
     "mobileInvalid": "Enter a Sri Lankan mobile number, e.g. 077 123 4567.",
     "amountRange": "Enter a whole-rupee amount from {min} to {max}.",
-    "messageRequired": "Write a message first."
+    "messageRequired": "Write a message first.",
+    "slipRequired": "Upload your payment slip first."
   },
   "shopStatus": {
     "loading": "Checking whether the shop is open…",
@@ -1404,5 +1405,83 @@
       "working": "Cancelling…",
       "done": "Your order was cancelled."
     }
+  },
+  "payment": {
+    "metaTitle": "Bank transfer",
+    "title": "Bank transfer",
+    "back": "Back to your order",
+    "loading": "Loading your order…",
+    "orderTitle": "Order {code}",
+    "fulfilment": {
+      "pickup": "Pickup at the shop",
+      "local_delivery": "Local delivery",
+      "courier": "Courier delivery",
+      "reload": "Mobile reload"
+    },
+    "fulfilmentArea": "{fulfilment} · {area}",
+    "subtotal": {
+      "shop": "Items total",
+      "quote": "Quote total",
+      "reload": "Reload amount"
+    },
+    "discount": "Offer savings",
+    "discountAmount": "− {amount}",
+    "courierFee": "Courier fee",
+    "deliveryFee": "Delivery fee",
+    "free": "Free",
+    "codFee": "COD handling charge",
+    "confirmedByTeam": "Confirmed by our team",
+    "total": "Total to transfer",
+    "feeNotice": "Our team will confirm the exact total with the courier fee in your order status. Transfer that amount, then upload your slip.",
+    "feeNoticeHint": "Our team will confirm the exact total with the courier fee ({hint}) in your order status. Transfer that amount, then upload your slip.",
+    "bank": {
+      "heading": "Bank details",
+      "accountName": "Account name",
+      "bank": "Bank",
+      "branch": "Branch",
+      "accountNumber": "Account number",
+      "copy": "Copy account number",
+      "copied": "Account number copied.",
+      "reference": "Use your order ID {code} as the payment reference.",
+      "missing": "Our bank details are not shown right now. Chat with us and we will send them.",
+      "missingMessage": "Hi! Please send me the bank details to pay for order {code}."
+    },
+    "upload": {
+      "heading": "Upload your slip",
+      "orderId": "Order ID",
+      "submit": "Submit slip",
+      "submitting": "Submitting…",
+      "waitUpload": "Wait for the upload to finish, then submit.",
+      "checkNote": "We check slips during opening hours. Your order status changes to Payment confirmed once verified."
+    },
+    "states": {
+      "feePending": {
+        "title": "Wait for the final total",
+        "body": "You can upload your slip once our team confirms the courier fee. We will update your order status with the amount to transfer."
+      },
+      "received": {
+        "title": "Slip received",
+        "body": "Thank you. We check slips during opening hours. Your order status changes to Payment confirmed once verified."
+      },
+      "paid": {
+        "title": "Payment confirmed",
+        "body": "There is nothing more to pay for this order."
+      },
+      "cod": {
+        "title": "Pay in cash",
+        "body": "You chose cash on delivery or at pickup, so there is no slip to upload."
+      },
+      "notYet": {
+        "title": "Nothing to pay yet",
+        "body": "Accept your quote first. If you choose bank transfer, you can upload your slip here."
+      },
+      "closed": {
+        "title": "This order is closed",
+        "body": "No payment is needed for this order."
+      }
+    },
+    "trackOrder": "Track this order",
+    "chat": "Ask us about this payment",
+    "chatMessage": "Hi! I have a question about paying for order {code}."
   }
 }

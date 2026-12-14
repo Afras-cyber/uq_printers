@@ -8,6 +8,12 @@ values ('Unique Printers', '+94770000000', '+94770000000', 'orders@uniqueprinter
         'Avissawella, Western Province, Sri Lanka', 'Usually Rs. 300 to 500')
 on conflict (singleton) do nothing;
 
+-- Bank account for transfers: a dummy until the owner gives the real one (Plan §17 #3).
+-- Staff-only table; customers see it on /order/[code]/payment through the server.
+insert into public.bank_details (bank_name, branch, account_name, account_number)
+values ('Sample Bank PLC', 'Avissawella', 'Unique Printers', '000000000000')
+on conflict (singleton) do nothing;
+
 -- Opening hours: 08:30–18:30, Friday closed (Plan §17 #2). 0 = Sunday.
 insert into public.opening_hours (weekday, opens, closes, is_closed)
 select d,

@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -48,6 +49,10 @@ test.describe("home page", () => {
   });
 
   test("quick track form validates before leaving the page", async ({ page }) => {
+    // Its own address and phone, so the track limits (per address and per phone) never carry over.
+    await page.setExtraHTTPHeaders({
+      "x-forwarded-for": `2001:db8::${randomInt(1, 2 ** 32).toString(16)}`,
+    });
     await page.goto("/");
     const form = page.getByRole("region", { name: "Track your order" });
     await form.getByRole("button", { name: "Track order" }).click();
@@ -57,14 +62,16 @@ test.describe("home page", () => {
     await expect(phone).toHaveAccessibleDescription("Enter your phone number.");
     await expect(form.getByLabel("Order ID")).toHaveAccessibleDescription("Enter your order ID.");
 
-    await phone.fill("077 123 4567");
+    await phone.fill(`077 ${randomInt(100, 1000)} ${randomInt(1000, 10_000)}`);
     await form.getByLabel("Order ID").fill("up1042");
     await form.getByRole("button", { name: "Track order" }).click();
     // /track takes the hand-off once: it fills the form, clears storage and looks the order up.
     await expect(page).toHaveURL(/\/track$/);
     // The home page stays mounted (hidden) after navigating, so target the /track field.
     await expect(page.locator("#track-code")).toHaveValue("UP-1042");
-    await expect(page.getByRole("alert")).toBeVisible();
+    await expect(
+      page.getByRole("alert").filter({ hasText: "We could not find that order" }),
+    ).toBeVisible();
     expect(await page.evaluate(() => sessionStorage.getItem("up_track_prefill"))).toBeNull();
   });
 

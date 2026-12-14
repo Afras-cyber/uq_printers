@@ -18,8 +18,15 @@ import { trackOrderSchema, type TrackOrderInput, type TrackOrderValues } from ".
 /**
  * /track (Track order – Light.png): phone + order ID → order cookie → /track/[code]. The home
  * shortcut hands its values over in sessionStorage; they are read once, cleared and sent.
+ * `stayOnPage` (e.g. /order/[code]/payment) re-renders the current page with the cookie instead.
  */
-export function TrackForm({ initialCode }: { initialCode?: string }) {
+export function TrackForm({
+  initialCode,
+  stayOnPage,
+}: {
+  initialCode?: string;
+  stayOnPage?: boolean;
+}) {
   const t = useTranslations("tracking.form");
   const tv = useTranslations("validation");
   const tRoot = useTranslations();
@@ -42,7 +49,7 @@ export function TrackForm({ initialCode }: { initialCode?: string }) {
       if (res.ok) {
         const target = `/track/${res.data.code}`;
         // Already on that order's page (it asked for the phone): re-render it with the cookie.
-        if (window.location.pathname === target) router.refresh();
+        if (stayOnPage || window.location.pathname === target) router.refresh();
         else router.push(target);
         return;
       }

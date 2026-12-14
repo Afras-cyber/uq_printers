@@ -47,9 +47,11 @@ async function track(page: Page, phone: string, code: string) {
   await page.getByRole("button", { name: "Track order" }).click();
 }
 
+// An address per test (IPv6 documentation range), so the per-address limits and failure
+// count never span tests, projects or earlier runs.
 test.use({
-  extraHTTPHeaders: {
-    "x-forwarded-for": `198.51.100.${randomInt(1, 255)}, 203.0.113.${randomInt(1, 255)}`,
+  extraHTTPHeaders: async ({}, provide) => {
+    await provide({ "x-forwarded-for": `2001:db8::${randomInt(1, 2 ** 32).toString(16)}` });
   },
 });
 
@@ -118,12 +120,15 @@ test.describe("track order", () => {
     await expect(page.getByRole("link", { name: "Upload payment slip" })).toHaveCount(0);
   });
 
-  test("without the order cookie the page asks for the phone again", async ({ browser }) => {
+  test("without the order cookie the page asks for the phone again", async ({
+    browser,
+    extraHTTPHeaders,
+  }) => {
     const phone = newPhone();
     const code = await newQuote(phone.e164);
     const context = await browser.newContext({
       baseURL: test.info().project.use.baseURL,
-      extraHTTPHeaders: test.info().project.use.extraHTTPHeaders,
+      extraHTTPHeaders,
     });
     const page = await context.newPage();
     await page.goto(`/track/${code}`);

@@ -67,11 +67,13 @@ const runSubmitQuoteRequest = createAction(
     // storage hiccup must not turn it into an error: report how many arrived instead.
     let filesAttached = 0;
     try {
-      filesAttached = await attachUploads(
-        placed.order_id,
-        "design",
-        input.files.map((f) => ({ fileId: f.fileId, originalName: f.name })),
-      );
+      filesAttached = (
+        await attachUploads(
+          placed.order_id,
+          "design",
+          input.files.map((f) => ({ fileId: f.fileId, originalName: f.name })),
+        )
+      ).length;
     } catch (attachError) {
       console.error(
         "[submitQuoteRequest] attach",

@@ -53,3 +53,85 @@ export async function cancelOrders(db: SupabaseClient<Database>, phoneE164: stri
     if (res.error) throw new Error(`cancel ${code}: ${res.error.message}`);
   }
 }
+
+const E2E_STAFF = "E2E Staff";
+
+/**
+ * The active staff member specs act as when they move an order the way staff will (S10.1).
+ * Found or created once and kept: `order_events` is append-only, so a staff member who has
+ * acted cannot be deleted (real staff are deactivated instead).
+ */
+export async function e2eStaffId(db: SupabaseClient<Database>): Promise<string> {
+  const found = await db
+    .from("staff_profiles")
+    .select("id")
+    .eq("name", E2E_STAFF)
+    .eq("is_active", true)
+    .order("created_at")
+    .limit(1)
+    .maybeSingle();
+  if (found.error) throw found.error;
+  if (found.data) return found.data.id;
+
+  const { data, error } = await db.auth.admin.createUser({
+    email: `e2e-staff-${crypto.randomUUID()}@example.test`,
+    email_confirm: true,
+  });
+  if (error) throw error;
+  const profile = await db
+    .from("staff_profiles")
+    .insert({ user_id: data.user.id, name: E2E_STAFF, role: "staff" })
+    .select("id")
+    .single();
+  if (profile.error) throw profile.error;
+  return profile.data.id;
+}
+
+/**
+ * Prices a pending quote and sends it (what the S10.1 quote builder will do): lines, quote
+ * `sent` for 7 days, order totals, then `received → quote_ready` as that staff member.
+ */
+export async function sendQuote(
+  db: SupabaseClient<Database>,
+  staffId: string,
+  code: string,
+  lines: { label: string; amountCents: number }[],
+) {
+  const order = await db.from("orders").select("id, quotes(id)").eq("code", code).single();
+  if (order.error) throw order.error;
+  const quoteId = order.data.quotes?.id;
+  if (!quoteId) throw new Error(`no quote on ${code}`);
+  const total = lines.reduce((sum, l) => sum + l.amountCents, 0);
+
+  const inserted = await db.from("quote_lines").insert(
+    lines.map((l, sort) => ({
+      quote_id: quoteId,
+      label: l.label,
+      amount_cents: l.amountCents,
+      sort,
+    })),
+  );
+  if (inserted.error) throw inserted.error;
+  const now = Date.now();
+  const quote = await db
+    .from("quotes")
+    .update({
+      status: "sent",
+      sent_at: new Date(now).toISOString(),
+      valid_until: new Date(now + 7 * 24 * 60 * 60 * 1000).toISOString(),
+    })
+    .eq("id", quoteId);
+  if (quote.error) throw quote.error;
+  const totals = await db
+    .from("orders")
+    .update({ subtotal_cents: total, total_cents: total })
+    .eq("id", order.data.id);
+  if (totals.error) throw totals.error;
+  const moved = await db.rpc("transition_order", {
+    p_order_id: order.data.id,
+    p_to_status: "quote_ready",
+    p_actor_type: "staff",
+    p_actor_id: staffId,
+  });
+  if (moved.error) throw moved.error;
+}
