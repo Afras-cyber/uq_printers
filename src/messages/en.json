@@ -394,7 +394,8 @@
     "paperSizeRequired": "Choose a paper size.",
     "fileRequired": "Upload the file you want printed.",
     "mobileInvalid": "Enter a Sri Lankan mobile number, e.g. 077 123 4567.",
-    "amountRange": "Enter a whole-rupee amount from {min} to {max}."
+    "amountRange": "Enter a whole-rupee amount from {min} to {max}.",
+    "messageRequired": "Write a message first."
   },
   "shopStatus": {
     "loading": "Checking whether the shop is open…",
@@ -1245,6 +1246,163 @@
       "reloadBody": "Transfer {amount} and upload your payment slip. We top up the number once the payment is confirmed.",
       "missingFiles": "Some of your files did not reach us. Please send them on WhatsApp and mention your order ID.",
       "keepId": "Keep this ID. You need it with your phone number to track your request."
+    }
+  },
+  "tracking": {
+    "metaTitle": "Track order",
+    "metaDescription": "Track your Unique Printers order with your phone number and order ID.",
+    "title": "Track order",
+    "subtitle": "Use your phone number and order ID",
+    "codeSubtitle": "Order {code}",
+    "back": "Back to home",
+    "loading": "Loading your order…",
+    "needPhone": "To open {code} on this device, enter the phone number you used for the order.",
+    "form": {
+      "phone": "Phone number",
+      "phonePlaceholder": "077 123 4567",
+      "code": "Order ID",
+      "codePlaceholder": "UP-1042",
+      "submit": "Track order",
+      "submitting": "Opening…",
+      "botCheck": "Security check"
+    },
+    "orderTitle": "Order {code}",
+    "placed": "Placed {date}",
+    "requested": "Requested {date}",
+    "slipRejected": "We could not accept your payment slip: {reason}. Please upload a new one.",
+    "progress": "Progress",
+    "questions": "Questions about this order?",
+    "chat": "Chat with us on WhatsApp",
+    "status": {
+      "received": "Received",
+      "quote_ready": "Quote ready",
+      "quote_accepted": "Quote accepted",
+      "awaiting_payment": "Awaiting payment",
+      "payment_review": "Checking payment",
+      "payment_confirmed": "Payment confirmed",
+      "confirmed": "Confirmed",
+      "proofing": "Proofing",
+      "printing": "Printing",
+      "packing": "Packing",
+      "ready": "Ready for pickup",
+      "dispatched": "Dispatched",
+      "delivered": "Delivered",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "declined": "Declined",
+      "expired": "Expired"
+    },
+    "steps": {
+      "orderReceived": "Order received",
+      "requestReceived": "Request received",
+      "quoteReady": "Quote ready",
+      "quoteAccepted": "Quote accepted & paid",
+      "payment": "Payment",
+      "confirmed": "Order confirmed",
+      "packing": "Packing",
+      "printing": "Printing",
+      "readyOrDispatched": "Ready / dispatched",
+      "completed": "Completed",
+      "reloaded": "Reload done"
+    },
+    "stepState": {
+      "done": "done",
+      "current": "in progress",
+      "todo": "to come"
+    },
+    "current": {
+      "received": "We are checking your order",
+      "quote_ready": "Waiting for your approval",
+      "quote_accepted": "We are confirming the delivery fee",
+      "awaiting_payment": "Waiting for your payment",
+      "payment_review": "Checking your payment slip",
+      "payment_confirmed": "Payment received",
+      "confirmed": "Confirmed",
+      "proofing": "Preparing your proof",
+      "printing": "In progress",
+      "packing": "Being packed",
+      "ready": "Ready for you to collect",
+      "dispatched": "On the way"
+    },
+    "payment": {
+      "pending": "waiting",
+      "slip_uploaded": "slip received",
+      "confirmed": "paid",
+      "rejected": "slip rejected",
+      "refunded": "refunded"
+    },
+    "quote": {
+      "title": "Your quote is ready",
+      "savings": "Offer savings",
+      "savingsAmount": "− {amount}",
+      "delivery": "Delivery",
+      "validUntil": "Valid until {date}.",
+      "accept": "Accept quote & pay",
+      "changes": "Ask for changes",
+      "question": "Ask a question on WhatsApp",
+      "decline": "Decline quote"
+    },
+    "details": {
+      "heading": "Order details",
+      "line": "{name} × {qty}",
+      "item": "Item",
+      "reload": "Reload",
+      "reloadLine": "{provider} · {phone}",
+      "delivery": "Delivery",
+      "pickup": "Pickup at the shop",
+      "courier": "Courier",
+      "feePending": "{area} · fee to be confirmed",
+      "areaFee": "{area} · {fee}",
+      "areaFree": "{area} · Free",
+      "free": "Free",
+      "confirmedByTeam": "Confirmed by our team",
+      "courierTracking": "Courier",
+      "courierLine": "{courier} · {number}",
+      "payment": "Payment",
+      "paymentStatus": "{method} · {status}",
+      "paymentLater": "Chosen when you accept the quote",
+      "total": "Total",
+      "totalExclDelivery": "Total (excl. delivery)"
+    },
+    "messages": {
+      "heading": "Messages",
+      "shop": "Unique Printers",
+      "you": "You",
+      "meta": "{who} · {at}"
+    },
+    "accept": {
+      "title": "Accept this quote",
+      "description": "Choose how you will pay. We start work once the order is confirmed.",
+      "confirm": "Accept quote",
+      "working": "Accepting…",
+      "done": "Thank you! Your quote is accepted."
+    },
+    "changes": {
+      "title": "Ask for changes",
+      "description": "Tell us what to change. We will update the quote and let you know.",
+      "label": "What should we change?",
+      "placeholder": "e.g. 200 cards instead of 150, matte paper",
+      "send": "Send",
+      "sending": "Sending…",
+      "done": "Message sent. We will update your quote."
+    },
+    "decline": {
+      "title": "Decline this quote?",
+      "description": "Your request will be closed. You can always send a new one.",
+      "keep": "Keep quote",
+      "confirm": "Decline quote",
+      "working": "Declining…",
+      "done": "The quote was declined and the request closed."
+    },
+    "cancel": {
+      "open": "Cancel order",
+      "title": "Cancel this order?",
+      "description": "This cannot be undone.",
+      "reason": "Reason (optional)",
+      "keep": "Keep order",
+      "confirm": "Cancel order",
+      "working": "Cancelling…",
+      "done": "Your order was cancelled."
     }
   }
 }

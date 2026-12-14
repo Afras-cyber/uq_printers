@@ -81,6 +81,7 @@ describe("rpcFailure", () => {
     expect(rpcFailure({ code: "P0001", message: "invalid_coupon" })).toEqual(
       fail("invalid_coupon"),
     );
+    expect(rpcFailure({ code: "P0001", message: "not_found" })).toEqual(fail("not_found"));
   });
 
   it("ignores other errors so the action reports them as server failures", () => {

@@ -47,3 +47,20 @@ export async function consumeRateLimit(
   if (error) throw error;
   return data;
 }
+
+/**
+ * Hits so far in the current window, without counting one (same window maths as
+ * `consume_rate_limit`). Used to require Turnstile after repeated failures.
+ */
+export async function peekRateLimit(key: string, windowSeconds: number, now = Date.now()) {
+  const windowMs = windowSeconds * 1000;
+  const windowStart = new Date(Math.floor(now / windowMs) * windowMs).toISOString();
+  const { data, error } = await createAdminClient()
+    .from("rate_limits")
+    .select("count")
+    .eq("key", key)
+    .eq("window_start", windowStart)
+    .maybeSingle();
+  if (error) throw error;
+  return data?.count ?? 0;
+}

@@ -74,6 +74,7 @@ export function createAction<Schema extends z.ZodType, T>(
 // Order RPCs raise P0001 with an ActionResult code as the message (S6.1 migration).
 const RPC_FAILURE_CODES = new Set<ActionErrorCode>([
   "validation",
+  "not_found",
   "out_of_stock",
   "invalid_coupon",
   "forbidden",

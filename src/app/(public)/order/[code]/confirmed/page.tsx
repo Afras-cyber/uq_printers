@@ -8,10 +8,6 @@ import {
 
 type Props = { params: Promise<{ code: string }> };
 
-// Private, cookie-gated and per-request: there is no useful static shell, and the shared nav
-// reads usePathname() outside <Suspense>, which a dynamic [code] segment cannot prerender.
-export const instant = false;
-
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("order.confirmed");
   return { title: t("metaTitle"), robots: { index: false, follow: false } };

@@ -3,11 +3,27 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { Suspense } from "react";
 import { cn } from "@/lib/cn";
 import { bottomNavItems, isNavItemActive } from "./nav-items";
 
+/**
+ * The active item comes from the URL, which routes with dynamic params (`/track/[code]`) only
+ * know at request time: the prerendered shell shows the same nav with nothing active.
+ */
 export function BottomNav() {
-  const pathname = usePathname();
+  return (
+    <Suspense fallback={<BottomNavList pathname={null} />}>
+      <LiveBottomNav />
+    </Suspense>
+  );
+}
+
+function LiveBottomNav() {
+  return <BottomNavList pathname={usePathname()} />;
+}
+
+function BottomNavList({ pathname }: { pathname: string | null }) {
   const t = useTranslations();
 
   return (
@@ -17,7 +33,7 @@ export function BottomNav() {
     >
       <ul className="mx-auto grid max-w-md grid-cols-5">
         {bottomNavItems.map((item) => {
-          const active = isNavItemActive(item, pathname);
+          const active = pathname !== null && isNavItemActive(item, pathname);
           const Icon = item.icon;
           return (
             <li key={item.key}>

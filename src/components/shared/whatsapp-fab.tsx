@@ -3,12 +3,22 @@
 import { MessageCircle } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { Suspense } from "react";
 import { whatsappHref } from "@/lib/whatsapp";
 
 // Questions only; hidden where it would compete with placing the order.
 const HIDDEN_ON = ["/cart", "/checkout"];
 
+// Whether to show it depends on the URL; on dynamic routes it streams in after the shell.
 export function WhatsAppFab() {
+  return (
+    <Suspense>
+      <LiveWhatsAppFab />
+    </Suspense>
+  );
+}
+
+function LiveWhatsAppFab() {
   const pathname = usePathname();
   const t = useTranslations();
 

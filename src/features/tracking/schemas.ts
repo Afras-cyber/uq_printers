@@ -35,3 +35,28 @@ export const trackOrderSchema = z.object({
 
 export type TrackOrderInput = z.input<typeof trackOrderSchema>;
 export type TrackOrderValues = z.output<typeof trackOrderSchema>;
+
+const orderCode = z
+  .string()
+  .trim()
+  .transform(normalizeOrderCode)
+  .pipe(z.string().regex(ORDER_CODE));
+
+/** Inputs of the cookie-gated order actions on /track/[code]. */
+export const orderActionSchemas = {
+  code: z.object({ code: orderCode }),
+  accept: z.object({ code: orderCode, paymentMethod: z.enum(["cod", "bank_transfer"]) }),
+  cancel: z.object({
+    code: orderCode,
+    reason: z
+      .string()
+      .trim()
+      .max(500, "tooLong")
+      .transform((v) => v || undefined)
+      .optional(),
+  }),
+  message: z.object({
+    code: orderCode,
+    body: z.string().trim().min(1, "messageRequired").max(1000, "tooLong"),
+  }),
+};

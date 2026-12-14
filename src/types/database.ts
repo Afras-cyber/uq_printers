@@ -1575,6 +1575,7 @@ export type Database = {
         Returns: boolean;
       };
       customer_cancel: { Args: { p_code: string; p_reason?: string }; Returns: Json };
+      customer_message: { Args: { p_body: string; p_code: string }; Returns: Json };
       customer_quote_action: {
         Args: {
           p_action: string;
@@ -1603,6 +1604,7 @@ export type Database = {
         Args: { p_offer_id: string; p_product_id: string };
         Returns: boolean;
       };
+      order_view: { Args: { p_code: string }; Returns: Json };
       place_order: {
         Args: {
           p_address?: Json;

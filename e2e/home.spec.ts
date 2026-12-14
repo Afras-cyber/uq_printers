@@ -60,10 +60,12 @@ test.describe("home page", () => {
     await phone.fill("077 123 4567");
     await form.getByLabel("Order ID").fill("up1042");
     await form.getByRole("button", { name: "Track order" }).click();
+    // /track takes the hand-off once: it fills the form, clears storage and looks the order up.
     await expect(page).toHaveURL(/\/track$/);
-    expect(
-      await page.evaluate(() => JSON.parse(sessionStorage.getItem("up_track_prefill") ?? "null")),
-    ).toEqual({ phone: "+94771234567", code: "UP-1042" });
+    // The home page stays mounted (hidden) after navigating, so target the /track field.
+    await expect(page.locator("#track-code")).toHaveValue("UP-1042");
+    await expect(page.getByRole("alert")).toBeVisible();
+    expect(await page.evaluate(() => sessionStorage.getItem("up_track_prefill"))).toBeNull();
   });
 
   for (const colorScheme of ["light", "dark"] as const) {
