@@ -635,6 +635,8 @@ Filters are URL parameters handled by `nuqs`: service, occasion, size, paper, fi
 3. When the order or quote is submitted, `place_order` or `submit_quote` receives the file ids, verifies they exist, and the server moves them to `orders/{order_id}/` and writes `order_files`.
 4. Files not attached within 24 hours are deleted by a scheduled job.
 
+Implementation (S7.1): `src/features/uploads/`. The file id is the object path `incoming/<purpose>/<uuid>.<ext>` (`print` or `slip`), issued only by `createUploadUrl`. After the browser upload, `verifyUpload` (and again `attachUploads` at submit) checks the stored size against the purpose limit and the first 4 KB against the extension's magic bytes, deleting files that fail. This runs in the Next.js server rather than an Edge Function. `attachUploads` moves files to `orders/<order_id>/` and writes `order_files`. `/api/cron/cleanup` (Bearer `CRON_SECRET`) removes unattached uploads older than 24 hours and rate-limit windows older than a day.
+
 ### 8.11 Notifications
 
 On each relevant status change a row is written to `notification_outbox`; an Edge Function sends the email through Resend and retries with backoff. Emails: order received, quote ready, slip rejected, payment confirmed, dispatched with courier details, ready for pickup. WhatsApp is used by staff for conversation only and is not an automated channel.

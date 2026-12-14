@@ -30,6 +30,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ShowcaseInteractive } from "./showcase-interactive";
+import { UploadDemo } from "./upload-demo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("dev.ui");
@@ -115,6 +116,7 @@ export default function UiShowcasePage() {
       </Section>
 
       <ShowcaseInteractive />
+      <UploadDemo />
 
       <Section title={t("sections.shell")}>
         <div className="flex flex-col overflow-hidden rounded-2xl border border-border">

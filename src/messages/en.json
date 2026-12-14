@@ -60,7 +60,8 @@
         "services": "Service tiles",
         "offers": "Offers",
         "products": "Product cards",
-        "gallery": "Gallery cards"
+        "gallery": "Gallery cards",
+        "uploads": "File uploads"
       },
       "buttons": {
         "primary": "Order invitations",
@@ -1162,6 +1163,27 @@
       "loading": "Loading your order…",
       "deliveryAreaCod": "{area} · COD",
       "savingsAmount": "− {amount}"
+    }
+  },
+  "uploads": {
+    "tapSlip": "Tap to upload payment slip",
+    "tapPrint": "Tap to upload your files",
+    "hintSlip": "JPG, PNG or PDF · up to 10 MB",
+    "hintPrint": "PDF, JPG, PNG, AI, PSD, CDR, Excel or CSV · up to 20 MB each, {max} files",
+    "listLabel": "Uploaded files",
+    "uploading": "{size} · uploading {percent}%",
+    "verifying": "{size} · checking…",
+    "uploaded": "{size} · uploaded",
+    "progress": "Upload progress for {name}",
+    "remove": "Remove {name}",
+    "errors": {
+      "type": "This file type is not accepted here.",
+      "size": "This file is too large. The limit is {max}.",
+      "empty": "This file is empty.",
+      "content": "This file's contents do not match its type, so we removed it.",
+      "network": "Upload failed. Check your connection and try again.",
+      "tooMany": "You can add up to {count} files.",
+      "rate_limited": "Too many uploads. Please wait a few minutes and try again."
     }
   }
 }
