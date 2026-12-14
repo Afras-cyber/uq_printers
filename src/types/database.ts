@@ -1546,6 +1546,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      attach_slip: { Args: { p_code: string; p_order_file_id: string }; Returns: Json };
       compute_order_pricing: {
         Args: {
           p_coupon_code?: string;
@@ -1563,6 +1564,25 @@ export type Database = {
         Returns: boolean;
       };
       current_staff_id: { Args: Record<PropertyKey, never>; Returns: string };
+      customer_can: {
+        Args: {
+          p_order: Omit<
+            Database["public"]["Tables"]["orders"]["Row"],
+            Database["public"]["Tables"]["orders"]["ComputedFields"]
+          >;
+          p_to: Database["public"]["Enums"]["order_status"];
+        };
+        Returns: boolean;
+      };
+      customer_cancel: { Args: { p_code: string; p_reason?: string }; Returns: Json };
+      customer_quote_action: {
+        Args: {
+          p_action: string;
+          p_code: string;
+          p_payment_method?: Database["public"]["Enums"]["payment_method"];
+        };
+        Returns: Json;
+      };
       get_shop_status: {
         Args: { p_now?: string };
         Returns: {
@@ -1624,6 +1644,7 @@ export type Database = {
         };
         Returns: Json;
       };
+      quote_open: { Args: { p_order_id: string }; Returns: boolean };
       record_design_event: {
         Args: { p_design_id: string; p_kind: Database["public"]["Enums"]["design_event_kind"] };
         Returns: boolean;
@@ -1651,6 +1672,7 @@ export type Database = {
         };
         Returns: Json;
       };
+      track_order: { Args: { p_code: string; p_phone: string }; Returns: Json };
       transition_order: {
         Args: {
           p_actor_id?: string;

@@ -36,3 +36,20 @@ export function colomboToday(now = new Date()) {
     minutesOfDay: Number(get("hour")) * 60 + Number(get("minute")),
   };
 }
+
+/**
+ * Cancels every open order placed with this phone through the customer RPC, as a customer
+ * would (shop orders get their stock back). Orders already final are left alone.
+ */
+export async function cancelOrders(db: SupabaseClient<Database>, phoneE164: string) {
+  const { data, error } = await db
+    .from("orders")
+    .select("code")
+    .eq("phone", phoneE164)
+    .not("status", "in", "(cancelled,completed,declined,expired)");
+  if (error) throw error;
+  for (const { code } of data) {
+    const res = await db.rpc("customer_cancel", { p_code: code, p_reason: "E2E cleanup" });
+    if (res.error) throw new Error(`cancel ${code}: ${res.error.message}`);
+  }
+}

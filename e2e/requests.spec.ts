@@ -1,10 +1,11 @@
 import { randomInt } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { createServiceClient } from "./support/db";
+import { cancelOrders, createServiceClient } from "./support/db";
 
 // Requests create real orders on the dev DB (they cannot be deleted: order_events is
-// append-only). Names start with "E2E" and each worker uses its own random phone.
+// append-only). Names start with "E2E", each worker uses its own random phone and cancels its
+// orders afterwards.
 const db = createServiceClient();
 const PHONE_LOCAL = `077${String(randomInt(0, 10_000_000)).padStart(7, "0")}`;
 const PDF = Buffer.from("%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\ntrailer << >>\n%%EOF\n");
@@ -34,6 +35,10 @@ async function order(code: string) {
   if (error) throw error;
   return data;
 }
+
+test.afterAll(async () => {
+  if (db) await cancelOrders(db, `+94${PHONE_LOCAL.slice(1)}`);
+});
 
 test.beforeEach(() => {
   test.skip(!db, "needs Supabase keys in .env.local (creates requests on the dev DB)");

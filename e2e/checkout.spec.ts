@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { randomInt } from "node:crypto";
-import { createServiceClient } from "./support/db";
+import { cancelOrders, createServiceClient } from "./support/db";
 
 async function expectNoAxeViolations(page: Page) {
   for (const colorScheme of ["light", "dark"] as const) {
@@ -28,30 +28,11 @@ test.beforeAll(async () => {
   ids = Object.fromEntries(data.map((p) => [p.slug, p.id]));
 });
 
-// Orders cannot be deleted (order_events is append-only) or cancelled through the API yet
-// (transition_order is not exposed), so the "E2E …" orders stay on the dev DB and only their
-// stock is put back. Switch to cancelling them once S8.1 `customer_cancel` exists.
+// Orders cannot be deleted (order_events is append-only), so each worker cancels the ones it
+// placed; the orders_return_stock trigger puts their stock back (S8.1 customer_cancel).
 test.afterAll(async () => {
   if (!db) return;
-  const { data: orders, error } = await db
-    .from("orders")
-    .select("order_items (product_id, qty)")
-    .eq("phone", PHONE_E164);
-  if (error) throw error;
-  for (const item of (orders ?? []).flatMap((o) => o.order_items)) {
-    if (!item.product_id) continue;
-    const { data: p } = await db
-      .from("products")
-      .select("stock_qty")
-      .eq("id", item.product_id)
-      .single();
-    if (p?.stock_qty != null) {
-      await db
-        .from("products")
-        .update({ stock_qty: p.stock_qty + item.qty })
-        .eq("id", item.product_id);
-    }
-  }
+  await cancelOrders(db, PHONE_E164);
 });
 
 async function openCheckout(page: Page, items: { productId: string; qty: number }[]) {

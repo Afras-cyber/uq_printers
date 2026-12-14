@@ -13,7 +13,8 @@ delete from product_images;
 delete from products;
 delete from categories where parent_id is not null;
 delete from categories;
-delete from services;
+-- Real quotes reference services (FK restrict): move them aside instead (cascades, rolled back).
+update services set slug = 'pretest-' || slug, is_active = false;
 delete from opening_hours;
 delete from closures;
 -- Orders on the shared dev DB reference real areas (FK restrict), so hide them instead.

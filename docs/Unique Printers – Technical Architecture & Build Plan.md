@@ -731,7 +731,10 @@ All are `security definer`, set `search_path = public`, validate their inputs ag
 | `place_order` | Check idempotency key; check shop rules and payment matrix; lock products; validate stock; recompute prices; apply best offer or coupon; create `orders`, `order_items`, `payments`, `order_events`; decrement stock; enqueue email; return code and totals |
 | `submit_quote` | Validate service and spec, check the uploaded file ids exist in `incoming` (the action then moves them and writes `order_files`), create `orders` (kind `quote`) and `quotes`, bump `design_events` if from a design |
 | `place_reload` | Validate provider, Sri Lankan mobile number and whole-rupee amount within the admin limits, create the order (bank transfer only) in `awaiting_payment` with an expiry |
-| `track_order` | Find by code, compare phone, return the safe fields only (no internal notes, no staff data) |
+| `track_order` | Find by code, compare phone (unknown code and wrong phone give the same `not_found`), return the safe fields only (no internal notes, no staff data) plus `can_cancel` / `can_accept` / `can_upload_slip` |
+| `customer_quote_action` | Accept (payment method; COD rules as §8.4; COD charge as §8.4a) or decline (a customer cancel; the quote is marked declined) |
+| `attach_slip` | Slip already moved into `order_files` by the action; latest payment → `slip_uploaded`, order → `payment_review` |
+| `customer_cancel` | Only where `order_transitions.customer_allowed`; reason kept as the event note |
 | `set_order_status` | Check transition table and role, write event, return stock on cancel |
 | `get_shop_status` | Implements section 8.3 |
 | `refresh_trending` | Section 8.8, run by cron |
