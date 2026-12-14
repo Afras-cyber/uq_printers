@@ -1577,6 +1577,7 @@ export type Database = {
         Args: { p_roles: Database["public"]["Enums"]["staff_role"][] };
         Returns: boolean;
       };
+      idempotent_replay: { Args: { p_key: string; p_scope: string }; Returns: Json };
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
       offer_covers_product: {
         Args: { p_offer_id: string; p_product_id: string };
@@ -1596,6 +1597,19 @@ export type Database = {
           p_notes?: string;
           p_payment_method: Database["public"]["Enums"]["payment_method"];
           p_phone: string;
+        };
+        Returns: Json;
+      };
+      place_reload: {
+        Args: {
+          p_amount_cents: number;
+          p_email?: string;
+          p_idempotency_key: string;
+          p_marketing_opt_in?: boolean;
+          p_name: string;
+          p_phone: string;
+          p_provider: string;
+          p_reload_phone: string;
         };
         Returns: Json;
       };
@@ -1619,6 +1633,24 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: Database["public"]["Enums"]["staff_role"];
       };
+      submit_quote: {
+        Args: {
+          p_address?: Json;
+          p_delivery_area_id?: string;
+          p_design_id?: string;
+          p_email?: string;
+          p_files?: string[];
+          p_fulfilment?: Database["public"]["Enums"]["fulfilment"];
+          p_idempotency_key: string;
+          p_marketing_opt_in?: boolean;
+          p_name: string;
+          p_notes?: string;
+          p_phone: string;
+          p_service_slug: string;
+          p_spec: Json;
+        };
+        Returns: Json;
+      };
       transition_order: {
         Args: {
           p_actor_id?: string;
@@ -1626,6 +1658,20 @@ export type Database = {
           p_note?: string;
           p_order_id: string;
           p_to_status: Database["public"]["Enums"]["order_status"];
+        };
+        Returns: undefined;
+      };
+      upsert_customer: {
+        Args: { p_email: string; p_marketing_opt_in: boolean; p_name: string; p_phone: string };
+        Returns: string;
+      };
+      validate_order_contact: {
+        Args: {
+          p_email: string;
+          p_idempotency_key: string;
+          p_name: string;
+          p_notes: string;
+          p_phone: string;
         };
         Returns: undefined;
       };

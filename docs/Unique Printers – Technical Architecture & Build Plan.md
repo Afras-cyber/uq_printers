@@ -729,8 +729,8 @@ All are `security definer`, set `search_path = public`, validate their inputs ag
 | --- | --- |
 | `preview_totals` | Display-only totals for cart and checkout through the shared `compute_order_pricing` (subtotal, best discount, coupon status, free delivery, delivery and COD fees). Errors in all order RPCs use the `ActionResult` code as the message (`validation`, `out_of_stock`, `invalid_coupon`, `forbidden`, `conflict`) |
 | `place_order` | Check idempotency key; check shop rules and payment matrix; lock products; validate stock; recompute prices; apply best offer or coupon; create `orders`, `order_items`, `payments`, `order_events`; decrement stock; enqueue email; return code and totals |
-| `submit_quote` | Validate service and spec, link uploaded files, create `orders` (kind `quote`) and `quotes`, bump `design_events` if from a design |
-| `place_reload` | Validate provider, number and amount limits, create the order |
+| `submit_quote` | Validate service and spec, check the uploaded file ids exist in `incoming` (the action then moves them and writes `order_files`), create `orders` (kind `quote`) and `quotes`, bump `design_events` if from a design |
+| `place_reload` | Validate provider, Sri Lankan mobile number and whole-rupee amount within the admin limits, create the order (bank transfer only) in `awaiting_payment` with an expiry |
 | `track_order` | Find by code, compare phone, return the safe fields only (no internal notes, no staff data) |
 | `set_order_status` | Check transition table and role, write event, return stock on cancel |
 | `get_shop_status` | Implements section 8.3 |

@@ -16,7 +16,8 @@ delete from categories;
 delete from services;
 delete from opening_hours;
 delete from closures;
-delete from delivery_areas;
+-- Orders on the shared dev DB reference real areas (FK restrict), so hide them instead.
+update delivery_areas set is_active = false;
 delete from bank_details;
 delete from shop_settings;
 
@@ -103,7 +104,11 @@ set local role authenticated;
 select is(is_staff(), true, 'staff: is_staff() true');
 select is(staff_role_of(), 'staff'::staff_role, 'staff: role is staff');
 select is((select count(*)::int from products), 2, 'staff: sees unpublished products');
-select is((select count(*)::int from orders), 2, 'staff: sees orders');
+select is(
+  (select count(*)::int from orders
+   where id in ('60000000-0000-0000-0000-000000000001', '60000000-0000-0000-0000-000000000002')),
+  2, 'staff: sees orders'
+);
 select is((select count(*)::int from bank_details), 1, 'staff: can read bank_details');
 select is((select count(*)::int from audit_log), 0, 'staff: no audit_log rows');
 select throws_ok(
@@ -150,7 +155,7 @@ select throws_ok(
   $$update shop_settings set shop_name = 'Other'$$, '42501', null, 'manager: cannot change shop info'
 );
 select is((select count(*)::int from audit_log), 1, 'manager: reads audit_log');
-update customers set tags = '{vip}';
+update customers set tags = '{vip}' where id = '50000000-0000-0000-0000-000000000001';
 select throws_ok(
   $$insert into staff_profiles (user_id, name) values ('10000000-0000-0000-0000-000000000004', 'New')$$,
   '42501', null, 'manager: cannot add staff'
@@ -173,7 +178,7 @@ select is((select emergency_closed from shop_settings), false, 'staff cannot upd
 select is((select cod_fee_enabled from shop_settings), true, 'manager update applied');
 select is((select shop_name from shop_settings), 'Unique Printers Avissawella', 'owner update applied');
 select is((select account_number from bank_details), '222', 'only owner changed bank details');
-select is((select tags from customers), '{vip}'::text[], 'manager tagged customer');
+select is((select tags from customers where id = '50000000-0000-0000-0000-000000000001'), '{vip}'::text[], 'manager tagged customer');
 
 -- ---------------------------------------------------------------------------
 -- Status guard
@@ -246,11 +251,11 @@ select is(
 select transition_order('60000000-0000-0000-0000-000000000001', s, 'staff', '20000000-0000-0000-0000-000000000003')
 from unnest(array['payment_confirmed', 'packing', 'ready', 'completed']::order_status[]) with ordinality as t(s, n)
 order by n;
-select is((select orders_count from customers), 2, 'orders_count counts both orders');
-select is((select cancelled_orders_count from customers), 1, 'cancelled order counted');
-select is((select completed_orders_count from customers), 1, 'completed order counted');
-select is((select lifetime_spend_cents from customers), 10000::bigint, 'lifetime spend from completed order');
-select is((select largest_order_cents from customers), 10000, 'largest order tracked');
+select is((select orders_count from customers where id = '50000000-0000-0000-0000-000000000001'), 2, 'orders_count counts both orders');
+select is((select cancelled_orders_count from customers where id = '50000000-0000-0000-0000-000000000001'), 1, 'cancelled order counted');
+select is((select completed_orders_count from customers where id = '50000000-0000-0000-0000-000000000001'), 1, 'completed order counted');
+select is((select lifetime_spend_cents from customers where id = '50000000-0000-0000-0000-000000000001'), 10000::bigint, 'lifetime spend from completed order');
+select is((select largest_order_cents from customers where id = '50000000-0000-0000-0000-000000000001'), 10000, 'largest order tracked');
 
 -- ---------------------------------------------------------------------------
 -- get_shop_status (Asia/Colombo; 2026-12-14 is a Monday, 2026-12-11 a Friday)

@@ -16,7 +16,8 @@ delete from categories;
 delete from services;
 delete from opening_hours;
 delete from closures;
-delete from delivery_areas;
+-- Orders on the shared dev DB reference real areas (FK restrict), so hide them instead.
+update delivery_areas set is_active = false;
 delete from bank_details;
 delete from shop_settings;
 
