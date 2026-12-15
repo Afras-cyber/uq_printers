@@ -401,7 +401,10 @@
     "loginEmailInvalid": "Enter a valid email address.",
     "passwordRequired": "Enter your password.",
     "totpInvalid": "Enter the 6-digit code from your authenticator app.",
-    "totpWrong": "That code did not work. Check the time on your phone and try the newest code."
+    "totpWrong": "That code did not work. Check the time on your phone and try the newest code.",
+    "amountRequired": "Enter an amount.",
+    "feeInvalid": "Enter an amount in rupees, e.g. 350 or 350.50.",
+    "reasonRequired": "Enter a reason."
   },
   "shopStatus": {
     "loading": "Checking whether the shop is open…",
@@ -1626,6 +1629,311 @@
       "revenueToday": "Today",
       "revenueWeek": "This week (from Monday)",
       "revenueOrders": "{count, plural, one {# order} other {# orders}}"
+    },
+    "orders": {
+      "metaTitle": "Orders",
+      "title": "Orders",
+      "detailMetaTitle": "Order {code}",
+      "count": "Showing {shown} of {total, plural, one {# order} other {# orders}}",
+      "showMore": "Show more orders",
+      "loading": "Loading orders",
+      "empty": {
+        "title": "No orders match",
+        "description": "Try another filter or clear the search.",
+        "clear": "Clear filters"
+      },
+      "emptyAll": {
+        "title": "No orders yet",
+        "description": "New orders appear here as soon as customers place them."
+      },
+      "search": {
+        "label": "Search orders",
+        "placeholder": "Order code, name or phone",
+        "submit": "Search"
+      },
+      "presets": {
+        "label": "Saved filters",
+        "all": "All orders",
+        "new": "New orders",
+        "slips": "Slips to review",
+        "toPack": "To pack",
+        "pickup": "Ready for pickup",
+        "unpaid": "Awaiting payment",
+        "today": "Placed today"
+      },
+      "saved": {
+        "save": "Save this view",
+        "title": "Save this view",
+        "description": "Saved views are kept on this device.",
+        "name": "Name",
+        "namePlaceholder": "e.g. Courier orders",
+        "confirm": "Save view",
+        "remove": "Remove saved view {name}",
+        "saved": "View saved"
+      },
+      "filters": {
+        "button": "Filters",
+        "buttonCount": "Filters ({count})",
+        "title": "Filter orders",
+        "apply": "Show orders",
+        "clear": "Clear all",
+        "status": "Status",
+        "kind": "Order type",
+        "fulfilment": "Delivery",
+        "payment": "Payment",
+        "placed": "Placed",
+        "sort": "Sort by"
+      },
+      "kind": {
+        "shop": "Shop",
+        "quote": "Quote",
+        "reload": "Reload"
+      },
+      "fulfilment": {
+        "pickup": "Pickup",
+        "local_delivery": "Local delivery",
+        "courier": "Courier"
+      },
+      "payment": {
+        "title": "Payment",
+        "none": "No payment yet.",
+        "amount": "Amount",
+        "viewSlip": "View slip",
+        "reviewed": "Reviewed by {name} · {date}",
+        "rejectReason": "Reason: {reason}",
+        "status": {
+          "pending": "Not paid yet",
+          "slip_uploaded": "Slip to review",
+          "confirmed": "Confirmed",
+          "rejected": "Rejected",
+          "refunded": "Refunded"
+        },
+        "approve": "Confirm payment",
+        "reject": "Reject slip",
+        "approveTitle": "Confirm payment for {code}?",
+        "approveDescription": "Check that {amount} reached the bank account before confirming.",
+        "rejectTitle": "Reject the slip for {code}?",
+        "rejectDescription": "The customer sees the reason and can upload a new slip.",
+        "approved": "Payment confirmed",
+        "rejected": "Slip rejected"
+      },
+      "placed": {
+        "any": "Any time",
+        "today": "Today",
+        "7d": "Last 7 days",
+        "30d": "Last 30 days"
+      },
+      "sort": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "total": "Highest total"
+      },
+      "columns": {
+        "code": "Order",
+        "customer": "Customer",
+        "kind": "Type",
+        "status": "Status",
+        "fulfilment": "Delivery",
+        "payment": "Payment",
+        "total": "Total",
+        "placed": "Placed",
+        "next": "Next step",
+        "chooser": "Columns",
+        "chooserTitle": "Show columns"
+      },
+      "feePending": "Fee to confirm",
+      "swipeHint": "Swipe right on an order for its next step.",
+      "actions": {
+        "advance": {
+          "awaiting_payment": "Ask for payment",
+          "confirmed": "Confirm order",
+          "proofing": "Start proofing",
+          "printing": "Start printing",
+          "packing": "Start packing",
+          "ready": "Ready for pickup",
+          "delivered": "Mark delivered",
+          "completed": "Complete order",
+          "payment_confirmed": "Confirm payment",
+          "quote_accepted": "Mark quote accepted",
+          "other": "Move to {status}"
+        },
+        "dispatch": "Dispatch",
+        "cancel": "Cancel order",
+        "decline": "Decline request",
+        "heading": "Next steps",
+        "noneOpen": "No status change is available to your role right now.",
+        "closed": "This order is closed.",
+        "quoteHint": "Price this request in the quote queue.",
+        "slipHint": "Review the payment slip below.",
+        "moved": "{code} is now {status}",
+        "working": "Saving…"
+      },
+      "errors": {
+        "validation": "Check the highlighted fields.",
+        "forbidden": "Your role cannot do this.",
+        "conflict": "This order changed since you opened it. Refresh and try again.",
+        "not_found": "This order no longer exists.",
+        "server": "Something went wrong. Please try again."
+      },
+      "dialogs": {
+        "reason": "Reason",
+        "cancel": {
+          "title": "Cancel order {code}?",
+          "description": "The customer sees the reason on the track page. Shop stock goes back on the shelf.",
+          "confirm": "Cancel order",
+          "keep": "Keep order"
+        },
+        "decline": {
+          "title": "Decline {code}?",
+          "description": "Tell the customer why the shop cannot do this job.",
+          "confirm": "Decline request"
+        },
+        "dispatch": {
+          "title": "Dispatch {code}",
+          "description": "Courier details are emailed to the customer and shown on the track page.",
+          "courier": "Courier (optional)",
+          "tracking": "Tracking number (optional)",
+          "confirm": "Mark dispatched"
+        }
+      },
+      "fees": {
+        "title": "Totals",
+        "subtotal": "Subtotal",
+        "discount": "Discount",
+        "delivery": "Delivery",
+        "deliveryPending": "To be confirmed",
+        "cod": "COD handling charge",
+        "total": "Total",
+        "note": "Fee note: {note}",
+        "courier": "Enter courier fee",
+        "courierTitle": "Courier fee for {code}",
+        "courierDescription": "The total updates. A bank-transfer order then waits for the customer's payment.",
+        "courierFee": "Courier fee (Rs.)",
+        "change": "Change fees",
+        "changeTitle": "Change fees on {code}",
+        "changeDescription": "Waive or change the delivery fee or COD charge. The reason is kept in the audit log.",
+        "deliveryFee": "Delivery fee (Rs.)",
+        "codFee": "COD handling charge (Rs.)",
+        "save": "Save fees",
+        "saved": "Fees updated"
+      },
+      "items": {
+        "title": "Items",
+        "qty": "{qty} × {price}",
+        "reload": "Mobile reload",
+        "reloadTo": "{provider} · {phone}",
+        "customerNotes": "Customer notes"
+      },
+      "quote": {
+        "title": "Quote request",
+        "service": "Service",
+        "design": "Started from design",
+        "spec": "Details",
+        "lines": "Price lines",
+        "validUntil": "Valid until {date}",
+        "notPriced": "Not priced yet.",
+        "status": {
+          "pending": "Waiting for a price",
+          "sent": "Sent to customer",
+          "accepted": "Accepted",
+          "declined": "Declined",
+          "expired": "Expired"
+        },
+        "specKey": {
+          "quantity": "Quantity",
+          "occasion": "Occasion",
+          "size": "Size",
+          "paper": "Paper",
+          "finish": "Finish",
+          "paper_size": "Paper size",
+          "description": "Description",
+          "event_date": "Event date",
+          "needed_by": "Needed by"
+        }
+      },
+      "files": {
+        "title": "Files",
+        "none": "No files.",
+        "open": "Open",
+        "unavailable": "This file could not be loaded.",
+        "kind": {
+          "design": "Design",
+          "slip": "Payment slip",
+          "proof": "Proof"
+        },
+        "untitled": "File"
+      },
+      "timeline": {
+        "title": "Timeline",
+        "staff": "by {name}",
+        "customer": "by the customer",
+        "system": "automatic",
+        "formerStaff": "a former staff member"
+      },
+      "messages": {
+        "title": "Messages with the customer",
+        "description": "Shown on the customer's track page.",
+        "empty": "No messages yet.",
+        "fromShop": "{name} · shop",
+        "fromCustomer": "Customer",
+        "label": "Message to the customer",
+        "placeholder": "e.g. Your order is ready from 3 pm today",
+        "send": "Send message",
+        "sent": "Message sent"
+      },
+      "notes": {
+        "title": "Internal notes",
+        "description": "Only staff see these.",
+        "empty": "No notes yet.",
+        "label": "Add a note",
+        "placeholder": "e.g. Customer will collect after 4 pm",
+        "send": "Add note",
+        "added": "Note added"
+      },
+      "customer": {
+        "title": "Customer",
+        "call": "Call {name}",
+        "whatsapp": "WhatsApp",
+        "copyPhone": "Copy phone number",
+        "copyCode": "Copy order ID",
+        "copied": "{value} copied",
+        "email": "Email",
+        "address": "Address",
+        "area": "Area",
+        "orders": "{count, plural, one {# order} other {# orders}} in total",
+        "blocked": "Blocked customer",
+        "reloadTo": "Top up number"
+      },
+      "header": {
+        "back": "All orders",
+        "placed": "Placed {date}",
+        "print": "Print slip & label",
+        "expires": "Unpaid order expires {date}"
+      },
+      "sections": {
+        "summary": "Order",
+        "customer": "Customer",
+        "activity": "Activity"
+      },
+      "print": {
+        "metaTitle": "Print {code}",
+        "heading": "Packing slip and courier label",
+        "print": "Print",
+        "back": "Back to order",
+        "slip": "Packing slip",
+        "label": "Courier label",
+        "to": "Deliver to",
+        "from": "From",
+        "pickup": "Customer collects at the shop",
+        "qrAlt": "QR code that opens {code} in the admin panel",
+        "scan": "Scan to open the order",
+        "notes": "Customer notes"
+      },
+      "method": {
+        "cod": "Cash on delivery",
+        "bank_transfer": "Bank transfer",
+        "none": "Not chosen yet"
+      }
     }
   }
 }

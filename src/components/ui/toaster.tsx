@@ -11,7 +11,8 @@ const tokenStyle = {
   "--normal-text": "var(--text-primary)",
   "--success-bg": "var(--success-soft)",
   "--success-border": "var(--success)",
-  "--success-text": "var(--success)",
+  // `success` on `success-soft` measures 4.49:1 in a toast (13 px); primary text keeps AA.
+  "--success-text": "var(--text-primary)",
   "--error-bg": "var(--danger-soft)",
   "--error-border": "var(--danger)",
   "--error-text": "var(--danger)",

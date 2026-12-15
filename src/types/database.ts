@@ -921,6 +921,46 @@ export type Database = {
           },
         ];
       };
+      order_notes: {
+        Row: {
+          body: string;
+          created_at: string;
+          id: string;
+          order_id: string;
+          staff_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          created_at?: string;
+          id?: string;
+          order_id: string;
+          staff_id?: string | null;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          id?: string;
+          order_id?: string;
+          staff_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "order_notes_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: false;
+            referencedRelation: "orders";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "order_notes_staff_id_fkey";
+            columns: ["staff_id"];
+            isOneToOne: false;
+            referencedRelation: "staff_profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       order_transitions: {
         Row: {
           allowed_roles: Database["public"]["Enums"]["staff_role"][];
@@ -982,8 +1022,9 @@ export type Database = {
           total_cents: number;
           tracking_number: string | null;
           updated_at: string;
+          fees_editable: boolean | null;
         };
-        ComputedFields: never;
+        ComputedFields: "fees_editable";
         Insert: {
           address?: Json | null;
           cod_fee_cents?: number;
@@ -1546,6 +1587,56 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      apply_order_fees: {
+        Args: {
+          p_cod_fee_cents: number;
+          p_delivery_fee_cents: number;
+          p_note: string;
+          p_order: Omit<
+            Database["public"]["Tables"]["orders"]["Row"],
+            Database["public"]["Tables"]["orders"]["ComputedFields"]
+          >;
+        };
+        Returns: {
+          address: Json | null;
+          cod_fee_cents: number;
+          code: string;
+          coupon_id: string | null;
+          courier_name: string | null;
+          created_at: string;
+          customer_id: string | null;
+          delivery_area_id: string | null;
+          delivery_fee_cents: number;
+          delivery_fee_pending: boolean;
+          discount_cents: number;
+          email: string | null;
+          expires_at: string | null;
+          fee_note: string | null;
+          fulfilment: Database["public"]["Enums"]["fulfilment"] | null;
+          id: string;
+          idempotency_key: string | null;
+          kind: Database["public"]["Enums"]["order_kind"];
+          name: string;
+          notes: string | null;
+          payment_method: Database["public"]["Enums"]["payment_method"] | null;
+          phone: string;
+          placed_at: string;
+          pricing_snapshot: NonNullable<Json>;
+          reload_phone: string | null;
+          reload_provider: string | null;
+          status: Database["public"]["Enums"]["order_status"];
+          subtotal_cents: number;
+          total_cents: number;
+          tracking_number: string | null;
+          updated_at: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "orders";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       attach_slip: { Args: { p_code: string; p_order_file_id: string }; Returns: Json };
       compute_order_pricing: {
         Args: {
@@ -1584,6 +1675,25 @@ export type Database = {
         };
         Returns: Json;
       };
+      enqueue_order_email: {
+        Args: {
+          p_order: Omit<
+            Database["public"]["Tables"]["orders"]["Row"],
+            Database["public"]["Tables"]["orders"]["ComputedFields"]
+          >;
+          p_template: string;
+        };
+        Returns: undefined;
+      };
+      fees_editable: {
+        Args: {
+          p_order: Omit<
+            Database["public"]["Tables"]["orders"]["Row"],
+            Database["public"]["Tables"]["orders"]["ComputedFields"]
+          >;
+        };
+        Returns: boolean;
+      };
       get_shop_status: {
         Args: { p_now?: string };
         Returns: {
@@ -1600,6 +1710,7 @@ export type Database = {
       };
       idempotent_replay: { Args: { p_key: string; p_scope: string }; Returns: Json };
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
+      merge_customers: { Args: { p_keep_id: string; p_merge_id: string }; Returns: Json };
       offer_covers_product: {
         Args: { p_offer_id: string; p_product_id: string };
         Returns: boolean;
@@ -1652,6 +1763,112 @@ export type Database = {
         Returns: boolean;
       };
       refresh_trending: { Args: Record<PropertyKey, never>; Returns: undefined };
+      release_for_payment: {
+        Args: {
+          p_order: Omit<
+            Database["public"]["Tables"]["orders"]["Row"],
+            Database["public"]["Tables"]["orders"]["ComputedFields"]
+          >;
+          p_staff_id: string;
+        };
+        Returns: {
+          address: Json | null;
+          cod_fee_cents: number;
+          code: string;
+          coupon_id: string | null;
+          courier_name: string | null;
+          created_at: string;
+          customer_id: string | null;
+          delivery_area_id: string | null;
+          delivery_fee_cents: number;
+          delivery_fee_pending: boolean;
+          discount_cents: number;
+          email: string | null;
+          expires_at: string | null;
+          fee_note: string | null;
+          fulfilment: Database["public"]["Enums"]["fulfilment"] | null;
+          id: string;
+          idempotency_key: string | null;
+          kind: Database["public"]["Enums"]["order_kind"];
+          name: string;
+          notes: string | null;
+          payment_method: Database["public"]["Enums"]["payment_method"] | null;
+          phone: string;
+          placed_at: string;
+          pricing_snapshot: NonNullable<Json>;
+          reload_phone: string | null;
+          reload_provider: string | null;
+          status: Database["public"]["Enums"]["order_status"];
+          subtotal_cents: number;
+          total_cents: number;
+          tracking_number: string | null;
+          updated_at: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "orders";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      require_staff: {
+        Args: { p_min?: Database["public"]["Enums"]["staff_role"] };
+        Returns: {
+          created_at: string;
+          id: string;
+          is_active: boolean;
+          name: string;
+          role: Database["public"]["Enums"]["staff_role"];
+          updated_at: string;
+          user_id: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "staff_profiles";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      review_payment: {
+        Args: { p_approve: boolean; p_payment_id: string; p_reason?: string };
+        Returns: Json;
+      };
+      send_quote: {
+        Args: {
+          p_delivery_fee_cents?: number;
+          p_lines: Json;
+          p_order_id: string;
+          p_valid_until?: string;
+        };
+        Returns: Json;
+      };
+      set_courier_fee: { Args: { p_fee_cents: number; p_order_id: string }; Returns: Json };
+      set_order_fees: {
+        Args: {
+          p_cod_fee_cents: number;
+          p_delivery_fee_cents: number;
+          p_order_id: string;
+          p_reason: string;
+        };
+        Returns: Json;
+      };
+      set_order_status: {
+        Args: {
+          p_courier_name?: string;
+          p_note?: string;
+          p_order_id: string;
+          p_to_status: Database["public"]["Enums"]["order_status"];
+          p_tracking_number?: string;
+        };
+        Returns: Json;
+      };
+      staff_directory: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          name: string;
+        }[];
+      };
       staff_role_of: {
         Args: Record<PropertyKey, never>;
         Returns: Database["public"]["Enums"]["staff_role"];
@@ -1685,6 +1902,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      unpaid_expiry_at: { Args: Record<PropertyKey, never>; Returns: string };
       upsert_customer: {
         Args: { p_email: string; p_marketing_opt_in: boolean; p_name: string; p_phone: string };
         Returns: string;

@@ -929,6 +929,8 @@ All of these follow the mobile and desktop rules in 11.1.
 
 An order has a print view (`/admin/orders/[id]/print`) with a compact A5 packing slip and a courier label (name, phone, address, order code, QR code to the admin page). Lists export to CSV (UTF-8 with BOM so Excel opens Sinhala text correctly).
 
+> **Implemented in S10.2 (ADR-006):** the label is on its own A5 page; the QR code is a server-drawn SVG (`qrcode` module matrix). Staff-only notes live in `order_notes` (append-only), and `staff_directory()` gives staff the names for the timeline. Order CSV export is not built yet (product and customer exports are S11.1/S11.2).
+
 ### 11.6 Admin UX details that matter
 
 - Status chips use fixed colours from tokens (`warning` waiting on customer, `brand` in progress, `success` done, `danger` cancelled or rejected).

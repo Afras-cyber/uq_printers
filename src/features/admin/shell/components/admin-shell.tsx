@@ -32,9 +32,11 @@ export async function AdminShell({ staff, children }: { staff: Staff; children: 
   return (
     <div className="flex min-h-dvh w-full flex-1">
       <KeyboardShortcuts />
-      <AdminSidebar role={staff.role} />
+      <div className="contents print:hidden">
+        <AdminSidebar role={staff.role} />
+      </div>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-border bg-surface">
+        <header className="sticky top-0 z-30 border-b border-border bg-surface print:hidden">
           <div className="flex h-16 items-center gap-3 px-4 lg:px-6">
             <Link
               href="/admin"
@@ -68,16 +70,18 @@ export async function AdminShell({ staff, children }: { staff: Staff; children: 
         {/* Bottom padding keeps content clear of the fixed phone tab bar. */}
         <div
           id="admin-content"
-          className="flex flex-1 flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0"
+          className="flex flex-1 flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0 print:pb-0"
         >
           {children}
         </div>
       </div>
-      <AdminTabBar
-        role={staff.role}
-        search={<AdminSearch id="admin-search-sheet" />}
-        account={account}
-      />
+      <div className="contents print:hidden">
+        <AdminTabBar
+          role={staff.role}
+          search={<AdminSearch id="admin-search-sheet" />}
+          account={account}
+        />
+      </div>
     </div>
   );
 }

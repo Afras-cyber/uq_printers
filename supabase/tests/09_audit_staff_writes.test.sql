@@ -36,7 +36,7 @@ select ok(
 select is(
   (select count(*)::int from pg_trigger t join pg_class c on c.oid = t.tgrelid
    where t.tgname like '%\_audit' and c.relnamespace = 'public'::regnamespace and not t.tgisinternal),
-  17, 'audit trigger on every staff-writable table'
+  18, 'audit trigger on every staff-writable table'
 );
 
 -- Writes without an end-user session (service role, migrations) are not audited here.
