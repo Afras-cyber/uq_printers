@@ -736,7 +736,12 @@ All are `security definer`, set `search_path = public`, validate their inputs ag
 | `customer_quote_action` | Accept (payment method; COD rules as §8.4; COD charge as §8.4a) or decline (a customer cancel; the quote is marked declined) |
 | `attach_slip` | Slip already moved into `order_files` by the action; latest payment → `slip_uploaded`, order → `payment_review` |
 | `customer_cancel` | Only where `order_transitions.customer_allowed`; reason kept as the event note |
-| `set_order_status` | Check transition table and role, write event, return stock on cancel |
+| `set_order_status` | Staff session (`authenticated`; the role is checked inside, so are the other staff RPCs below, which also write `audit_log`). Check transition table and role, write event (cancel and decline need a reason), return stock on cancel. Refuses moves that belong to another RPC (`quote_ready` → `send_quote`; slip decisions → `review_payment`; `payment_review` → customer slip; `expired` → system) and asking for payment while a courier fee is pending. Optional courier name and tracking number on `dispatched`; queues the dispatched / ready-for-pickup emails; confirms the COD payment on `completed` |
+| `set_courier_fee` | Any staff, only while `delivery_fee_pending`: sets the fee and total; a bank-transfer order that was waiting only for it moves to `awaiting_payment` with a fresh expiry |
+| `set_order_fees` | Owner and manager (§11.3a): delivery fee and COD charge on one order with a reason (`fee_note`), until the customer has paid against the total (not from `payment_review` on; COD orders until they close) |
+| `review_payment` | Any staff: approve a slip (→ `payment_confirmed`, email) or reject it with a reason (→ `awaiting_payment`, fresh expiry, email) |
+| `send_quote` | Any staff: 1–30 lines, validity (default `quote_valid_days`, at most 90 days), delivery fee (area fee for local delivery; courier stays pending unless given); `received → quote_ready` and the quote email. Calling it again on `quote_ready` revises or extends the quote |
+| `merge_customers` | Owner and manager: moves orders and notes, adds the counters, unions tags, keeps the merged phone as the WhatsApp number when none is set, deletes the merged row |
 | `get_shop_status` | Implements section 8.3 |
 | `refresh_trending` | Section 8.8, run by cron |
 
