@@ -78,7 +78,14 @@ async function attachSlip(label: Label) {
   if (up.error) throw up.error;
   const file = await db!
     .from("order_files")
-    .insert({ order_id: id, path, kind: "slip", mime: "image/png", size: PNG.length, original_name: "slip.png" })
+    .insert({
+      order_id: id,
+      path,
+      kind: "slip",
+      mime: "image/png",
+      size: PNG.length,
+      original_name: "slip.png",
+    })
     .select("id")
     .single();
   if (file.error) throw file.error;
@@ -98,14 +105,23 @@ async function attachSlip(label: Label) {
 test.beforeAll(async () => {
   if (!db) return;
   const project = test.info().project.name;
-  staff = await prepareUser(db, `e2e-orders-staff-${project}@example.test`, "Orders Staff", "staff");
+  staff = await prepareUser(
+    db,
+    `e2e-orders-staff-${project}@example.test`,
+    "Orders Staff",
+    "staff",
+  );
   manager = await prepareUser(
     db,
     `e2e-orders-manager-${project}@example.test`,
     "Orders Manager",
     "manager",
   );
-  const profile = await db.from("staff_profiles").select("id").eq("user_id", manager.userId).single();
+  const profile = await db
+    .from("staff_profiles")
+    .select("id")
+    .eq("user_id", manager.userId)
+    .single();
   if (profile.error) throw profile.error;
   managerStaffId = profile.data.id;
   phone = `+9477${randomInt(1_000_000, 9_999_999)}`;
@@ -114,7 +130,11 @@ test.beforeAll(async () => {
   await makeOrder("cancel", { payment_method: "cod" }, ["confirmed"]);
   await makeOrder(
     "courier",
-    { fulfilment: "courier", address: { line1: "12 Temple Rd", town: "Kandy" }, delivery_fee_pending: true },
+    {
+      fulfilment: "courier",
+      address: { line1: "12 Temple Rd", town: "Kandy" },
+      delivery_fee_pending: true,
+    },
     [],
   );
   await makeOrder("slipOk", {}, ["awaiting_payment"]);
@@ -155,7 +175,9 @@ async function signIn(page: Page, account: Account, next: string) {
 }
 
 async function expectNoHorizontalScroll(page: Page) {
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
   expect(overflow).toBeLessThanOrEqual(0);
 }
 
@@ -165,7 +187,9 @@ const orderPath = (label: Label) => `/admin/orders/${orders[label].id}`;
 /** The status chip in the order header. */
 const headerStatus = (page: Page) => page.locator("header [data-status]").first();
 
-test("orders list: search, filter sheet, presets, saved view and the right layout", async ({ page }) => {
+test("orders list: search, filter sheet, presets, saved view and the right layout", async ({
+  page,
+}) => {
   await signIn(page, staff!, `/admin/orders?q=${encodeURIComponent(phone)}`);
   await expect(page.getByText(/Showing 5 of 5 orders/)).toBeVisible();
   await expectNoHorizontalScroll(page);
@@ -207,7 +231,10 @@ test("orders list: search, filter sheet, presets, saved view and the right layou
   // Built-in preset from the dashboard wording.
   await page.getByRole("button", { name: "Slips to review" }).click();
   await expect(page).toHaveURL(/\/admin\/orders\?status=payment_review$/);
-  await expect(page.getByRole("button", { name: "Slips to review" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Slips to review" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
 
   for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme });
@@ -245,7 +272,9 @@ test("order page: next step, message, internal note and timeline", async ({ page
   await expect(page.locator("#order-notes")).toContainText("Customer asked for a gift wrap.");
 
   await expect
-    .poll(async () => (await db!.from("order_notes").select("body").eq("order_id", orders.cod.id)).data)
+    .poll(
+      async () => (await db!.from("order_notes").select("body").eq("order_id", orders.cod.id)).data,
+    )
     .toEqual([{ body: "Customer asked for a gift wrap." }]);
 
   for (const colorScheme of ["light", "dark"] as const) {
@@ -314,7 +343,9 @@ test("slip review: view, confirm one and reject another with a reason", async ({
 
   await page.goto(orderPath("slipReject"));
   await page.getByRole("button", { name: "Reject slip" }).click();
-  const dialog = page.getByRole("dialog", { name: `Reject the slip for ${orders.slipReject.code}?` });
+  const dialog = page.getByRole("dialog", {
+    name: `Reject the slip for ${orders.slipReject.code}?`,
+  });
   await dialog.getByLabel("Reason").fill("Amount does not match");
   await dialog.getByRole("button", { name: "Reject slip" }).click();
   await expect(headerStatus(page)).toHaveText("Awaiting payment");
@@ -323,7 +354,9 @@ test("slip review: view, confirm one and reject another with a reason", async ({
 
 test("print view: packing slip and courier label with a QR code", async ({ page }) => {
   await signIn(page, staff!, `${orderPath("courier")}/print`);
-  await expect(page.getByRole("heading", { name: `Packing slip · ${orders.courier.code}` })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: `Packing slip · ${orders.courier.code}` }),
+  ).toBeVisible();
   await expect(
     page.getByRole("img", { name: `QR code that opens ${orders.courier.code} in the admin panel` }),
   ).toBeVisible();

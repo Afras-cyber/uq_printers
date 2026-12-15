@@ -75,7 +75,7 @@ export async function listOrders(filters: OrderFilters, now: Date = new Date()) 
 
 const DETAIL_COLUMNS = `
   *,
-  delivery_areas ( name ),
+  delivery_areas ( name, fee_cents ),
   customers ( id, orders_count, completed_orders_count, tags, is_blocked ),
   order_items ( id, name, qty, unit_price_cents, line_total_cents, product_id ),
   quotes ( id, service_slug, spec, status, valid_until, sent_at, design_id,
@@ -100,12 +100,14 @@ const byCreated = <T extends { created_at: string }>(rows: T[]) =>
 export async function getOrderDetail(id: string) {
   if (!z.uuid().safeParse(id).success) return null;
   const supabase = await createClient();
-  const [result, directory, transitions] = await Promise.all([
+  const [result, directory, transitions, settings] = await Promise.all([
     supabase.from("orders").select(DETAIL_COLUMNS).eq("id", id).maybeSingle(),
     supabase.rpc("staff_directory"),
     getTransitions(supabase),
+    supabase.from("shop_settings").select("quote_valid_days").single(),
   ]);
   if (result.error) throw new QueryError("getOrderDetail", result.error);
+  if (settings.error) throw new QueryError("getOrderDetail.settings", settings.error);
   if (directory.error) throw new QueryError("getOrderDetail.staff", directory.error);
   const order = result.data;
   if (!order) return null;
@@ -142,6 +144,8 @@ export async function getOrderDetail(id: string) {
     messages: byCreated(order.order_messages),
     notes: byCreated(order.order_notes),
     areaName: order.delivery_areas?.name ?? null,
+    areaFeeCents: order.delivery_areas?.fee_cents ?? null,
+    quoteValidDays: settings.data.quote_valid_days,
     customer: order.customers,
     staffNames,
     rules: transitions[transitionKey(order.kind, order.status)] ?? [],

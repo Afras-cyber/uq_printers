@@ -4,6 +4,7 @@ import type { StaffRole } from "@/features/admin/auth/rules";
 import { getActionStaff, type Staff } from "@/features/admin/auth/session";
 import { createAction, fail, ok, rpcFailure, type ActionResult } from "@/lib/action";
 import { createClient } from "@/lib/supabase/server";
+import { endOfShopDay, sendQuoteSchema } from "@/features/admin/quotes/quote-form";
 import {
   courierFeeSchema,
   orderFeesSchema,
@@ -94,6 +95,21 @@ const runAddOrderNote = createAction(orderNoteSchema, (input) =>
   ),
 );
 
+// Send, revise or extend a quote (S10.3): send_quote replaces the lines and the validity.
+const runSendQuote = createAction(sendQuoteSchema, (input) =>
+  asStaff("staff", (supabase) =>
+    supabase.rpc("send_quote", {
+      p_order_id: input.orderId,
+      p_lines: input.lines.map((line) => ({ label: line.label, amount_cents: line.amount })),
+      p_valid_until: endOfShopDay(input.validUntil),
+      p_delivery_fee_cents: input.deliveryFee,
+    }),
+  ),
+);
+
+export async function sendQuote(input: unknown) {
+  return runSendQuote(input);
+}
 export async function setOrderStatus(input: unknown) {
   return runSetOrderStatus(input);
 }

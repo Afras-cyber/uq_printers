@@ -9,6 +9,7 @@ import { AdminSearch } from "./admin-search";
 import { AdminSidebar } from "./admin-sidebar";
 import { AdminTabBar } from "./admin-tab-bar";
 import { KeyboardShortcuts } from "./keyboard-shortcuts";
+import { AdminRealtime } from "@/features/admin/realtime/admin-realtime";
 import { OfflineBanner } from "./offline-banner";
 
 function initialsOf(name: string) {
@@ -66,6 +67,7 @@ export async function AdminShell({ staff, children }: { staff: Staff; children: 
             </div>
           </div>
           <OfflineBanner />
+          <AdminRealtime />
         </header>
         {/* Bottom padding keeps content clear of the fixed phone tab bar. */}
         <div

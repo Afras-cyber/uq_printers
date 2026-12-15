@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import type { Staff } from "@/features/admin/auth/session";
+import { QuoteBuilder } from "@/features/admin/quotes/components/quote-builder";
 import { cn } from "@/lib/cn";
 import { isClosed, orderActions, primaryAction, toActionable } from "../next-actions";
 import { getOrderDetail } from "../queries";
 import { OrderActions } from "./order-actions";
 import { OrderMessages, OrderNotes, OrderTimeline } from "./order-activity";
+import { DetailSection } from "./detail-section";
 import { OrderCustomer } from "./order-customer";
 import { OrderFiles } from "./order-files";
 import { OrderHeader } from "./order-header";
@@ -25,11 +27,17 @@ export async function OrderDetailView({ id, staff }: { id: string; staff: Staff 
   const actionable = toActionable(order);
   const actions = orderActions(actionable, detail.rules, staff.role);
   const primary = primaryAction(actionable, actions);
+  const quote = detail.quote;
+  const priceable =
+    order.kind === "quote" &&
+    quote !== null &&
+    (order.status === "received" || order.status === "quote_ready") &&
+    (quote.status === "pending" || quote.status === "sent");
   const hint = isClosed(order.status)
     ? t("actions.closed")
     : order.status === "payment_review"
       ? t("actions.slipHint")
-      : order.kind === "quote" && (order.status === "received" || order.status === "quote_ready")
+      : priceable
         ? t("actions.quoteHint")
         : undefined;
 
@@ -52,6 +60,28 @@ export async function OrderDetailView({ id, staff }: { id: string; staff: Staff 
         </div>
         <div className="flex flex-col gap-4 lg:order-1">
           <OrderSummary detail={detail} actionable={actionable} role={staff.role} />
+          {priceable && quote && (
+            <DetailSection
+              id="quote-builder"
+              title={
+                order.status === "quote_ready" ? t("quoteBuilder.revise") : t("quoteBuilder.price")
+              }
+            >
+              <QuoteBuilder
+                orderId={order.id}
+                code={order.code}
+                sent={order.status === "quote_ready"}
+                fulfilment={order.fulfilment}
+                lines={quote.quote_lines}
+                validDays={detail.quoteValidDays}
+                deliveryFeeCents={
+                  order.status === "quote_ready" && !order.delivery_fee_pending
+                    ? order.delivery_fee_cents
+                    : detail.areaFeeCents
+                }
+              />
+            </DetailSection>
+          )}
           <OrderFiles detail={detail} />
           <OrderMessages detail={detail} />
           <OrderNotes detail={detail} />

@@ -925,6 +925,8 @@ All of these follow the mobile and desktop rules in 11.1.
 - Realtime updates patch the TanStack Query cache, so lists update without a refetch. If the socket drops, the app polls every 30 seconds and shows a small "reconnecting" indicator.
 - Optional later: Web Push notifications to the installed PWA for new orders and slips. Not required for launch.
 
+> **Implemented in S10.3 (ADR-007):** `orders` and `payments` are in the `supabase_realtime` publication; the admin shell subscribes with the staff JWT, toasts new orders and slips (optional per-device chime), and re-renders the open page with a debounced `router.refresh()` instead of patching a TanStack Query cache, because the admin lists are Server Components. The quote builder lives on the order page; `/admin/quotes` and `/admin/payments` are the queues.
+
 ### 11.5 Printing and exports
 
 An order has a print view (`/admin/orders/[id]/print`) with a compact A5 packing slip and a courier label (name, phone, address, order code, QR code to the admin page). Lists export to CSV (UTF-8 with BOM so Excel opens Sinhala text correctly).

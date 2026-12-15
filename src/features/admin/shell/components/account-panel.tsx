@@ -4,8 +4,9 @@ import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { SignOutButton } from "@/features/admin/auth/components/sign-out-button";
 import type { Staff } from "@/features/admin/auth/session";
+import { ChimeToggle } from "@/features/admin/realtime/chime-toggle";
 
-/** Who is signed in, theme, link to the shop and sign out: in the desktop account menu and the mobile More sheet. */
+/** Who is signed in, theme, new-order chime, link to the shop and sign out: in the desktop account menu and the mobile More sheet. */
 export async function AccountPanel({ staff }: { staff: Pick<Staff, "name" | "role" | "email"> }) {
   const [t, tRoles] = await Promise.all([
     getTranslations("admin.shell"),
@@ -24,6 +25,7 @@ export async function AccountPanel({ staff }: { staff: Pick<Staff, "name" | "rol
         <span className="text-body text-text-primary">{t("theme")}</span>
         <ThemeToggle />
       </div>
+      <ChimeToggle />
       <div className="flex flex-wrap gap-2">
         <a
           href="/"

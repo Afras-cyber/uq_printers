@@ -404,7 +404,11 @@
     "totpWrong": "That code did not work. Check the time on your phone and try the newest code.",
     "amountRequired": "Enter an amount.",
     "feeInvalid": "Enter an amount in rupees, e.g. 350 or 350.50.",
-    "reasonRequired": "Enter a reason."
+    "reasonRequired": "Enter a reason.",
+    "quoteLines": "Add at least one price line.",
+    "quoteLineLabel": "Give each line a name.",
+    "quoteTotal": "The total must be more than Rs. 0 and at most Rs. 1,000,000.",
+    "quoteDate": "Pick a date from tomorrow to 90 days ahead."
   },
   "shopStatus": {
     "loading": "Checking whether the shop is open…",
@@ -1763,7 +1767,7 @@
         "heading": "Next steps",
         "noneOpen": "No status change is available to your role right now.",
         "closed": "This order is closed.",
-        "quoteHint": "Price this request in the quote queue.",
+        "quoteHint": "Price this request in the quote section.",
         "slipHint": "Review the payment slip below.",
         "moved": "{code} is now {status}",
         "working": "Saving…"
@@ -1933,7 +1937,74 @@
         "cod": "Cash on delivery",
         "bank_transfer": "Bank transfer",
         "none": "Not chosen yet"
+      },
+      "quoteBuilder": {
+        "price": "Price this quote",
+        "revise": "Update or extend the quote"
       }
+    },
+    "quotes": {
+      "metaTitle": "Quotes",
+      "title": "Quotes",
+      "tabsLabel": "Quote queues",
+      "tabs": {
+        "new": "To price",
+        "sent": "Sent",
+        "accepted": "Accepted"
+      },
+      "empty": {
+        "new": "No requests to price.",
+        "sent": "No quotes waiting for the customer.",
+        "accepted": "No accepted quotes waiting for payment."
+      },
+      "builder": {
+        "title": "Quote for {code}",
+        "lines": "Price lines",
+        "lineLabel": "Line {n}",
+        "labelPlaceholder": "e.g. 100 invitations, A5, matt",
+        "amount": "Line {n} amount (Rs.)",
+        "remove": "Remove line {n}",
+        "addLine": "Add line",
+        "subtotal": "Subtotal",
+        "validUntil": "Valid until",
+        "extendHint": "To extend the quote, pick a later date and send it again.",
+        "deliveryFee": "Delivery fee (Rs.)",
+        "courierHint": "Leave empty if the courier fee is not known yet.",
+        "localHint": "The delivery area fee is filled in. Change it if needed.",
+        "send": "Send quote",
+        "resend": "Send updated quote",
+        "sending": "Sending…",
+        "sent": "Quote sent for {code}",
+        "updated": "Quote updated for {code}"
+      }
+    },
+    "payments": {
+      "metaTitle": "Slips to review",
+      "title": "Slips to review",
+      "count": "{count, plural, one {# slip} other {# slips}} waiting",
+      "empty": {
+        "title": "No slips to review",
+        "description": "New bank slips show here as customers upload them."
+      },
+      "due": "Amount due",
+      "uploaded": "Uploaded",
+      "mismatch": "The order total is now {total}. Check the slip against it.",
+      "openPdf": "Open PDF slip",
+      "zoomOpen": "Enlarge the slip for {code}",
+      "zoomTitle": "Slip for {code}",
+      "zoomIn": "Zoom in",
+      "zoomFit": "Fit to screen",
+      "slipAlt": "Bank slip for {code}"
+    },
+    "realtime": {
+      "newOrder": "New order {code}",
+      "newSlip": "A new payment slip is waiting",
+      "open": "Open",
+      "review": "Review",
+      "reconnecting": "Reconnecting… The page refreshes every 30 seconds.",
+      "chime": "New-order sound",
+      "on": "On",
+      "off": "Off"
     }
   }
 }
