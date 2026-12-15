@@ -1,0 +1,1545 @@
+{
+  "common": {
+    "brand": "Unique Printers",
+    "tagline": "Printing, stationery, books & past papers in Avissawella",
+    "open": "Open",
+    "closed": "Closed",
+    "theme": {
+      "toggle": "Toggle theme",
+      "light": "Light mode",
+      "dark": "Dark mode",
+      "system": "System theme"
+    },
+    "nav": {
+      "home": "Home",
+      "services": "Services",
+      "gallery": "Gallery",
+      "shop": "Shop",
+      "track": "Track",
+      "cart": "Cart"
+    },
+    "actions": {
+      "loading": "Loading...",
+      "retry": "Try again",
+      "back": "Back",
+      "close": "Close",
+      "save": "Save",
+      "notifications": "Notifications"
+    },
+    "whatsapp": {
+      "chat": "Chat on WhatsApp"
+    },
+    "opensInNewTab": "(opens in a new tab)"
+  },
+  "errors": {
+    "validation": "Please check the highlighted fields.",
+    "rate_limited": "Too many attempts. Please wait a few minutes and try again.",
+    "bot_check": "We could not verify you are human. Please try again.",
+    "closed": "The shop is closed right now. Your order will be handled on the next working day.",
+    "out_of_stock": "Some items are no longer in stock. Please review your cart.",
+    "invalid_coupon": "This coupon code is not valid.",
+    "not_found": "We could not find that order. Check the phone number and order ID.",
+    "forbidden": "You do not have access to this.",
+    "conflict": "This was already submitted or changed. Please refresh and try again.",
+    "server": "Something went wrong on our side. Please try again."
+  },
+  "dev": {
+    "ui": {
+      "metaTitle": "UI components",
+      "title": "UI components",
+      "subtitle": "Base primitives and shared components built only from design tokens. Use the theme toggle in the sample top bar to check dark mode.",
+      "sections": {
+        "buttons": "Buttons",
+        "badges": "Badges",
+        "chips": "Chips",
+        "form": "Form",
+        "skeleton": "Loading",
+        "overlays": "Dialogs, sheets & toasts",
+        "shell": "Shell",
+        "status": "Shop status",
+        "services": "Service tiles",
+        "offers": "Offers",
+        "products": "Product cards",
+        "gallery": "Gallery cards",
+        "uploads": "File uploads"
+      },
+      "buttons": {
+        "primary": "Order invitations",
+        "secondary": "Browse all",
+        "ghost": "Cancel",
+        "danger": "Delete",
+        "disabled": "Unavailable",
+        "add": "Add to cart"
+      },
+      "badges": {
+        "open": "Open",
+        "closed": "Closed",
+        "inProgress": "In progress",
+        "pending": "Awaiting payment",
+        "offer": "20% OFF",
+        "discount": "20% OFF",
+        "trending": "Trending",
+        "neutral": "A5"
+      },
+      "chips": {
+        "label": "Paper",
+        "options": {
+          "art": "Art card",
+          "matte": "Matte",
+          "glossy": "Glossy",
+          "kraft": "Kraft"
+        },
+        "applied": "Applied filters",
+        "remove": "Remove {label}",
+        "wedding": "Wedding",
+        "goldFoil": "Gold foil",
+        "empty": "No filters applied."
+      },
+      "form": {
+        "phoneLabel": "Phone number",
+        "phonePlaceholder": "07X XXX XXXX",
+        "phoneHint": "We only use this to send updates about your order.",
+        "phoneError": "Enter a valid Sri Lankan mobile number.",
+        "searchLabel": "Search designs",
+        "searchPlaceholder": "Search by name or occasion",
+        "submit": "Check"
+      },
+      "overlays": {
+        "openDialog": "Open dialog",
+        "openSheet": "Open filters sheet",
+        "toastSuccess": "Show success toast",
+        "toastError": "Show error toast",
+        "dialogTitle": "Cancel this order?",
+        "dialogBody": "You can only cancel before we start printing.",
+        "dialogConfirm": "Yes, cancel",
+        "dialogCancel": "Keep order",
+        "sheetTitle": "Filters",
+        "sheetDescription": "Narrow down designs by paper.",
+        "sheetApply": "Show designs",
+        "sheetClear": "Clear all",
+        "successMessage": "Added to cart",
+        "errorMessage": "Could not reach the server. Please try again."
+      },
+      "samples": {
+        "offerBadge": "20% OFF",
+        "offerTitle": "Wedding invitation sale",
+        "offerDescription": "Order any wedding card set before 15 Dec and save.",
+        "freeBadge": "FREE",
+        "freeTitle": "School term free delivery",
+        "freeDescription": "Free local delivery on school book orders this week.",
+        "openTitle": "Open now · closes 6:30 PM",
+        "openMessage": "Order in-store, online or on WhatsApp.",
+        "closedTitle": "Closed today · Poya day",
+        "closedMessage": "Opens Saturday, 8:30 AM. You can still place an order — we will process it when we open.",
+        "services": {
+          "invitations": {
+            "title": "Invitation printing",
+            "subtitle": "From Rs. 60 / card"
+          },
+          "certificates": {
+            "title": "Certificate printing",
+            "subtitle": "School & company"
+          },
+          "photocopy": {
+            "title": "Photocopying",
+            "subtitle": "B&W and colour"
+          },
+          "laminating": {
+            "title": "Laminating",
+            "subtitle": "A4, A3 & ID cards"
+          },
+          "reload": {
+            "title": "Mobile reload",
+            "subtitle": "All networks"
+          },
+          "posters": {
+            "title": "Posters & flyers",
+            "subtitle": "Custom sizes"
+          }
+        },
+        "products": {
+          "exercise": "A4 Exercise Book 80 pages",
+          "pastPaper": "Grade 10 Past Papers (printed)",
+          "pens": "Blue ballpoint pens (10 pack)"
+        },
+        "designs": {
+          "wedding": "Wedding",
+          "floral": "Floral gold foil",
+          "floralSpecs": "A5,Art card,Gold foil",
+          "ivory": "Minimal ivory",
+          "ivorySpecs": "A6,Textured paper"
+        }
+      }
+    },
+    "errorDemo": {
+      "metaTitle": "Error boundary demo",
+      "title": "Error boundary demo",
+      "description": "Throws during render so the route error UI can be checked.",
+      "trigger": "Trigger render error",
+      "message": "Intentional render error from the error demo."
+    }
+  },
+  "shell": {
+    "mainNav": "Main",
+    "homeLink": "Unique Printers home",
+    "cartLabel": "{count, plural, =0 {Cart, empty} one {Cart, # item} other {Cart, # items}}",
+    "sectionSwitcher": "Services or gallery",
+    "whatsappFab": "Ask a question on WhatsApp",
+    "whatsappFabMessage": "Hi Unique Printers, I have a question.",
+    "footer": {
+      "copyright": "© {year} Unique Printers · Avissawella",
+      "links": "More information",
+      "offers": "Offers",
+      "contact": "Contact",
+      "faq": "FAQ",
+      "about": "About",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "refunds": "Refunds",
+      "delivery": "Delivery"
+    }
+  },
+  "offers": {
+    "bar": "Current offer",
+    "endsIn": "Ends in",
+    "countdown": "{days}d {hours}h {minutes}m",
+    "ended": "This offer has ended.",
+    "dismiss": "Dismiss offer",
+    "countdownPending": "–d ––h ––m",
+    "badge": "{kind, select, percent {{value}% OFF} fixed {{amount} OFF} other {FREE}}",
+    "description": "{kind, select, percent {Save {value}%} fixed {Save {amount}} other {Free delivery}} {auto, select, true {— applied automatically at checkout.} other {with a coupon code at checkout.}}",
+    "minSubtotal": "On orders of {amount} or more.",
+    "ongoing": "Ongoing offer",
+    "none": "No offers running right now. Check back soon."
+  },
+  "catalog": {
+    "outOfStock": "Out of stock",
+    "lowStock": "Only {count} left",
+    "wasPrice": "Was",
+    "nowPrice": "Now",
+    "addToCart": "Add to cart",
+    "discountBadge": "{percent}% OFF"
+  },
+  "gallery": {
+    "trending": "Trending",
+    "options": {
+      "a4": "A4",
+      "a5": "A5",
+      "a6": "A6",
+      "dl": "DL",
+      "custom": "Custom size",
+      "art-card": "Art card",
+      "matte": "Matte",
+      "textured": "Textured paper",
+      "recycled": "Recycled paper",
+      "gold-foil": "Gold foil",
+      "embossed": "Embossed",
+      "gloss": "Gloss",
+      "matte-laminated": "Matte laminated",
+      "wedding": "Wedding",
+      "birthday": "Birthday",
+      "baby-shower": "Baby shower",
+      "religious": "Religious",
+      "other": "Other",
+      "invitations": "Invitations",
+      "certificates": "Certificates",
+      "posters-flyers": "Posters & flyers",
+      "a3": "A3",
+      "letter": "Letter",
+      "parchment": "Parchment",
+      "glossy": "Glossy",
+      "school": "School",
+      "university": "University",
+      "sports": "Sports",
+      "corporate": "Corporate",
+      "engagement": "Engagement",
+      "none": "None",
+      "sinhala": "Sinhala",
+      "tamil": "Tamil",
+      "english": "English",
+      "multi-language": "Multi-language",
+      "gold": "Gold",
+      "ivory": "Ivory",
+      "pink": "Pink",
+      "blue": "Blue",
+      "red": "Red",
+      "black": "Black",
+      "green": "Green",
+      "white": "White",
+      "other-printing": "Other printing",
+      "photocopy-laminating": "Photocopy & laminating"
+    },
+    "metaTitle": "Design gallery",
+    "metaDescription": "Wedding and event invitations, certificates and posters printed by Unique Printers in Avissawella. Filter by occasion, size, paper, finish and language.",
+    "title": "Our work",
+    "intro": "Real invitations, certificates and prints made in Avissawella.",
+    "occasions": "Occasions",
+    "all": "All",
+    "trendingTitle": "Trending this week",
+    "seeAll": "See all",
+    "seeAllTrendingLabel": "See all trending designs",
+    "sortLabel": "Sort",
+    "sorts": {
+      "trending": "Trending",
+      "newest": "Newest",
+      "popular": "Popular"
+    },
+    "filters": "Filters",
+    "applied": "Applied filters",
+    "remove": "Remove {label}",
+    "clearAll": "Clear all",
+    "results": "Designs",
+    "count": "{count, plural, =0 {No designs} one {# design} other {# designs}}",
+    "view": {
+      "label": "Layout",
+      "grid": "Grid view",
+      "list": "List view"
+    },
+    "loadMore": "Load more designs",
+    "loadingMore": "Loading more designs…",
+    "showing": "Showing {shown} of {total}",
+    "loadError": "Could not load more designs. Please try again.",
+    "empty": {
+      "title": "No designs match",
+      "body": "Try removing a filter, or tell us what you need and we will send you a quote.",
+      "clear": "Clear all filters",
+      "whatsapp": "Ask on WhatsApp",
+      "whatsappMessage": "Hi Unique Printers, I am looking for a design I could not find in the gallery."
+    },
+    "cta": {
+      "title": "Don’t see your style?",
+      "body": "Tell us what you need and we will send you a quote.",
+      "quote": "Request a quote",
+      "whatsapp": "Ask a question on WhatsApp",
+      "whatsappMessage": "Hi Unique Printers, I have a question about a design."
+    },
+    "sheet": {
+      "title": "Filters",
+      "reset": "Reset",
+      "close": "Close filters",
+      "show": "{count, plural, =0 {No designs} one {Show # design} other {Show # designs}}",
+      "counting": "Counting…",
+      "sections": {
+        "sort": "Sort by",
+        "service": "Service",
+        "occasion": "Occasion",
+        "size": "Size",
+        "paper": "Paper",
+        "finish": "Finish",
+        "colour": "Colour",
+        "language": "Language"
+      }
+    },
+    "detail": {
+      "back": "Back to gallery",
+      "heading": "Design details",
+      "trendingBadge": "Trending this week",
+      "fromPrice": "From {price} / {unit}",
+      "priceNote": "Final price depends on quantity. We confirm it after you request a quote.",
+      "spec": {
+        "service": "Service",
+        "occasion": "Occasion",
+        "size": "Size",
+        "paper": "Paper",
+        "finish": "Finish",
+        "language": "Language",
+        "colour": "Colours"
+      },
+      "quote": "Get a quote for this design",
+      "ask": "Ask about this design",
+      "askMessage": "Hi Unique Printers, I have a question about the design “{title}” ({url}).",
+      "note": "Your request includes this design automatically. Questions? Chat with us on WhatsApp.",
+      "similar": "Similar designs",
+      "seeAllLabel": "See all similar designs",
+      "share": "Share this design"
+    },
+    "activeSuffix": "active"
+  },
+  "pages": {
+    "notFound": {
+      "metaTitle": "Page not found",
+      "title": "We couldn't find that page",
+      "description": "The link may be old or mistyped. Try one of these instead.",
+      "home": "Go to home",
+      "services": "Browse services",
+      "shop": "Visit the shop"
+    },
+    "error": {
+      "title": "Something went wrong",
+      "description": "This page didn't load properly. Please try again.",
+      "home": "Go to home",
+      "reference": "Reference: {digest}"
+    },
+    "loading": "Loading page…"
+  },
+  "validation": {
+    "phoneRequired": "Enter your phone number.",
+    "phoneInvalid": "Enter a valid phone number, e.g. 077 123 4567.",
+    "orderCodeRequired": "Enter your order ID.",
+    "orderCodeInvalid": "Order IDs look like UP-1042.",
+    "couponInvalid": "Coupon codes use letters, numbers, - and _ (3 to 32 characters).",
+    "nameRequired": "Enter your name (at least 2 characters).",
+    "nameTooLong": "Names can be up to 80 characters.",
+    "tooLong": "This is too long.",
+    "emailInvalid": "Enter a valid email address, or leave it empty.",
+    "addressRequired": "Enter your address for delivery.",
+    "townRequired": "Enter your town or city.",
+    "deliveryRequired": "Choose pickup or a delivery area.",
+    "paymentRequired": "Choose how you will pay.",
+    "botCheck": "Complete the security check to place your order.",
+    "quantityRequired": "Enter how many you need.",
+    "quantityInvalid": "Enter a whole number from 1 to 10,000.",
+    "dateInvalid": "Enter a valid date.",
+    "descriptionRequired": "Tell us what you need printed.",
+    "paperSizeRequired": "Choose a paper size.",
+    "fileRequired": "Upload the file you want printed.",
+    "mobileInvalid": "Enter a Sri Lankan mobile number, e.g. 077 123 4567.",
+    "amountRange": "Enter a whole-rupee amount from {min} to {max}.",
+    "messageRequired": "Write a message first.",
+    "slipRequired": "Upload your payment slip first.",
+    "emailRequired": "Enter your email address.",
+    "loginEmailInvalid": "Enter a valid email address.",
+    "passwordRequired": "Enter your password.",
+    "totpInvalid": "Enter the 6-digit code from your authenticator app.",
+    "totpWrong": "That code did not work. Check the time on your phone and try the newest code."
+  },
+  "shopStatus": {
+    "loading": "Checking whether the shop is open…",
+    "openTitle": "Open now · closes {time}",
+    "openMessage": "Order online any time, or visit us in Avissawella.",
+    "closedTitle": {
+      "emergency": "Closed right now",
+      "closure": "Closed today",
+      "closed_day": "Closed today",
+      "before_hours": "Closed now",
+      "after_hours": "Closed for today"
+    },
+    "closureWithNote": "Closed today · {note}",
+    "opensToday": "Opens today at {time}.",
+    "opensTomorrow": "Opens tomorrow, {time}.",
+    "opensOn": "Opens {day}, {time}.",
+    "stillOrder": "You can still place an order — we will process it when we open.",
+    "closedNote": {
+      "closedEvery": "Closed every {days} and on Poya days.",
+      "closedPoya": "Closed on Poya days.",
+      "requests": "Requests sent then are handled when we open.",
+      "reloads": "Reloads are processed when we open."
+    }
+  },
+  "home": {
+    "hero": {
+      "overline": "Printing · Stationery · Books",
+      "title": "Invitations, certificates & everyday printing",
+      "body": "Order online in a few taps and track it with your order ID. Pay by cash on delivery or bank transfer.",
+      "cta": "Order invitations",
+      "whatsapp": "Questions? Chat with us",
+      "whatsappMessage": "Hi Unique Printers, I have a question about printing.",
+      "trust": {
+        "label": "Why order with us",
+        "cod": "COD in Avissawella",
+        "courier": "Courier islandwide",
+        "track": "Track with order ID"
+      }
+    },
+    "services": {
+      "title": "Printing services",
+      "viewAll": "View all",
+      "viewAllLabel": "View all printing services",
+      "fromPrice": "From {price} / {unit}",
+      "units": {
+        "card": "card",
+        "page": "page"
+      },
+      "tiles": {
+        "invitations": {
+          "title": "Invitation printing",
+          "subtitle": "Wedding, birthday & event cards"
+        },
+        "certificates": {
+          "title": "Certificate printing",
+          "subtitle": "School & company"
+        },
+        "photocopy": {
+          "title": "Photocopying",
+          "subtitle": "B&W and colour"
+        },
+        "laminating": {
+          "title": "Laminating",
+          "subtitle": "A4, A3 & ID cards"
+        },
+        "reload": {
+          "title": "Mobile reload",
+          "subtitle": "All networks"
+        },
+        "posters": {
+          "title": "Posters & flyers",
+          "subtitle": "Custom sizes"
+        }
+      }
+    },
+    "trending": {
+      "title": "Trending designs",
+      "seeAll": "See gallery",
+      "seeAllLabel": "See gallery of all designs",
+      "empty": "New designs are coming soon."
+    },
+    "offers": {
+      "title": "Offers & deals",
+      "seeAll": "See all",
+      "seeAllLabel": "See all offers"
+    },
+    "shop": {
+      "title": "Shop",
+      "browseAll": "Browse all",
+      "browseAllLabel": "Browse all shop products",
+      "categories": "Shop categories",
+      "featured": "Featured products",
+      "empty": "Products are coming soon."
+    },
+    "howItWorks": {
+      "title": "How ordering works",
+      "steps": {
+        "choose": {
+          "title": "Choose or request",
+          "body": "Pick a product, or fill in a short request for your invitation or certificate."
+        },
+        "confirm": {
+          "title": "Confirm & pay",
+          "body": "We confirm your price. Pay by COD (Avissawella) or bank transfer."
+        },
+        "track": {
+          "title": "Track your order",
+          "body": "Use your phone number and order ID. No account needed."
+        }
+      }
+    },
+    "track": {
+      "title": "Track your order",
+      "phone": "Phone number",
+      "phonePlaceholder": "07X XXX XXXX",
+      "code": "Order ID",
+      "codePlaceholder": "e.g. UP-1042",
+      "submit": "Track order",
+      "submitting": "Opening…"
+    },
+    "delivery": {
+      "title": "Delivery & payment",
+      "body": "Avissawella: delivery with cash on delivery. Other areas: courier, bank transfer only. The courier fee is confirmed by our team.",
+      "courierHint": "{hint}."
+    },
+    "visit": {
+      "title": "Visit us",
+      "address": "Address",
+      "hours": "Opening hours",
+      "phone": "Phone",
+      "openRange": "Open {days} · {opens} – {closes}",
+      "dayRange": "{from} – {to}",
+      "closedEvery": "Closed every {days} and on Poya days",
+      "closedPoya": "Closed on Poya days",
+      "closedDays": "Closed days"
+    }
+  },
+  "services": {
+    "landing": {
+      "metaTitle": "Printing services",
+      "metaDescription": "Invitation and certificate printing, photocopy and laminating, posters and flyers, and mobile reload in Avissawella. Request a quote online.",
+      "title": "Our services",
+      "intro": "Choose what you need. Request a quote online and track it with your order ID.",
+      "popular": "Popular",
+      "fromPrice": "from {price}",
+      "fromPriceUnit": "from {price} / {unit}",
+      "books": {
+        "title": "Books & stationery",
+        "body": "School books, story books, past papers and stationery",
+        "cta": "Visit the shop"
+      },
+      "custom": {
+        "title": "Need something else?",
+        "body": "Tell us what you need and we will send you a quote. Track it online with your order ID.",
+        "cta": "Request a quote",
+        "whatsapp": "Ask a question on WhatsApp",
+        "whatsappMessage": "Hi Unique Printers, I have a question about a printing job."
+      }
+    },
+    "units": {
+      "card": "card",
+      "page": "page",
+      "certificate": "certificate"
+    },
+    "detail": {
+      "back": "Back to services",
+      "recentWork": "Recent work",
+      "seeGallery": "See gallery",
+      "seeGalleryLabel": "See gallery of all designs",
+      "options": "Choose your options",
+      "occasion": "What is it for?",
+      "size": "Size",
+      "paper": "Paper",
+      "finish": "Finish",
+      "optionsNote": "Prices start from {price} per {unit} and depend on size, paper and quantity. We confirm the final price after you request a quote.",
+      "optionsNoteNoPrice": "Prices depend on size, paper and quantity. We confirm the final price after you request a quote."
+    },
+    "priceTables": {
+      "perUnit": "{price} / {unit}",
+      "per_certificate": {
+        "title": "Price per certificate",
+        "note": "Sample prices. Names are printed from your list. We confirm the final price after you request a quote."
+      },
+      "photocopying": {
+        "title": "Photocopying",
+        "note": "Double-sided is charged per side."
+      },
+      "laminating": {
+        "title": "Laminating",
+        "note": "Sample prices. Thickness: standard 125 micron."
+      }
+    },
+    "tips": {
+      "photocopy-laminating": "Most jobs are ready while you wait.",
+      "mobile-reload": "Place your request here, then pay at the shop or by bank transfer. Track it with your order ID."
+    },
+    "types": {
+      "label": "What we print",
+      "poster": {
+        "title": "Posters",
+        "subtitle": "A4 to A0"
+      },
+      "flyer": {
+        "title": "Flyers & leaflets",
+        "subtitle": "Single or double sided"
+      },
+      "brochure": {
+        "title": "Brochures",
+        "subtitle": "Folded & stapled"
+      },
+      "business-card": {
+        "title": "Business cards",
+        "subtitle": "Standard & premium"
+      },
+      "banner": {
+        "title": "Banners & stickers",
+        "subtitle": "Custom sizes"
+      },
+      "letterhead": {
+        "title": "Letterheads",
+        "subtitle": "Company stationery"
+      },
+      "photo-print": {
+        "title": "Photo prints",
+        "subtitle": "Glossy & matte"
+      },
+      "notes": {
+        "title": "Notes & exam papers",
+        "subtitle": "Bulk copies"
+      }
+    },
+    "reload": {
+      "network": "Choose network",
+      "amount": "Amount",
+      "other": "Other",
+      "providers": {
+        "dialog": "Dialog",
+        "mobitel": "Mobitel",
+        "hutch": "Hutch",
+        "airtel": "Airtel"
+      }
+    },
+    "request": {
+      "titles": {
+        "quote": "Request a quote",
+        "file": "Send your file",
+        "custom": "Tell us what you need",
+        "reload": "Request a reload"
+      },
+      "whatsapp": "Ask a question on WhatsApp",
+      "whatsappMessage": "Hi Unique Printers, I have a question about {service}.",
+      "noCharge": "We reply with a price and timeline. Nothing is charged until you confirm."
+    }
+  },
+  "cart": {
+    "add": "Add to cart",
+    "addWithPrice": "Add to cart · {price}",
+    "added": "{name} added to cart.",
+    "limited": "Only {count} of {name} available. Your cart already has the most we can sell.",
+    "outOfStock": "Out of stock",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "items": "{count, plural, one {# item} other {# items}}",
+    "totalPending": "Rs. …",
+    "view": "View cart",
+    "remove": "Remove {name}",
+    "page": {
+      "metaTitle": "Your cart",
+      "metaDescription": "Review your items, apply a coupon and see your total before checkout.",
+      "title": "Your cart",
+      "subtitle": "No account needed",
+      "itemsHeading": "Your items",
+      "loading": "Loading your cart…",
+      "emptyTitle": "Your cart is empty",
+      "emptyBody": "Add exercise books, stationery, story books or past papers from the shop.",
+      "browse": "Browse the shop",
+      "checkout": "Go to checkout",
+      "checkoutNote": "Delivery and payment are chosen at checkout. Prices are checked again when you place the order.",
+      "fixItems": "Fix the items marked above to continue.",
+      "previewFailed": "We could not update your totals.",
+      "retry": "Try again"
+    },
+    "stock": {
+      "out": "Out of stock. Remove it to continue.",
+      "short": "Only {count} left. Lower the quantity to continue."
+    },
+    "unavailable": {
+      "body": "{count, plural, one {# item in your cart is} other {# items in your cart are}} no longer available.",
+      "remove": "Remove unavailable items"
+    },
+    "coupon": {
+      "label": "Coupon code",
+      "placeholder": "Coupon code",
+      "apply": "Apply",
+      "remove": "Remove coupon {code}",
+      "applied": "Coupon {code} applied.",
+      "appliedOffer": "Coupon {code} applied: {title}",
+      "better_offer_applied": "A better offer is already applied, so {code} is not used.",
+      "invalid": "{code} is not a valid coupon code.",
+      "used_up": "Coupon {code} has been fully used.",
+      "limit_reached": "You have already used coupon {code} the maximum number of times.",
+      "not_eligible": "Coupon {code} does not apply to the items in your cart.",
+      "checking": "Checking coupon…"
+    },
+    "summary": {
+      "heading": "Order summary",
+      "offerApplied": "Offer applied: {title}",
+      "freeDelivery": "Free delivery: {label}",
+      "freeDeliveryPlain": "Free delivery applies to this order.",
+      "subtotal": "Subtotal",
+      "savings": "Offer savings",
+      "savingsAmount": "− {amount}",
+      "delivery": "Delivery",
+      "deliveryAtCheckout": "Chosen at checkout",
+      "deliveryPending": "Confirmed by our team",
+      "deliveryFree": "Free",
+      "codFee": "COD handling charge",
+      "total": "Total",
+      "totalExclDelivery": "Total (excl. delivery)",
+      "updating": "Updating totals…"
+    },
+    "quantityOf": "Quantity of {name}"
+  },
+  "shop": {
+    "metaTitle": "Shop",
+    "metaDescription": "School books, story books, printed past papers and stationery from Unique Printers, Avissawella. Cash on delivery in Avissawella, courier islandwide.",
+    "title": "Shop",
+    "search": "Search products",
+    "searchPlaceholder": "Search books, pens, past papers…",
+    "categories": "Categories",
+    "all": "All",
+    "count": "{count, plural, =0 {No items} one {# item} other {# items}}",
+    "updating": "Updating results…",
+    "sort": {
+      "label": "Sort",
+      "popular": "Popular",
+      "newest": "Newest",
+      "price-asc": "Price: low to high",
+      "price-desc": "Price: high to low"
+    },
+    "filters": {
+      "label": "Past paper filters",
+      "grade": "Grade",
+      "subject": "Subject",
+      "year": "Year",
+      "medium": "Medium",
+      "any": "Any",
+      "mediumValue": "{medium} medium"
+    },
+    "empty": {
+      "title": "No products match",
+      "body": "Try another search or category.",
+      "clear": "Clear filters"
+    },
+    "showMore": "Show more",
+    "results": "Products"
+  },
+  "product": {
+    "back": "Back to shop",
+    "share": "Share this product",
+    "copied": "Link copied.",
+    "printedOnly": "Printed copy only. We do not sell digital downloads.",
+    "inStock": "In stock",
+    "details": "Details",
+    "images": "Product images",
+    "showImage": "Show image {n} of {total}",
+    "spec": {
+      "type": "Type",
+      "category": "Category",
+      "grade": "Grade",
+      "subject": "Subject",
+      "year": "Year",
+      "medium": "Language"
+    },
+    "types": {
+      "past_paper": "Printed copy",
+      "stationery": "Stationery",
+      "school_book": "School book",
+      "story_book": "Story book"
+    },
+    "related": "You may also need",
+    "browseAll": "Browse all",
+    "browseAllLabel": "Browse all {category}"
+  },
+  "content": {
+    "updated": "Last updated: 13 December 2026",
+    "draftNote": "This page is a draft and will be reviewed before the shop opens online.",
+    "offers": {
+      "metaTitle": "Offers & deals",
+      "metaDescription": "Current discounts, free delivery offers and coupon deals at Unique Printers, Avissawella.",
+      "title": "Offers & deals",
+      "intro": "Discounts apply automatically at checkout unless the offer says it needs a coupon code. We always confirm the final price before you pay.",
+      "couponNote": "Coupon codes are shared by our team in the shop and on our pages. Enter the code at checkout.",
+      "listHeading": "Current offers"
+    },
+    "contact": {
+      "metaTitle": "Contact & directions",
+      "metaDescription": "Visit Unique Printers in Avissawella, call us or ask a question on WhatsApp. Opening hours, Poya day closures and directions.",
+      "title": "Contact us",
+      "intro": "Visit the shop, call us, or ask a question on WhatsApp. To order, use the website so you get an order ID you can track.",
+      "visit": "Visit the shop",
+      "directions": "Get directions",
+      "mapTitle": "Map showing Unique Printers in Avissawella",
+      "call": "Call us",
+      "email": "Email",
+      "whatsapp": "Ask a question on WhatsApp",
+      "whatsappMessage": "Hi Unique Printers, I have a question.",
+      "whatsappNote": "WhatsApp is for questions only. Orders and quote requests are made on the website.",
+      "privacyRequest": "To correct or delete your personal details, contact us by phone or email with your order ID.",
+      "showMap": "Show map"
+    },
+    "faq": {
+      "metaTitle": "Frequently asked questions",
+      "metaDescription": "How ordering, quotes, payment, delivery and order tracking work at Unique Printers, Avissawella.",
+      "title": "Frequently asked questions",
+      "intro": "Can’t find your answer? Ask us on WhatsApp or call the shop.",
+      "groups": [
+        {
+          "title": "Ordering",
+          "items": [
+            {
+              "q": "How do I order?",
+              "a": "Add shop items to your cart and check out, or fill in a quote request on a printing service page. Every order gets an order ID that you can track on the website."
+            },
+            {
+              "q": "Can I order on WhatsApp?",
+              "a": "No. WhatsApp is only for questions. Please place orders and quote requests on the website so nothing gets lost and you can track your order."
+            },
+            {
+              "q": "Do I need an account?",
+              "a": "No. You track your order with your phone number and order ID."
+            },
+            {
+              "q": "Can I order when the shop is closed?",
+              "a": "Yes. We are closed every {closedDays} and on Poya days. Orders placed then are handled on the next working day."
+            }
+          ]
+        },
+        {
+          "title": "Quotes for printing",
+          "items": [
+            {
+              "q": "How do quotes work?",
+              "a": "Send a request with your sizes, paper, quantity and any design files. We reply with a price and timeline on your order page. Nothing is charged until you accept."
+            },
+            {
+              "q": "How long is a quote valid?",
+              "a": "A quote is valid for {quoteDays, plural, one {# day} other {# days}}. After that, send a new request and we will price it again."
+            }
+          ]
+        },
+        {
+          "title": "Payment",
+          "items": [
+            {
+              "q": "How can I pay?",
+              "a": "Cash on delivery in the Avissawella area, or bank transfer anywhere in Sri Lanka. For bank transfer you upload the payment slip on your order page."
+            },
+            {
+              "q": "What happens if I do not pay?",
+              "a": "Unpaid bank-transfer orders are cancelled after {unpaidDays, plural, one {# day} other {# days}}."
+            }
+          ]
+        },
+        {
+          "title": "Delivery",
+          "items": [
+            {
+              "q": "Do you deliver outside Avissawella?",
+              "a": "Yes, by courier, paid in advance by bank transfer. Our team confirms the courier fee for your address ({courierHint})."
+            },
+            {
+              "q": "Can I collect my order?",
+              "a": "Yes. Choose pickup at checkout and collect it from the shop in Avissawella when it is ready."
+            }
+          ]
+        },
+        {
+          "title": "Past papers",
+          "items": [
+            {
+              "q": "Can I download past papers?",
+              "a": "No. We sell printed copies only. We do not sell or send digital downloads."
+            }
+          ]
+        }
+      ]
+    },
+    "about": {
+      "metaTitle": "About us",
+      "metaDescription": "Unique Printers is a printing and stationery shop in Avissawella: invitations, certificates, photocopies, books, past papers and mobile reload.",
+      "title": "About Unique Printers",
+      "sections": [
+        {
+          "heading": "Your local print shop",
+          "paragraphs": [
+            "Unique Printers is a printing and stationery shop in Avissawella, Western Province. We print wedding and event invitations, certificates, posters and flyers, and we do photocopying and laminating while you wait.",
+            "We also sell school books, story books, printed past papers and everyday stationery, and offer mobile reload for all networks."
+          ]
+        },
+        {
+          "heading": "Order online, track anywhere",
+          "paragraphs": [
+            "You can order shop items and request printing quotes on this website without creating an account. Every order has an order ID, so you can check its progress any time with your phone number."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "metaTitle": "Privacy policy",
+      "metaDescription": "How Unique Printers collects, uses and protects your personal data under Sri Lanka’s Personal Data Protection Act.",
+      "title": "Privacy policy",
+      "sections": [
+        {
+          "heading": "What we collect",
+          "paragraphs": [
+            "When you order or request a quote we collect your name, phone number, delivery address and, if you give it, your email address. We also keep the files you upload for printing and any payment slips."
+          ]
+        },
+        {
+          "heading": "Why we use it",
+          "items": [
+            "To process, deliver and support your orders and quotes.",
+            "To contact you about your order by phone, SMS, WhatsApp or email.",
+            "To send offers, only if you tick the marketing box at checkout. You can ask us to stop at any time."
+          ]
+        },
+        {
+          "heading": "How long we keep it",
+          "paragraphs": [
+            "We keep order records for {retentionYears, plural, one {# year} other {# years}} after your last order, then delete or anonymise your personal details. Files that are never attached to an order are deleted within a day."
+          ]
+        },
+        {
+          "heading": "Who can see it",
+          "paragraphs": [
+            "Only our staff can see your details. We share your name, phone and address with a courier only when your order is sent by courier. We do not sell your data."
+          ]
+        },
+        {
+          "heading": "Your rights",
+          "paragraphs": [
+            "Under the Personal Data Protection Act, No. 9 of 2022, you can ask to see, correct or delete your personal data. Contact us with your order ID and we will respond."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "metaTitle": "Terms of service",
+      "metaDescription": "Terms for ordering printing, books, past papers and stationery from Unique Printers, Avissawella.",
+      "title": "Terms of service",
+      "sections": [
+        {
+          "heading": "Orders and prices",
+          "paragraphs": [
+            "Prices are in Sri Lankan rupees. The price, discounts and delivery fee are confirmed by our system when you place an order, and the confirmed total is shown on your order page."
+          ]
+        },
+        {
+          "heading": "Printing quotes",
+          "paragraphs": [
+            "Printing jobs start after you accept a quote and, for bank transfer, after your payment is confirmed. A quote is valid for {quoteDays, plural, one {# day} other {# days}}."
+          ]
+        },
+        {
+          "heading": "Your designs and content",
+          "paragraphs": [
+            "You must have the right to print any design, text or image you send us. We may refuse jobs that are unlawful or that we cannot print well."
+          ]
+        },
+        {
+          "heading": "Past papers",
+          "paragraphs": [
+            "Past papers are sold as printed copies only. We do not sell or send digital files."
+          ]
+        },
+        {
+          "heading": "Questions",
+          "paragraphs": [
+            "WhatsApp is for questions only and is not an ordering channel. If something goes wrong with an order, contact us with your order ID."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "metaTitle": "Refunds & cancellations",
+      "metaDescription": "When you can cancel an order and how refunds work at Unique Printers.",
+      "title": "Refunds & cancellations",
+      "sections": [
+        {
+          "heading": "Cancelling an order",
+          "paragraphs": [
+            "You can cancel a shop order before we start packing it, and a printing order before printing starts, from your order page or by contacting us."
+          ]
+        },
+        {
+          "heading": "Custom printing",
+          "paragraphs": [
+            "Printed items made to your design cannot be returned once printing has started, unless there is a fault on our side."
+          ]
+        },
+        {
+          "heading": "Faulty or wrong items",
+          "paragraphs": [
+            "If an item is damaged or not what you ordered, contact us within 7 days with your order ID and a photo. We will reprint, replace or refund it."
+          ]
+        },
+        {
+          "heading": "How refunds are paid",
+          "paragraphs": [
+            "Refunds for bank transfer orders are paid back to your bank account. Cash on delivery orders are refunded in the shop or by bank transfer."
+          ]
+        }
+      ]
+    },
+    "delivery": {
+      "metaTitle": "Delivery & pickup",
+      "metaDescription": "Local delivery with cash on delivery in Avissawella, pickup from the shop, and islandwide courier from Unique Printers.",
+      "title": "Delivery & pickup",
+      "sections": [
+        {
+          "heading": "Avissawella area",
+          "paragraphs": [
+            "We deliver locally in the Avissawella area. You can pay cash on delivery or by bank transfer."
+          ]
+        },
+        {
+          "heading": "Pickup",
+          "paragraphs": [
+            "Choose pickup at checkout and collect your order from the shop when your order page says it is ready."
+          ]
+        },
+        {
+          "heading": "Rest of Sri Lanka",
+          "paragraphs": [
+            "We send orders by courier, paid in advance by bank transfer. Our team confirms the courier fee for your address before you pay ({courierHint})."
+          ]
+        },
+        {
+          "heading": "Closed days",
+          "paragraphs": [
+            "We are closed every {closedDays} and on Poya days. Orders placed on those days are handled on the next working day."
+          ]
+        }
+      ]
+    },
+    "courierHintFallback": "usually Rs. 300 to 500"
+  },
+  "checkout": {
+    "metaTitle": "Checkout",
+    "metaDescription": "Place your order with Unique Printers. No account needed.",
+    "title": "Checkout",
+    "subtitle": "No account needed",
+    "back": "Back to cart",
+    "itemsHeading": "Your items",
+    "detailsHeading": "Your details",
+    "name": {
+      "label": "Full name",
+      "placeholder": "Your name"
+    },
+    "phone": {
+      "label": "Phone / WhatsApp number",
+      "placeholder": "07X XXX XXXX",
+      "hint": "You need this number with your order ID to track the order."
+    },
+    "email": {
+      "label": "Email (optional)",
+      "placeholder": "you@example.com",
+      "hint": "We email order updates when you give one."
+    },
+    "address": {
+      "label": "Address",
+      "placeholder": "House no., street"
+    },
+    "town": {
+      "label": "Town / city",
+      "placeholder": "e.g. Avissawella"
+    },
+    "notes": {
+      "label": "Notes for the shop (optional)",
+      "placeholder": "Anything we should know"
+    },
+    "marketing": "Send me offers on this number now and then. You can stop any time.",
+    "delivery": {
+      "heading": "Delivery area",
+      "pickup": "Pick up at the shop",
+      "pickupBody": "Collect from our shop. Pay cash when you collect, or by bank transfer.",
+      "local": "Delivery with cash on delivery or bank transfer",
+      "localBankOnly": "Delivery · bank transfer only",
+      "fee": "Delivery fee {fee}",
+      "freeFee": "No delivery fee",
+      "courier": "Courier · bank transfer only · fee confirmed by our team",
+      "courierHint": "Courier · bank transfer only · fee confirmed by our team ({hint})"
+    },
+    "payment": {
+      "heading": "Payment method",
+      "cod": "Cash on delivery",
+      "codBody": "Pay in cash when your order arrives, or when you collect it.",
+      "codUnavailable": "Not available for this delivery option",
+      "bank": "Bank transfer",
+      "bankBody": "Upload your payment slip after placing the order."
+    },
+    "closed": "We are closed right now. Your order is saved and we will process it when we open.",
+    "closedOpens": "We are closed right now. Your order is saved and we will process it when we open. {opens}",
+    "botCheckLabel": "Security check",
+    "submit": "Place order",
+    "submitting": "Placing your order…",
+    "redirecting": "Order placed. Opening your confirmation…",
+    "footnote": "You will get an order ID. Track it with your phone number — no account needed.",
+    "outOfStock": "Some items sold out while you were checking out. Your cart has been updated; please review it.",
+    "couponRemoved": "Your coupon no longer applies, so we removed it. Please check the new total."
+  },
+  "order": {
+    "confirmed": {
+      "metaTitle": "Order placed",
+      "title": "Order placed!",
+      "intro": "Thank you. We will confirm your order shortly. You can track it any time.",
+      "idLabel": "Your order ID",
+      "copy": "Copy order ID",
+      "copied": "Order ID copied.",
+      "keepId": "Keep this ID. To track your order you need it together with your phone number: {phone}.",
+      "summaryHeading": "Order summary",
+      "line": "{name} × {qty}",
+      "savings": "Offer savings",
+      "delivery": "Delivery",
+      "deliveryPickup": "Pickup at the shop",
+      "deliveryCourier": "Courier · fee to be confirmed",
+      "deliveryFee": "Delivery fee",
+      "codFee": "COD handling charge",
+      "payment": "Payment",
+      "total": "Total to pay",
+      "totalExclDelivery": "Total (excl. delivery)",
+      "nextHeading": "What happens next",
+      "steps": {
+        "confirm": {
+          "title": "We confirm your order",
+          "body": "Our team checks your order and updates its status."
+        },
+        "deliverCod": {
+          "title": "We prepare and deliver",
+          "body": "Pay cash when your order arrives."
+        },
+        "pickupCod": {
+          "title": "We get it ready",
+          "body": "Pay cash when you collect it at the shop."
+        },
+        "courierFee": {
+          "title": "We confirm the courier fee",
+          "body": "Usually within a working day. We update your order with the final total."
+        },
+        "payBank": {
+          "title": "Pay by bank transfer",
+          "body": "Transfer the total and upload your payment slip."
+        },
+        "payBankAfterFee": {
+          "title": "Then pay by bank transfer",
+          "body": "Transfer the final total and upload your payment slip."
+        },
+        "track": {
+          "title": "Track any time",
+          "body": "Use your phone number and order ID."
+        }
+      },
+      "uploadSlip": "Upload payment slip",
+      "chat": "Chat with us about this order",
+      "chatMessage": "Hi! I have a question about my order {code}.",
+      "track": "Track this order",
+      "continue": "Continue shopping",
+      "question": "Have a question? Chat with us and mention your order ID.",
+      "noAccessTitle": "Open your order from the track page",
+      "noAccessBody": "For your privacy this page only opens on the device that placed the order. Track it with your phone number and order ID instead.",
+      "loading": "Loading your order…",
+      "deliveryAreaCod": "{area} · COD",
+      "savingsAmount": "− {amount}"
+    }
+  },
+  "uploads": {
+    "tapSlip": "Tap to upload payment slip",
+    "tapPrint": "Tap to upload your files",
+    "hintSlip": "JPG, PNG or PDF · up to 10 MB",
+    "hintPrint": "PDF, JPG, PNG, AI, PSD, CDR, Excel or CSV · up to 20 MB each, {max} files",
+    "listLabel": "Uploaded files",
+    "uploading": "{size} · uploading {percent}%",
+    "verifying": "{size} · checking…",
+    "uploaded": "{size} · uploaded",
+    "progress": "Upload progress for {name}",
+    "remove": "Remove {name}",
+    "errors": {
+      "type": "This file type is not accepted here.",
+      "size": "This file is too large. The limit is {max}.",
+      "empty": "This file is empty.",
+      "content": "This file's contents do not match its type, so we removed it.",
+      "network": "Upload failed. Check your connection and try again.",
+      "tooMany": "You can add up to {count} files.",
+      "rate_limited": "Too many uploads. Please wait a few minutes and try again."
+    }
+  },
+  "requests": {
+    "fields": {
+      "name": "Full name",
+      "namePlaceholder": "Your name",
+      "phone": "Phone / WhatsApp number",
+      "phonePlaceholder": "07X XXX XXXX",
+      "quantity": "Quantity",
+      "quantityPlaceholder": "e.g. 150",
+      "copies": "Copies",
+      "copiesPlaceholder": "e.g. 20",
+      "eventDate": "Event date",
+      "neededBy": "Needed by",
+      "notes": "Notes",
+      "notesPlaceholder": "Wording, colours, language…",
+      "description": "What do you need printed?",
+      "descriptionPlaceholder": "e.g. 20 posters, A3, colour",
+      "paperSize": "Paper size",
+      "reloadPhone": "Mobile number to reload",
+      "reloadPhoneHint": "We also use this number to find your order.",
+      "customAmount": "Amount (Rs.)",
+      "customAmountPlaceholder": "e.g. 750",
+      "customAmountHint": "Whole rupees from {min} to {max}."
+    },
+    "paperSizes": {
+      "a4": "A4",
+      "a3": "A3"
+    },
+    "upload": {
+      "quote": "Upload your design (optional)",
+      "file": "Upload your file",
+      "custom": "Upload your artwork (optional)"
+    },
+    "submit": {
+      "quote": "Request a quote",
+      "file": "Submit request",
+      "custom": "Request a quote",
+      "reload": "Request reload"
+    },
+    "sending": "Sending…",
+    "waitForUploads": "Please wait until your files finish uploading.",
+    "startingDesign": "Starting from the design “{title}”. Your options are filled in from it.",
+    "botCheckLabel": "Security check",
+    "reloadSummary": "{network} reload of {amount}, paid by bank transfer.",
+    "reloadPickAmount": "Choose an amount, or enter one from {min} to {max}.",
+    "visitShop": "I will visit the shop",
+    "sent": {
+      "quoteTitle": "Request sent!",
+      "reloadTitle": "Reload requested!",
+      "quoteBody": "We will check your request and send a price and timeline. You can track it any time with your phone number and order ID.",
+      "reloadBody": "Transfer {amount} and upload your payment slip. We top up the number once the payment is confirmed.",
+      "missingFiles": "Some of your files did not reach us. Please send them on WhatsApp and mention your order ID.",
+      "keepId": "Keep this ID. You need it with your phone number to track your request."
+    }
+  },
+  "tracking": {
+    "metaTitle": "Track order",
+    "metaDescription": "Track your Unique Printers order with your phone number and order ID.",
+    "title": "Track order",
+    "subtitle": "Use your phone number and order ID",
+    "codeSubtitle": "Order {code}",
+    "back": "Back to home",
+    "loading": "Loading your order…",
+    "needPhone": "To open {code} on this device, enter the phone number you used for the order.",
+    "form": {
+      "phone": "Phone number",
+      "phonePlaceholder": "077 123 4567",
+      "code": "Order ID",
+      "codePlaceholder": "UP-1042",
+      "submit": "Track order",
+      "submitting": "Opening…",
+      "botCheck": "Security check"
+    },
+    "orderTitle": "Order {code}",
+    "placed": "Placed {date}",
+    "requested": "Requested {date}",
+    "slipRejected": "We could not accept your payment slip: {reason}. Please upload a new one.",
+    "progress": "Progress",
+    "questions": "Questions about this order?",
+    "chat": "Chat with us on WhatsApp",
+    "status": {
+      "received": "Received",
+      "quote_ready": "Quote ready",
+      "quote_accepted": "Quote accepted",
+      "awaiting_payment": "Awaiting payment",
+      "payment_review": "Checking payment",
+      "payment_confirmed": "Payment confirmed",
+      "confirmed": "Confirmed",
+      "proofing": "Proofing",
+      "printing": "Printing",
+      "packing": "Packing",
+      "ready": "Ready for pickup",
+      "dispatched": "Dispatched",
+      "delivered": "Delivered",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "declined": "Declined",
+      "expired": "Expired"
+    },
+    "steps": {
+      "orderReceived": "Order received",
+      "requestReceived": "Request received",
+      "quoteReady": "Quote ready",
+      "quoteAccepted": "Quote accepted & paid",
+      "payment": "Payment",
+      "confirmed": "Order confirmed",
+      "packing": "Packing",
+      "printing": "Printing",
+      "readyOrDispatched": "Ready / dispatched",
+      "completed": "Completed",
+      "reloaded": "Reload done"
+    },
+    "stepState": {
+      "done": "done",
+      "current": "in progress",
+      "todo": "to come"
+    },
+    "current": {
+      "received": "We are checking your order",
+      "quote_ready": "Waiting for your approval",
+      "quote_accepted": "We are confirming the delivery fee",
+      "awaiting_payment": "Waiting for your payment",
+      "payment_review": "Checking your payment slip",
+      "payment_confirmed": "Payment received",
+      "confirmed": "Confirmed",
+      "proofing": "Preparing your proof",
+      "printing": "In progress",
+      "packing": "Being packed",
+      "ready": "Ready for you to collect",
+      "dispatched": "On the way"
+    },
+    "payment": {
+      "pending": "waiting",
+      "slip_uploaded": "slip received",
+      "confirmed": "paid",
+      "rejected": "slip rejected",
+      "refunded": "refunded"
+    },
+    "quote": {
+      "title": "Your quote is ready",
+      "savings": "Offer savings",
+      "savingsAmount": "− {amount}",
+      "delivery": "Delivery",
+      "validUntil": "Valid until {date}.",
+      "accept": "Accept quote & pay",
+      "changes": "Ask for changes",
+      "question": "Ask a question on WhatsApp",
+      "decline": "Decline quote"
+    },
+    "details": {
+      "heading": "Order details",
+      "line": "{name} × {qty}",
+      "item": "Item",
+      "reload": "Reload",
+      "reloadLine": "{provider} · {phone}",
+      "delivery": "Delivery",
+      "pickup": "Pickup at the shop",
+      "courier": "Courier",
+      "feePending": "{area} · fee to be confirmed",
+      "areaFee": "{area} · {fee}",
+      "areaFree": "{area} · Free",
+      "free": "Free",
+      "confirmedByTeam": "Confirmed by our team",
+      "courierTracking": "Courier",
+      "courierLine": "{courier} · {number}",
+      "payment": "Payment",
+      "paymentStatus": "{method} · {status}",
+      "paymentLater": "Chosen when you accept the quote",
+      "total": "Total",
+      "totalExclDelivery": "Total (excl. delivery)"
+    },
+    "messages": {
+      "heading": "Messages",
+      "shop": "Unique Printers",
+      "you": "You",
+      "meta": "{who} · {at}"
+    },
+    "accept": {
+      "title": "Accept this quote",
+      "description": "Choose how you will pay. We start work once the order is confirmed.",
+      "confirm": "Accept quote",
+      "working": "Accepting…",
+      "done": "Thank you! Your quote is accepted."
+    },
+    "changes": {
+      "title": "Ask for changes",
+      "description": "Tell us what to change. We will update the quote and let you know.",
+      "label": "What should we change?",
+      "placeholder": "e.g. 200 cards instead of 150, matte paper",
+      "send": "Send",
+      "sending": "Sending…",
+      "done": "Message sent. We will update your quote."
+    },
+    "decline": {
+      "title": "Decline this quote?",
+      "description": "Your request will be closed. You can always send a new one.",
+      "keep": "Keep quote",
+      "confirm": "Decline quote",
+      "working": "Declining…",
+      "done": "The quote was declined and the request closed."
+    },
+    "cancel": {
+      "open": "Cancel order",
+      "title": "Cancel this order?",
+      "description": "This cannot be undone.",
+      "reason": "Reason (optional)",
+      "keep": "Keep order",
+      "confirm": "Cancel order",
+      "working": "Cancelling…",
+      "done": "Your order was cancelled."
+    }
+  },
+  "payment": {
+    "metaTitle": "Bank transfer",
+    "title": "Bank transfer",
+    "back": "Back to your order",
+    "loading": "Loading your order…",
+    "orderTitle": "Order {code}",
+    "fulfilment": {
+      "pickup": "Pickup at the shop",
+      "local_delivery": "Local delivery",
+      "courier": "Courier delivery",
+      "reload": "Mobile reload"
+    },
+    "fulfilmentArea": "{fulfilment} · {area}",
+    "subtotal": {
+      "shop": "Items total",
+      "quote": "Quote total",
+      "reload": "Reload amount"
+    },
+    "discount": "Offer savings",
+    "discountAmount": "− {amount}",
+    "courierFee": "Courier fee",
+    "deliveryFee": "Delivery fee",
+    "free": "Free",
+    "codFee": "COD handling charge",
+    "confirmedByTeam": "Confirmed by our team",
+    "total": "Total to transfer",
+    "feeNotice": "Our team will confirm the exact total with the courier fee in your order status. Transfer that amount, then upload your slip.",
+    "feeNoticeHint": "Our team will confirm the exact total with the courier fee ({hint}) in your order status. Transfer that amount, then upload your slip.",
+    "bank": {
+      "heading": "Bank details",
+      "accountName": "Account name",
+      "bank": "Bank",
+      "branch": "Branch",
+      "accountNumber": "Account number",
+      "copy": "Copy account number",
+      "copied": "Account number copied.",
+      "reference": "Use your order ID {code} as the payment reference.",
+      "missing": "Our bank details are not shown right now. Chat with us and we will send them.",
+      "missingMessage": "Hi! Please send me the bank details to pay for order {code}."
+    },
+    "upload": {
+      "heading": "Upload your slip",
+      "orderId": "Order ID",
+      "submit": "Submit slip",
+      "submitting": "Submitting…",
+      "waitUpload": "Wait for the upload to finish, then submit.",
+      "checkNote": "We check slips during opening hours. Your order status changes to Payment confirmed once verified."
+    },
+    "states": {
+      "feePending": {
+        "title": "Wait for the final total",
+        "body": "You can upload your slip once our team confirms the courier fee. We will update your order status with the amount to transfer."
+      },
+      "received": {
+        "title": "Slip received",
+        "body": "Thank you. We check slips during opening hours. Your order status changes to Payment confirmed once verified."
+      },
+      "paid": {
+        "title": "Payment confirmed",
+        "body": "There is nothing more to pay for this order."
+      },
+      "cod": {
+        "title": "Pay in cash",
+        "body": "You chose cash on delivery or at pickup, so there is no slip to upload."
+      },
+      "notYet": {
+        "title": "Nothing to pay yet",
+        "body": "Accept your quote first. If you choose bank transfer, you can upload your slip here."
+      },
+      "closed": {
+        "title": "This order is closed",
+        "body": "No payment is needed for this order."
+      }
+    },
+    "trackOrder": "Track this order",
+    "chat": "Ask us about this payment",
+    "chatMessage": "Hi! I have a question about paying for order {code}."
+  },
+  "admin": {
+    "auth": {
+      "metaTitle": "Staff sign in",
+      "brand": "Unique Printers",
+      "title": "Staff sign in",
+      "subtitle": "For shop staff only. Customers can track orders on the main site.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "expired": "For your security you were signed out after 12 hours. Please sign in again.",
+      "loading": "Loading…",
+      "toSite": "Go to the shop website",
+      "errors": {
+        "invalid": "Email or password is incorrect, or this account has no staff access."
+      },
+      "totp": {
+        "title": "Two-step sign-in",
+        "subtitle": "Enter the 6-digit code from your authenticator app.",
+        "code": "6-digit code",
+        "submit": "Verify",
+        "submitting": "Checking…",
+        "otherAccount": "Use a different account"
+      },
+      "setup": {
+        "metaTitle": "Set up two-step sign-in",
+        "title": "Set up two-step sign-in",
+        "subtitle": "Owner accounts need a second step. Set it up once with an authenticator app such as Google Authenticator or Microsoft Authenticator.",
+        "start": "Show QR code",
+        "starting": "Preparing…",
+        "scan": "1. Scan this QR code with your authenticator app.",
+        "qrAlt": "QR code for the authenticator app",
+        "manual": "Can't scan it? Enter this key in the app instead:",
+        "copyKey": "Copy key",
+        "copied": "Key copied.",
+        "enter": "2. Enter the 6-digit code the app shows.",
+        "confirm": "Turn on two-step sign-in",
+        "confirming": "Checking…"
+      },
+      "signOut": "Sign out"
+    },
+    "panel": {
+      "metaTitle": "Admin",
+      "title": "Dashboard",
+      "welcome": "Signed in as {name} ({role}).",
+      "pending": "The dashboard, orders and settings arrive in the next admin steps.",
+      "roles": {
+        "owner": "Owner",
+        "manager": "Manager",
+        "staff": "Staff"
+      }
+    }
+  }
+}
