@@ -131,3 +131,22 @@ export async function nextTotpWindow() {
   const left = 30_000 - (Date.now() % 30_000);
   await new Promise((resolve) => setTimeout(resolve, left + 500));
 }
+
+/**
+ * Opens the account panel of the admin shell (S9.2): the "More" sheet on phones, the account
+ * menu from 768 px. It shows "Signed in as …", the role, the theme switch and Sign out.
+ */
+export async function openAccountPanel(page: import("@playwright/test").Page) {
+  const more = page.getByRole("navigation", { name: "Admin tabs" }).getByRole("button", {
+    name: "More",
+  });
+  const account = page.getByRole("button", { name: "Account menu" });
+  // Wait for the shell to stream in before choosing which control this viewport has.
+  await more.or(account).first().waitFor();
+  if (await more.isVisible()) {
+    await more.click();
+    return page.getByRole("dialog", { name: "All sections" });
+  }
+  await account.click();
+  return page.locator("#admin-account-menu");
+}

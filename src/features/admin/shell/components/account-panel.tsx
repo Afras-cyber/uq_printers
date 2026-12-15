@@ -1,0 +1,41 @@
+import { ExternalLink } from "lucide-react";
+import { getTranslations } from "next-intl/server";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
+import { buttonVariants } from "@/components/ui/button";
+import { SignOutButton } from "@/features/admin/auth/components/sign-out-button";
+import type { Staff } from "@/features/admin/auth/session";
+
+/** Who is signed in, theme, link to the shop and sign out: in the desktop account menu and the mobile More sheet. */
+export async function AccountPanel({ staff }: { staff: Pick<Staff, "name" | "role" | "email"> }) {
+  const [t, tRoles] = await Promise.all([
+    getTranslations("admin.shell"),
+    getTranslations("admin.panel.roles"),
+  ]);
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-0.5">
+        <p className="text-body font-semibold text-text-primary">
+          {t("signedInAs", { name: staff.name })}
+        </p>
+        {staff.email && <p className="truncate text-body text-text-secondary">{staff.email}</p>}
+        <p className="text-body text-text-secondary">{t("role", { role: tRoles(staff.role) })}</p>
+      </div>
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-body text-text-primary">{t("theme")}</span>
+        <ThemeToggle />
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <a
+          href="/"
+          target="_blank"
+          rel="noopener"
+          className={buttonVariants({ variant: "secondary", size: "sm" })}
+        >
+          <ExternalLink aria-hidden="true" />
+          {t("viewSite")}
+        </a>
+        <SignOutButton />
+      </div>
+    </div>
+  );
+}

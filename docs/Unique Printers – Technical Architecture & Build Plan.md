@@ -847,6 +847,8 @@ Build rules for the admin:
 5. The admin is installable as a PWA (`display: standalone`, icon, theme colour) so staff can add it to the phone home screen. No offline writes; show a clear offline banner.
 6. Admin text size never below 14 px; status is shown by text and icon, not only colour.
 
+Implementation (S9.2, ADR-005): `src/features/admin/shell/` (role-filtered `nav.ts`, `shortcuts.ts`); the sidebar is icons-only from 768 to 1023 px and collapsible from 1024 px; unknown `/admin/*` paths render the admin 404 inside the shell; the admin PWA manifest is `/admin.webmanifest` (outside `/admin`, so the browser can fetch it without cookies); the dashboard's failed-email count is the one read that uses the service role.
+
 ### 11.2 Routes and modules
 
 | Route | Module | What it does |

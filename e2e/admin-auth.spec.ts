@@ -3,7 +3,14 @@ import AxeBuilder from "@axe-core/playwright";
 import { createClient } from "@supabase/supabase-js";
 import { expect, test, type Page } from "@playwright/test";
 import type { Database } from "../src/types/database";
-import { e2eAccounts, nextTotpWindow, prepareUser, seedOwner, totp } from "./support/admin";
+import {
+  e2eAccounts,
+  nextTotpWindow,
+  openAccountPanel,
+  prepareUser,
+  seedOwner,
+  totp,
+} from "./support/admin";
 import { uniqueClientAddress } from "./support/client-address";
 import { createServiceClient } from "./support/db";
 
@@ -39,6 +46,14 @@ async function signIn(page: Page, email: string, password: string) {
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
+}
+
+/** The shell shows who is signed in (account menu, or the More sheet on phones). */
+async function expectSignedInAs(page: Page, name: string, role: string) {
+  const panel = await openAccountPanel(page);
+  await expect(panel.getByText(`Signed in as ${name}`)).toBeVisible();
+  await expect(panel.getByText(`Role: ${role}`)).toBeVisible();
+  await page.keyboard.press("Escape");
 }
 
 /** Audit entries for this staff member since `since`. */
@@ -121,20 +136,20 @@ test("staff sign in, land on the page they asked for, stay signed in and sign ou
   await page.goto("/admin");
   await signIn(page, accounts!.staff.email.toUpperCase(), accounts!.staff.password);
   await expect(page).toHaveURL("/admin");
-  await expect(page.getByText("Signed in as E2E Counter (Staff).")).toBeVisible();
+  await expectSignedInAs(page, "E2E Counter", "Staff");
   await expect(page.getByRole("heading", { level: 1, name: "Dashboard" })).toBeVisible();
 
   const res = await page.reload();
   expect(res?.headers()["cache-control"]).toBe("no-store");
   expect(res?.headers()["x-robots-tag"]).toBe("noindex, nofollow");
-  await expect(page.getByText("Signed in as E2E Counter (Staff).")).toBeVisible();
+  await expectSignedInAs(page, "E2E Counter", "Staff");
 
   // Already signed in: the sign-in page sends staff on.
   await page.goto("/admin/login");
   await expect(page).toHaveURL("/admin");
   expect(await auditActions(accounts!.staff.userId, since)).toContain("auth.sign_in");
 
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await (await openAccountPanel(page)).getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL("/admin/login");
   await page.goto("/admin");
   await expect(page).toHaveURL("/admin/login?next=%2Fadmin");
@@ -164,12 +179,12 @@ test("an owner sets up two-step sign-in, then needs a code every time", async ({
   await page.getByLabel("6-digit code").fill(totp(secret));
   await page.getByRole("button", { name: "Turn on two-step sign-in" }).click();
   await expect(page).toHaveURL("/admin");
-  await expect(page.getByText("Signed in as E2E Owner (Owner).")).toBeVisible();
+  await expectSignedInAs(page, "E2E Owner", "Owner");
   expect(await auditActions(accounts!.owner.userId, since)).toEqual(
     expect.arrayContaining(["auth.totp_enrolled", "auth.sign_in"]),
   );
 
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await (await openAccountPanel(page)).getByRole("button", { name: "Sign out" }).click();
   await nextTotpWindow(); // a new code, not a replay of the setup code
   await page.goto("/admin");
   await signIn(page, accounts!.owner.email, accounts!.owner.password);
@@ -186,7 +201,7 @@ test("an owner sets up two-step sign-in, then needs a code every time", async ({
   await page.getByLabel("6-digit code").fill(totp(secret));
   await page.getByRole("button", { name: "Verify" }).click();
   await expect(page).toHaveURL("/admin");
-  await expect(page.getByText("Signed in as E2E Owner (Owner).")).toBeVisible();
+  await expectSignedInAs(page, "E2E Owner", "Owner");
 });
 
 test("sign-in attempts are rate limited per email", async ({ page }) => {

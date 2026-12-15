@@ -1533,13 +1533,99 @@
     "panel": {
       "metaTitle": "Admin",
       "title": "Dashboard",
-      "welcome": "Signed in as {name} ({role}).",
-      "pending": "The dashboard, orders and settings arrive in the next admin steps.",
       "roles": {
         "owner": "Owner",
         "manager": "Manager",
         "staff": "Staff"
       }
+    },
+    "shell": {
+      "brand": "Unique Printers",
+      "badge": "Admin",
+      "sidebarNav": "Admin sections",
+      "tabsNav": "Admin tabs",
+      "collapse": "Collapse menu",
+      "expand": "Expand menu",
+      "more": "More",
+      "moreTitle": "All sections",
+      "search": "Search orders",
+      "searchPlaceholder": "Order code, name or phone",
+      "searchHint": "Press / to search",
+      "account": "Account menu",
+      "signedInAs": "Signed in as {name}",
+      "role": "Role: {role}",
+      "theme": "Theme",
+      "viewSite": "Open the shop website",
+      "offline": "You are offline. Changes cannot be saved until the connection is back.",
+      "nav": {
+        "dashboard": "Dashboard",
+        "orders": "Orders",
+        "quotes": "Quotes",
+        "payments": "Payments",
+        "customers": "Customers",
+        "products": "Products",
+        "categories": "Categories",
+        "gallery": "Gallery",
+        "offers": "Offers",
+        "settings": "Settings",
+        "staff": "Staff",
+        "reports": "Reports",
+        "audit": "Audit log"
+      },
+      "groups": {
+        "work": "Daily work",
+        "catalogue": "Catalogue",
+        "shop": "Shop"
+      },
+      "notFound": {
+        "title": "Page not found",
+        "description": "This admin page does not exist, or your role cannot open it.",
+        "back": "Back to the dashboard"
+      }
+    },
+    "dashboard": {
+      "greeting": "Hello, {name}",
+      "today": "Today is {date}",
+      "needsAction": "Needs action",
+      "counters": {
+        "newOrders": "New orders",
+        "quotesToPrice": "Quotes to price",
+        "paymentsToReview": "Slips to review",
+        "awaitingPayment": "Awaiting payment",
+        "readyForPickup": "Ready for pickup",
+        "placedToday": "Placed today"
+      },
+      "countersHint": "Open the list",
+      "allClear": "Nothing waiting right now.",
+      "alerts": "Alerts",
+      "outbox": "{count, plural, one {# customer email} other {# customer emails}} failed 5 or more times. Customers may not know about their order updates.",
+      "closures": "No Poya day or holiday is entered for the next 60 days. Add them from the official calendar so the site shows the shop as closed.",
+      "closuresAction": "Add closures",
+      "lowStock": "Low stock",
+      "lowStockCount": "{count, plural, one {# product is} other {# products are}} at or below the alert level.",
+      "lowStockItem": "{qty} left (alert at {threshold})",
+      "lowStockMore": "{count, plural, one {and # more} other {and # more}}",
+      "lowStockAction": "Open products",
+      "noLowStock": "No product is low on stock.",
+      "toggles": "Quick switches",
+      "togglesViewOnly": "Only a manager or the owner can change these.",
+      "toggle": {
+        "emergencyClosed": "Emergency closed",
+        "emergencyClosedHint": "Shows the shop as closed on the website. Orders are still accepted for the next working day.",
+        "freeDelivery": "Free delivery",
+        "freeDeliveryHint": "Uses the schedule, minimum and banner set in delivery settings.",
+        "codFee": "COD handling charge",
+        "codFeeHint": "Adds {amount} to cash-on-delivery orders.",
+        "on": "On",
+        "off": "Off",
+        "saved": "{name} is now {state}.",
+        "failed": "Could not change {name}. Please try again."
+      },
+      "revenue": "Revenue",
+      "revenueHint": "Value of orders placed, not counting cancelled, declined or expired ones.",
+      "revenueToday": "Today",
+      "revenueWeek": "This week (from Monday)",
+      "revenueOrders": "{count, plural, one {# order} other {# orders}}"
     }
   }
 }

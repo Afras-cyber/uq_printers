@@ -1,0 +1,24 @@
+# ADR-005: Admin Shell, Admin PWA and the Dashboard
+
+- **Status:** Accepted (Step `S9.2`)
+- **Date:** 2026-12-15
+
+## Context
+Plan §11.1 asks for one admin panel that works on a phone (bottom tabs + full-screen "More" menu, offline banner) and on a desktop (collapsible sidebar, top bar with search and account menu, `/` and `g o` shortcuts), installable as a PWA. §11.2 lists what the `/admin` dashboard shows. There are no Figma frames for admin screens, so the shell follows the customer shell's tokens and patterns.
+
+## Decision
+- **One shell, chosen by width** (`src/features/admin/shell/`): below `md` (768 px), a 4-tab bar (Dashboard, Orders, Quotes, More) where More opens a full-screen `Sheet` (`side="full"`, added to `components/ui/sheet.tsx`) with the other modules, search and the account panel. From `md`, a sticky left sidebar: icons only from 768 to 1023 px, and from `lg` it is full width unless the user collapses it (stored in `localStorage` on that device). The top bar holds the search form and an account menu built on the native `popover` attribute (light dismiss and Esc without client JS).
+- **Navigation is role-filtered** (`nav.ts`, Plan §11.3): staff see Dashboard, Orders, Quotes, Payments, Customers, Products, Settings. Managers also see Categories, Gallery, Offers, Reports and Audit log. Only the owner sees Staff. This only hides links. Pages still call `requireStaff(minRole)`, and RLS still applies.
+- **Unknown admin paths stay in the shell:** `(panel)/[...missing]/page.tsx` calls `requireStaff()` then `notFound()`, and `(panel)/not-found.tsx` renders inside the shell. Modules that S10/S11 have not built yet use the same 404, as do pages a role may not open.
+- **Search** is a plain GET form to `/admin/orders?q=…` (works without JS). S10.2 must read `q`, and also the dashboard counter filters: `status`, `kind` (comma list), `fulfilment`, `placed=today`.
+- **Shortcuts** (`shortcuts.ts`, pure and unit-tested): `/` focuses search; `g d` / `g o` / `g q` go to the dashboard, orders and quotes. They are ignored while typing in a field or with Ctrl/Cmd/Alt held.
+- **Admin PWA:** `/admin.webmanifest` (route handler) with `start_url` and `scope` `/admin`, `display: standalone`, 192/512 and maskable icons in `public/admin-icons/`. It is served **outside** `/admin` on purpose: browsers fetch manifests without cookies, and the proxy would redirect that request to the sign-in page. The `(admin)` layout sets `metadata.manifest`, an Apple touch icon and a per-theme `themeColor`. The shop keeps `/manifest.webmanifest`. No service worker: the panel never writes offline (§11.1 rule 5). The offline banner listens to `online`/`offline`.
+- **Dashboard data** (`features/admin/dashboard/queries.ts`) is read with the **staff session** (RLS is layer 3): head counts for new orders (`received`, shop + reload), quotes to price (`received`, quote), slips to review (`payment_review`), awaiting payment, ready for pickup (pickup only) and orders placed today. Low stock compares `stock_qty <= low_stock_at` in TypeScript, because PostgREST cannot compare two columns. The closure warning shows when no `closures` row falls in the next 60 Colombo days.
+- **Failed emails:** `notification_outbox` has no staff policy (its payload holds customer contact data). So that **one count** (`sent_at is null and attempts >= 5`) uses the service-role client, after `requireStaff`, and reads no row data. This avoids a new migration that would let staff read the outbox.
+- **Revenue** (owner and manager only): the total of orders **placed** today and this week (from Monday 00:00 Colombo), leaving out `cancelled`, `declined` and `expired`. It shows takings at a glance. "Completed" revenue (customers' lifetime spend, Plan §8.12) belongs to S11.3 reports.
+- **Quick switches** (emergency closed, free delivery, COD fee): the `setQuickToggle` action calls `getActionStaff("manager")`, then updates `shop_settings` with the staff session (RLS checks the role again, and the `audit_staff_write` trigger records it). It then calls `updateTag` for `shop-info` and `offers`, so customers never see a stale state, and the dashboard re-renders with the saved values. Staff see the switches disabled, with a "view only" note.
+
+## Consequences
+- New admin modules only add a route: the shell, its links and the 404 already exist.
+- Playwright's own browsers are not installed on the current dev machine. The suite was run with the system Edge through a temporary config (`channel: "msedge"`) and `node --env-file=.env` (the specs read `.env.local`, which this machine does not have). CI is unaffected.
+- The e2e "manager flips a quick switch" test changes the shared dev `shop_settings.cod_fee_enabled` for about 2 seconds and restores it in `finally`. It runs on the desktop project only, so it does not race with itself.
