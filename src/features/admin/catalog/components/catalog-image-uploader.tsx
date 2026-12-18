@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState, type ChangeEvent } from "react";
 import { toast } from "sonner";
+import { BusyOverlay } from "@/components/ui/busy-overlay";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
 import { catalogImageUrl } from "@/lib/storage";
@@ -41,7 +42,8 @@ export function CatalogImageUploader({
   kind: "product" | "gallery";
   images: ImageRow[];
 }) {
-  const [busy, setBusy] = useState(false);
+  // Non-null while an image operation runs; the screen stays frozen until it clears.
+  const [busy, setBusy] = useState<string | null>(null);
 
   async function upload(event: ChangeEvent<HTMLInputElement>) {
     if (!ownerId) {
@@ -50,7 +52,7 @@ export function CatalogImageUploader({
     }
     const file = event.target.files?.[0];
     if (!file) return;
-    setBusy(true);
+    setBusy("Uploading image…");
     try {
       const blob = await compressWebp(file);
       const path = `${kind}s/${ownerId}/${crypto.randomUUID()}.webp`;
@@ -69,18 +71,25 @@ export function CatalogImageUploader({
     } catch {
       toast.error("Could not upload the image.");
     } finally {
-      setBusy(false);
+      setBusy(null);
       event.target.value = "";
     }
   }
 
   async function remove(image: ImageRow) {
-    const result =
-      kind === "product"
-        ? await deleteProductImage({ imageId: image.id, path: image.path })
-        : await deleteGalleryImage({ imageId: image.id, path: image.path });
-    if (result.ok) toast.success("Image removed.");
-    else toast.error("Could not remove the image.");
+    setBusy("Removing image…");
+    try {
+      const result =
+        kind === "product"
+          ? await deleteProductImage({ imageId: image.id, path: image.path })
+          : await deleteGalleryImage({ imageId: image.id, path: image.path });
+      if (result.ok) toast.success("Image removed.");
+      else toast.error("Could not remove the image.");
+    } catch {
+      toast.error("Could not remove the image.");
+    } finally {
+      setBusy(null);
+    }
   }
 
   async function move(imageId: string, direction: -1 | 1) {
@@ -91,25 +100,34 @@ export function CatalogImageUploader({
     if (target < 0 || target >= ordered.length) return;
     [ordered[index], ordered[target]] = [ordered[target], ordered[index]];
     const ids = ordered.map((image) => image.id);
-    const result =
-      kind === "product"
-        ? await reorderProductImages({ productId: ownerId, imageIds: ids })
-        : await reorderGalleryImages({ designId: ownerId, imageIds: ids });
-    if (result.ok) toast.success("Image order saved.");
+    setBusy("Saving image order…");
+    try {
+      const result =
+        kind === "product"
+          ? await reorderProductImages({ productId: ownerId, imageIds: ids })
+          : await reorderGalleryImages({ designId: ownerId, imageIds: ids });
+      if (result.ok) toast.success("Image order saved.");
+      else toast.error("Could not save the image order.");
+    } catch {
+      toast.error("Could not save the image order.");
+    } finally {
+      setBusy(null);
+    }
   }
 
   return (
     <section className="flex flex-col gap-3">
+      <BusyOverlay open={busy !== null} message={busy ?? ""} />
       <label className="flex min-h-11 items-center justify-center rounded-lg border border-dashed border-border bg-surface-alt px-4 text-button text-text-primary">
         <input
           type="file"
           accept="image/jpeg,image/png,image/webp"
           capture="environment"
           className="sr-only"
-          disabled={busy || !ownerId}
+          disabled={busy !== null || !ownerId}
           onChange={upload}
         />
-        {busy ? "Compressing and uploading…" : "Take photo or choose image"}
+        {busy === "Uploading image…" ? "Compressing and uploading…" : "Take photo or choose image"}
       </label>
       {images.length > 0 && (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">

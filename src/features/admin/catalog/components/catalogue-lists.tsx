@@ -1,19 +1,99 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { parseAsString, useQueryState } from "nuqs";
+import { useMemo, useRef, useState, useTransition, type KeyboardEvent } from "react";
 import { toast } from "sonner";
 import { ResponsiveList, type ListColumn } from "@/components/admin/responsive-list";
+import { BusyOverlay } from "@/components/ui/busy-overlay";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/cn";
 import { formatLKR } from "@/lib/money";
 import type { Database } from "@/types/database";
 import { adjustStock, bulkPrice, importProducts } from "../actions";
 import { csvDownload } from "../csv";
+import { ALL_TAB, buildProductTabs, productsInTab, resolveTab, type ProductTab } from "../product-tabs";
 
 type Product = Database["public"]["Tables"]["products"]["Row"] & {
   category: { id: string; name: string; slug: string } | null;
 };
 type Design = Database["public"]["Tables"]["gallery_designs"]["Row"];
+
+const tabId = (key: string) => `product-tab-${key}`;
+const PANEL_ID = "product-tab-panel";
+
+function CategoryTabs({
+  tabs,
+  active,
+  onSelect,
+}: {
+  tabs: ProductTab[];
+  active: string;
+  onSelect: (key: string) => void;
+}) {
+  const refs = useRef(new Map<string, HTMLButtonElement>());
+
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    const index = tabs.findIndex((tab) => tab.key === active);
+    const next =
+      event.key === "ArrowRight" ? (index + 1) % tabs.length
+      : event.key === "ArrowLeft" ? (index - 1 + tabs.length) % tabs.length
+      : event.key === "Home" ? 0
+      : event.key === "End" ? tabs.length - 1
+      : -1;
+    if (next < 0) return;
+    event.preventDefault();
+    const key = tabs[next].key;
+    onSelect(key);
+    refs.current.get(key)?.focus();
+  }
+
+  return (
+    <div
+      role="tablist"
+      aria-label="Product categories"
+      onKeyDown={onKeyDown}
+      className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-wrap lg:px-0"
+    >
+      {tabs.map((tab) => {
+        const selected = tab.key === active;
+        return (
+          <button
+            key={tab.key}
+            ref={(node) => {
+              if (node) refs.current.set(tab.key, node);
+              else refs.current.delete(tab.key);
+            }}
+            id={tabId(tab.key)}
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            aria-controls={PANEL_ID}
+            tabIndex={selected ? 0 : -1}
+            onClick={() => onSelect(tab.key)}
+            className={cn(
+              "inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-button transition-colors",
+              selected
+                ? "border-brand bg-brand text-on-brand"
+                : "border-border bg-surface text-text-primary hover:bg-surface-alt",
+            )}
+          >
+            {tab.label}
+            <span
+              className={cn(
+                "rounded-full px-2 text-small",
+                selected ? "bg-on-brand/20" : "bg-surface-alt text-text-secondary",
+              )}
+            >
+              {tab.count}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 export function ProductList({
   products,
@@ -28,36 +108,72 @@ export function ProductList({
   const [reason, setReason] = useState("");
   const [quantity, setQuantity] = useState("");
   const [stockId, setStockId] = useState("");
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
+  const [busyMessage, setBusyMessage] = useState("");
+  const [tabParam, setTabParam] = useQueryState(
+    "category",
+    parseAsString.withOptions({ shallow: true, history: "replace", scroll: false }),
+  );
 
-  const rows = products.filter((product) =>
+  const tabs = useMemo(() => buildProductTabs(products), [products]);
+  const activeTab = resolveTab(tabs, tabParam);
+  const activeLabel = tabs.find((tab) => tab.key === activeTab)?.label ?? "All";
+
+  const rows = productsInTab(products, activeTab).filter((product) =>
     `${product.name} ${product.slug} ${product.category?.name ?? ""}`
       .toLowerCase()
       .includes(query.toLowerCase()),
   );
 
-  async function runBulk() {
-    const value = Number(percent);
-    if (!selected.length || !Number.isFinite(value)) return;
-    const result = await bulkPrice({ productIds: selected, percent: value });
-    if (result.ok) {
-      toast.success("Prices updated.");
-      setSelected([]);
-    } else toast.error("Could not update prices.");
+  function selectTab(key: string) {
+    // A bulk change must never touch rows hidden in another tab.
+    setSelected([]);
+    setStockId("");
+    void setTabParam(key === ALL_TAB ? null : key);
   }
 
-  async function runStock() {
-    if (!stockId) return;
-    const result = await adjustStock({
-      productId: stockId,
-      quantity: Number(quantity),
-      reason,
+  // Runs a mutation with the screen frozen until it (and the list refresh) finish.
+  function runFrozen(message: string, task: () => Promise<boolean>) {
+    setBusyMessage(message);
+    startTransition(async () => {
+      if (await task()) router.refresh();
     });
-    if (result.ok) {
+  }
+
+  function runBulk() {
+    const value = Number(percent);
+    if (!selected.length || !Number.isFinite(value)) return;
+    runFrozen("Updating prices…", async () => {
+      const result = await bulkPrice({ productIds: selected, percent: value });
+      if (!result.ok) {
+        toast.error("Could not update prices.");
+        return false;
+      }
+      toast.success("Prices updated.");
+      setSelected([]);
+      return true;
+    });
+  }
+
+  function runStock() {
+    if (!stockId) return;
+    runFrozen("Adjusting stock…", async () => {
+      const result = await adjustStock({
+        productId: stockId,
+        quantity: Number(quantity),
+        reason,
+      });
+      if (!result.ok) {
+        toast.error("Could not adjust stock.");
+        return false;
+      }
       toast.success("Stock adjusted.");
       setStockId("");
       setQuantity("");
       setReason("");
-    } else toast.error("Could not adjust stock.");
+      return true;
+    });
   }
 
   function exportCsv() {
@@ -127,9 +243,15 @@ export function ProductList({
         isPublished: (cells[index.is_published]?.trim().toLowerCase() ?? "false") === "true",
       };
     });
-    const result = await importProducts({ rows });
-    if (result.ok) toast.success(`${result.data.count} products imported.`);
-    else toast.error("Could not import the CSV.");
+    runFrozen("Importing products…", async () => {
+      const result = await importProducts({ rows });
+      if (!result.ok) {
+        toast.error("Could not import the CSV.");
+        return false;
+      }
+      toast.success(`${result.data.count} products imported.`);
+      return true;
+    });
   }
 
   const columns = useMemo<ListColumn<Product>[]>(
@@ -145,11 +267,13 @@ export function ProductList({
 
   return (
     <div className="flex flex-col gap-4">
+      <BusyOverlay open={pending} message={busyMessage} />
       <div className="flex flex-col gap-2 sm:flex-row">
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search products"
+          placeholder={activeTab === ALL_TAB ? "Search products" : `Search in ${activeLabel}`}
+          aria-label="Search products"
           className="min-h-11 flex-1 rounded-lg border border-border bg-surface px-3"
         />
         <Button type="button" variant="secondary" onClick={exportCsv}>Export CSV</Button>
@@ -176,7 +300,7 @@ export function ProductList({
             Bulk price change %
             <input value={percent} onChange={(event) => setPercent(event.target.value)} type="number" className="min-h-11 rounded-lg border border-border bg-surface px-3" />
           </label>
-          <Button type="button" variant="secondary" disabled={!selected.length} onClick={runBulk}>Apply to {selected.length} selected</Button>
+          <Button type="button" variant="secondary" disabled={!selected.length || pending} onClick={runBulk}>Apply to {selected.length} selected</Button>
           <label className="flex flex-col gap-1 text-small">
             Stock reason
             <input value={reason} onChange={(event) => setReason(event.target.value)} className="min-h-11 rounded-lg border border-border bg-surface px-3" />
@@ -184,14 +308,21 @@ export function ProductList({
           {stockId && (
             <>
               <input value={quantity} onChange={(event) => setQuantity(event.target.value)} type="number" placeholder="Stock delta" className="min-h-11 rounded-lg border border-border bg-surface px-3" />
-              <Button type="button" onClick={runStock} disabled={!quantity || reason.length < 3}>Apply stock</Button>
+              <Button type="button" onClick={runStock} disabled={!quantity || reason.length < 3 || pending}>Apply stock</Button>
               <Button type="button" variant="secondary" onClick={() => setStockId("")}>Cancel</Button>
             </>
           )}
         </div>
       )}
+      <CategoryTabs tabs={tabs} active={activeTab} onSelect={selectTab} />
       {canEdit && selected.length > 0 && (
         <div className="text-small text-text-secondary">{selected.length} selected</div>
+      )}
+      <div id={PANEL_ID} role="tabpanel" aria-labelledby={tabId(activeTab)} className="flex flex-col">
+      {rows.length === 0 && (
+        <p className="rounded-2xl border border-dashed border-border bg-surface p-6 text-center text-text-secondary">
+          {query ? "No products match your search in this category." : "No products in this category."}
+        </p>
       )}
       <ul className="md:hidden">
         {rows.map((product) => (
@@ -205,7 +336,7 @@ export function ProductList({
           </li>
         ))}
       </ul>
-      <div className="hidden md:block">
+      <div className={cn("hidden", rows.length > 0 && "md:block")}>
         <ResponsiveList
           rows={rows}
           getKey={(row) => row.id}
@@ -217,6 +348,7 @@ export function ProductList({
           chooserLabel="Columns"
           chooserTitle="Choose columns"
         />
+      </div>
       </div>
     </div>
   );

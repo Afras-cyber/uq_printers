@@ -2,10 +2,11 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { BusyOverlay } from "@/components/ui/busy-overlay";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -29,6 +30,7 @@ export function ProductEditor({
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const [busyMessage, setBusyMessage] = useState("Saving product…");
   const form = useForm<z.input<typeof productSchema>, unknown, z.output<typeof productSchema>>({
     resolver: zodResolver(productSchema),
     defaultValues: {
@@ -52,6 +54,7 @@ export function ProductEditor({
 
   const submit = (values: z.output<typeof productSchema>) => {
     if (!canEdit) return;
+    setBusyMessage("Saving product…");
     startTransition(async () => {
       const result = await saveProduct(values);
       if (!result.ok) {
@@ -66,6 +69,7 @@ export function ProductEditor({
 
   return (
     <form onSubmit={form.handleSubmit(submit)} className="grid gap-4 lg:grid-cols-2">
+      <BusyOverlay open={pending} message={busyMessage} />
       <fieldset disabled={!canEdit} className="contents">
         <Field id="product-name" label="Name" error={form.formState.errors.name?.message as string}>
           {(control) => <Input {...control} {...form.register("name")} />}
@@ -118,8 +122,10 @@ export function ProductEditor({
             <Button
               type="button"
               variant="secondary"
+              disabled={pending}
               onClick={() => {
                 if (window.confirm("Delete this product?")) {
+                  setBusyMessage("Deleting product…");
                   startTransition(async () => {
                     const result = await deleteProduct({ productId: product.id });
                     if (result.ok) {
