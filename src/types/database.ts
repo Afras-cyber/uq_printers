@@ -1587,6 +1587,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      anonymize_customer: { Args: { p_id: string }; Returns: Json };
       apply_order_fees: {
         Args: {
           p_cod_fee_cents: number;
@@ -1675,6 +1676,8 @@ export type Database = {
         };
         Returns: Json;
       };
+      customer_summary: { Args: { p_id: string }; Returns: Json };
+      delete_offer: { Args: { p_id: string }; Returns: undefined };
       enqueue_order_email: {
         Args: {
           p_order: Omit<
@@ -1832,6 +1835,10 @@ export type Database = {
       review_payment: {
         Args: { p_approve: boolean; p_payment_id: string; p_reason?: string };
         Returns: Json;
+      };
+      save_offer: {
+        Args: { p_coupon?: Json; p_id: string; p_offer: Json; p_targets: Json };
+        Returns: string;
       };
       send_quote: {
         Args: {

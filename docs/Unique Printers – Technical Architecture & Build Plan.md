@@ -608,6 +608,8 @@ An offer can cover the whole site, some services, a type of product, or specific
 
 **Customer experience:** matching service pages, product cards and gallery designs show a small offer badge ("10% off until 31 Dec"); the OfferBar countdown shows the offer with `show_banner` and the nearest end time; the cart and checkout show the applied offer name and the saving.
 
+> **Implemented in S11.2 (ADR-008):** the admin saves through `save_offer` / `delete_offer` (offer and targets in one transaction, one coupon per offer, a used offer can only be switched off). The live preview runs in the browser with the same rules as `offer_covers_product` and counts published products and designs and active services.
+
 ### 8.6 Stock
 
 - `stock_qty = null` means unlimited (services). A number means counted stock.
@@ -664,6 +666,8 @@ Customers never register. The `customers` table (section 6.1) is built automatic
 **Query shape.** Reports use RPCs such as `top_customers(from, to, limit, order_by)` and `customer_summary(id)` so the heavy aggregation stays in Postgres, with indexes on `orders(customer_id, status, placed_at)` and `customers(lifetime_spend_cents desc)`.
 
 **Access.** Staff-only; see 11.3 for what each role sees. No public page, search or API ever returns a customer record.
+
+> **Implemented in S11.2 (ADR-009):** `/admin/customers` and `/admin/customers/[id]`. Spend is left out of the staff role's queries (staff already see order totals, so RLS would add nothing); `customer_summary(id)` returns services bought and, for owner and manager, spend. `anonymize_customer(id)` (owner, no open orders) hashes the phone with random bytes, clears the customer's contact data on the customer row and their orders, deletes their notes and redacts the audit entries that copied those values (the only change `audit_log` allows). CSV exports are audited.
 
 ## 9. Server layer & API contracts
 

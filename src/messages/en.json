@@ -408,7 +408,9 @@
     "quoteLines": "Add at least one price line.",
     "quoteLineLabel": "Give each line a name.",
     "quoteTotal": "The total must be more than Rs. 0 and at most Rs. 1,000,000.",
-    "quoteDate": "Pick a date from tomorrow to 90 days ahead."
+    "quoteDate": "Pick a date from tomorrow to 90 days ahead.",
+    "tagInvalid": "Tags use letters, numbers and dashes, up to 24 characters.",
+    "tagsTooMany": "A customer can have up to 10 tags."
   },
   "shopStatus": {
     "loading": "Checking whether the shop is open…",
@@ -2045,6 +2047,323 @@
       "chime": "New-order sound",
       "on": "On",
       "off": "Off"
+    },
+    "offers": {
+      "metaTitle": "Offers",
+      "title": "Offers and coupons",
+      "new": "New offer",
+      "tabsLabel": "Offer lists",
+      "tabs": {
+        "active": "Running",
+        "upcoming": "Upcoming",
+        "ended": "Ended",
+        "off": "Switched off"
+      },
+      "empty": {
+        "active": "No offers running right now.",
+        "upcoming": "No upcoming offers.",
+        "ended": "No ended offers.",
+        "off": "No switched-off offers."
+      },
+      "calendar": {
+        "title": "Calendar",
+        "hint": "Running and upcoming offers over the next 8 weeks (Colombo time).",
+        "none": "No offers in the next 8 weeks.",
+        "today": "Today",
+        "noEnd": "no end date"
+      },
+      "card": {
+        "badge": "{kind, select, percent {{value}% off} fixed {{amount} off} other {Free delivery}}",
+        "window": "{start} – {end}",
+        "noEnd": "From {start}, no end date",
+        "auto": "Automatic",
+        "coupon": "Coupon {code}",
+        "banner": "Banner on website",
+        "uses": "{uses, plural, one {# use} other {# uses}}",
+        "limit": "of {max}",
+        "customers": "{count, plural, one {# customer} other {# customers}}",
+        "discount": "{amount} saved by customers",
+        "edit": "Edit",
+        "turnOn": "Turn on",
+        "turnOff": "Turn off",
+        "turningOn": "Turning offer on…",
+        "turningOff": "Turning offer off…",
+        "turnedOn": "Offer turned on.",
+        "turnedOff": "Offer turned off.",
+        "toggleFailed": "Could not change the offer."
+      },
+      "editor": {
+        "metaNew": "New offer",
+        "metaEdit": "Edit offer",
+        "titleNew": "New offer",
+        "titleEdit": "Edit offer",
+        "back": "All offers",
+        "sections": {
+          "details": "Offer",
+          "window": "When it runs",
+          "scope": "Applies to",
+          "redeem": "How customers get it",
+          "banner": "Website banner"
+        },
+        "title": "Name",
+        "kind": "Type",
+        "kinds": {
+          "percent": "Percent off",
+          "fixed": "Fixed amount off",
+          "free_delivery": "Free delivery"
+        },
+        "percent": "Percent off (1–100)",
+        "amount": "Amount off (Rs.)",
+        "minSubtotal": "Minimum spend on matching items (Rs.)",
+        "minSubtotalHint": "Leave empty for no minimum.",
+        "maxDiscount": "Largest discount (Rs.)",
+        "maxDiscountHint": "Optional cap for a percent offer.",
+        "startsAt": "Starts (Colombo time)",
+        "endsAt": "Ends (Colombo time)",
+        "endsAtHint": "Leave empty for no end date.",
+        "stackable": "Can be combined with free delivery",
+        "isActive": "Offer is switched on",
+        "auto": "Automatic: applies when the cart or quote matches",
+        "coupon": "Coupon: the customer enters a code",
+        "couponCode": "Coupon code",
+        "couponCodeHint": "3–32 capital letters, numbers, - or _.",
+        "maxUses": "Total uses allowed",
+        "perPhoneLimit": "Uses per phone number",
+        "limitHint": "Leave empty for no limit.",
+        "showBanner": "Show a countdown banner on the website",
+        "bannerText": "Banner text",
+        "bannerPreview": "Banner preview",
+        "save": "Save offer",
+        "saving": "Saving offer…",
+        "saved": "Offer saved.",
+        "saveFailed": "Could not save the offer. Check the highlighted fields.",
+        "delete": "Delete offer",
+        "deleting": "Deleting offer…",
+        "deleteConfirm": "Delete this offer? This cannot be undone.",
+        "deleted": "Offer deleted.",
+        "usedCantDelete": "This offer has been used, so it can't be deleted. Switch it off instead.",
+        "deleteFailed": "Could not delete the offer.",
+        "viewOnly": "Only the owner or a manager can change offers."
+      },
+      "scope": {
+        "presetsLabel": "Quick choices",
+        "presets": {
+          "everything": "Everything",
+          "allServices": "All services",
+          "oneService": "One service",
+          "allProducts": "All shop products",
+          "productKind": "Product type",
+          "items": "Specific items"
+        },
+        "include": "Applies to",
+        "exclude": "Except",
+        "addInclude": "Add",
+        "addExclude": "Add an exception",
+        "remove": "Remove row {n}",
+        "type": "Row {n}: what",
+        "choice": "Row {n}: which one",
+        "choose": "Choose…",
+        "types": {
+          "all": "Everything",
+          "all_services": "All services",
+          "all_products": "All shop products",
+          "service": "A service",
+          "product_kind": "A product type",
+          "category": "A category",
+          "product": "A product",
+          "design": "A gallery design"
+        },
+        "kinds": {
+          "stationery": "Stationery",
+          "school_book": "School books",
+          "story_book": "Story books",
+          "past_paper": "Past papers"
+        },
+        "draft": "{name} (draft)",
+        "preview": "Applies to {products, plural, =0 {no products} one {# product} other {# products}}, {services, plural, =0 {no services} one {# service} other {# services}} and {designs, plural, =0 {no designs} one {# gallery design} other {# gallery designs}}.",
+        "previewServices": "Services: {names}",
+        "reloadNote": "Mobile reload is only included when you pick it as a service.",
+        "emptyWarning": "This offer matches nothing yet, so customers will not get it."
+      },
+      "errors": {
+        "titleRequired": "Enter a name.",
+        "tooLong": "This is too long.",
+        "percentInvalid": "Enter a whole number from 1 to 100.",
+        "amountInvalid": "Enter an amount above Rs. 0.",
+        "capPercentOnly": "A largest discount only applies to percent offers.",
+        "dateInvalid": "Choose a date and time.",
+        "endBeforeStart": "The end must be after the start.",
+        "bannerRequired": "Enter the banner text.",
+        "codeInvalid": "Use 3–32 capital letters, numbers, - or _.",
+        "codeTaken": "Another offer already uses this code.",
+        "countInvalid": "Enter a whole number of 1 or more.",
+        "couponLimits": "The total uses can't be below the uses already made.",
+        "targetsRequired": "Add at least one thing the offer applies to.",
+        "targetIncomplete": "Choose an item in every row.",
+        "excludeEverything": "\"Everything\" can't be an exception.",
+        "tooManyTargets": "Use 50 rows or fewer.",
+        "serverRejected": "Check this field."
+      }
+    },
+    "customers": {
+      "metaTitle": "Customers",
+      "title": "Customers",
+      "loading": "Loading customers",
+      "noName": "No name",
+      "search": "Search customers",
+      "searchPlaceholder": "Name, phone or order code",
+      "searchButton": "Search",
+      "segmentsLabel": "Segments",
+      "segments": {
+        "all": "All",
+        "new": "New",
+        "repeat": "Repeat",
+        "lapsed": "Lapsed",
+        "vip": "VIP",
+        "blocked": "Blocked"
+      },
+      "sortLabel": "Sort",
+      "sorts": {
+        "last": "Last order",
+        "orders": "Most orders",
+        "spend": "Highest spend"
+      },
+      "count": "Showing {shown} of {total, plural, one {# customer} other {# customers}}",
+      "showMore": "Show more",
+      "ordersCount": "{count, plural, one {# order} other {# orders}}",
+      "lastOrder": "last {date}",
+      "empty": {
+        "title": "No customers match",
+        "description": "Try another search or segment.",
+        "clear": "Clear search and filters"
+      },
+      "emptyAll": {
+        "title": "No customers yet",
+        "description": "Customers appear here automatically after their first order."
+      },
+      "columns": {
+        "name": "Name",
+        "phone": "Phone",
+        "orders": "Orders",
+        "last": "Last order",
+        "spend": "Spend",
+        "segments": "Segments",
+        "actions": "Quick actions",
+        "chooser": "Columns",
+        "chooserTitle": "Choose columns"
+      },
+      "actions": {
+        "call": "Call",
+        "callLabel": "Call {name}",
+        "whatsapp": "WhatsApp",
+        "whatsappLabel": "WhatsApp {name} (opens in a new tab)",
+        "copy": "Copy number",
+        "working": "Working…"
+      },
+      "export": {
+        "button": "Export CSV",
+        "working": "Exporting…",
+        "done": "Customer list downloaded.",
+        "truncated": "Only the first 5,000 customers were exported. Narrow the filters to export the rest."
+      },
+      "detail": {
+        "metaTitle": "Customer",
+        "back": "Back to customers",
+        "noName": "No name",
+        "whatsappNumber": "WhatsApp {phone}",
+        "optIn": "Marketing opt-in",
+        "blockedReason": "Blocked: {reason}",
+        "stats": "Summary",
+        "orders": "Orders",
+        "completed": "Completed",
+        "cancelled": "Cancelled",
+        "spend": "Total spend",
+        "average": "Average order",
+        "largest": "Largest order",
+        "since": "Customer since {date}",
+        "last": "last order {date}",
+        "spendNote": "Spend counts completed orders only.",
+        "services": "Services bought",
+        "noServices": "Nothing yet.",
+        "serviceOrders": "{count, plural, one {# order} other {# orders}}",
+        "history": "Orders",
+        "historyShown": "Latest {shown} of {total}",
+        "noOrders": "No orders.",
+        "notes": "Staff notes",
+        "noNotes": "No notes yet.",
+        "formerStaff": "Former staff member",
+        "manage": "Manage"
+      },
+      "notes": {
+        "label": "Add a note",
+        "placeholder": "Only staff see this",
+        "add": "Add note",
+        "added": "Note added."
+      },
+      "tags": {
+        "title": "Tags",
+        "current": "Current tags",
+        "none": "No tags.",
+        "remove": "Remove tag {tag}",
+        "newLabel": "New tag",
+        "newPlaceholder": "e.g. wholesale",
+        "add": "Add",
+        "save": "Save tags",
+        "saving": "Saving…",
+        "saved": "Tags saved."
+      },
+      "whatsapp": {
+        "label": "WhatsApp number",
+        "hint": "Leave empty to use the main phone number.",
+        "save": "Save number",
+        "saving": "Saving…",
+        "saved": "WhatsApp number saved.",
+        "cleared": "WhatsApp number cleared."
+      },
+      "block": {
+        "block": "Block customer",
+        "unblock": "Unblock customer",
+        "blockTitle": "Block {name}?",
+        "unblockTitle": "Unblock {name}?",
+        "blockDescription": "This number will not be able to place orders, request quotes or reloads. Use it for repeated fake orders.",
+        "unblockDescription": "This number will be able to order again.",
+        "reason": "Reason (staff only)",
+        "blocked": "Customer blocked.",
+        "unblocked": "Customer unblocked."
+      },
+      "merge": {
+        "button": "Merge another record",
+        "title": "Merge into {name}",
+        "description": "Use this when the same person ordered with two numbers. Enter the other number to find its record.",
+        "phone": "Other record's phone number",
+        "find": "Find record",
+        "confirm": "Merge records",
+        "noName": "No name",
+        "candidateOrders": "{count, plural, one {# order} other {# orders}}",
+        "warning": "Its orders and notes move to {name}, the counts add up, and this record is deleted. This cannot be undone.",
+        "other": "Use another number",
+        "done": "{name} merged."
+      },
+      "anonymize": {
+        "button": "Anonymise customer",
+        "title": "Anonymise {name}?",
+        "description": "For a deletion request. Name, phone, email, addresses, tags and staff notes are removed from this customer and their orders. Order amounts stay for the reports. This cannot be undone.",
+        "word": "ANONYMISE",
+        "typeWord": "Type {word} to confirm",
+        "confirm": "Anonymise",
+        "working": "Anonymising…",
+        "done": "Customer anonymised."
+      },
+      "errors": {
+        "validation": "Check the highlighted fields.",
+        "forbidden": "Your role cannot do this.",
+        "not_found": "This customer no longer exists.",
+        "conflict": "This customer changed since you opened it. Refresh and try again.",
+        "open_orders": "This customer still has open orders. Finish or cancel them first.",
+        "anonymized": "This customer has already been anonymised.",
+        "customerNotFound": "No other customer has this number.",
+        "server": "Something went wrong. Please try again."
+      }
     }
   }
 }
