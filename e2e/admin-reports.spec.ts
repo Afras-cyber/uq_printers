@@ -94,10 +94,10 @@ test("manager ranks customers by spend and by orders", async ({ page }) => {
 
 test("staff cannot open reports", async ({ page }) => {
   await signIn(page, staff, "/admin/reports");
-  for (const path of ["/admin/reports", "/admin/reports/customers"]) {
-    await page.goto(path);
-    await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible({
-      timeout: 15_000,
-    });
-  }
+  // Wait for the sign-in to land before navigating, or the new page load cancels it.
+  const notFound = page.getByRole("heading", { name: "Page not found" });
+  await expect(notFound).toBeVisible({ timeout: 15_000 });
+  await expect(page).toHaveURL(/\/admin\/reports$/);
+  await page.goto("/admin/reports/customers");
+  await expect(notFound).toBeVisible({ timeout: 15_000 });
 });
