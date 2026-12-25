@@ -473,7 +473,7 @@ The site takes phone numbers, addresses, uploaded files and payment slips, so se
 
 | Header | Value |
 | --- | --- |
-| `Content-Security-Policy` | `default-src 'self'`; `img-src 'self' data: blob: <supabase host>`; `script-src 'self' 'nonce-...' https://challenges.cloudflare.com`; `connect-src 'self' <supabase host> wss://<supabase host> https://*.sentry.io`; `frame-src https://challenges.cloudflare.com`; `frame-ancestors 'none'` |
+| `Content-Security-Policy` | `default-src 'self'`; `img-src 'self' data: blob: <supabase host>`; `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com` (no nonce: it is incompatible with partial prerendering, ADR-014); `style-src 'self' 'unsafe-inline'`; `connect-src 'self' <supabase host> wss://<supabase host>` (add Sentry when it is set up); `frame-src https://challenges.cloudflare.com https://maps.google.com https://www.google.com`; `object-src 'none'`; `base-uri 'self'`; `form-action 'self'`; `frame-ancestors 'none'` |
 | `Strict-Transport-Security` | `max-age=63072000; includeSubDomains; preload` |
 | `X-Content-Type-Options` | `nosniff` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |

@@ -19,5 +19,4 @@ Numbers that the database enforces (quote validity, unpaid-order expiry, data re
 weekly closed days) are **not** in the copy: `getPolicyValues()` reads them from `shop_settings` and
 `opening_hours`, so editing settings updates the FAQ and policy pages.
 
-When the CSP lands (P12, Plan §7), allow `frame-src https://maps.google.com https://www.google.com` for the
-click-to-load contact map.
+The CSP (ADR-014, S12.2) allows the Google Maps frame for the click-to-load contact map.

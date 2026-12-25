@@ -1,6 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
-import { getServerEnv, isProduction } from "@/lib/env";
+import { isProduction } from "@/lib/env";
+import { getServerEnv } from "@/lib/env.server";
 import { createOrderToken, ORDER_ACCESS_TTL_SECONDS, verifyOrderToken } from "@/lib/order-token";
 
 export function orderCookieName(code: string) {

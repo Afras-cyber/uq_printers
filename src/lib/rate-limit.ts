@@ -1,7 +1,7 @@
 import "server-only";
 import { createHmac } from "node:crypto";
 import { headers } from "next/headers";
-import { getServerEnv } from "@/lib/env";
+import { getServerEnv } from "@/lib/env.server";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 /** First address in `x-forwarded-for` (set by Vercel), or "unknown" in odd local setups. */

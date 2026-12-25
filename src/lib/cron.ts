@@ -1,7 +1,7 @@
 import "server-only";
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
-import { getServerEnv } from "@/lib/env";
+import { getServerEnv } from "@/lib/env.server";
 
 function authorized(request: NextRequest): boolean {
   const given = Buffer.from(request.headers.get("authorization") ?? "");

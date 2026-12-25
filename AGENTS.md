@@ -47,7 +47,7 @@ Follow the **Unbreakable Loop** for every step (`S<phase>.<step>`):
 
 ## 3. Never
 - Expose `SUPABASE_SERVICE_ROLE_KEY` to client code or `NEXT_PUBLIC_*` variables.
-- Read `process.env` directly outside `src/lib/env.ts`.
+- Read `process.env` directly outside `src/lib/env.ts` and `src/lib/env.server.ts` (secrets).
 - Log phone numbers, addresses, or payment slip contents in logs or Sentry.
 - Use `dangerouslySetInnerHTML` without sanitization.
 - Add a dependency without recording the reason in the step notes / PR.

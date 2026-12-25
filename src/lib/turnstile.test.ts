@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
-vi.mock("@/lib/env", () => ({ getServerEnv: () => ({ TURNSTILE_SECRET_KEY: "test-secret" }) }));
+vi.mock("@/lib/env.server", () => ({
+  getServerEnv: () => ({ TURNSTILE_SECRET_KEY: "test-secret" }),
+}));
 
 const { verifyTurnstile } = await import("./turnstile");
 

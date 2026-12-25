@@ -1,6 +1,7 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { getServerEnv, publicEnv } from "@/lib/env";
+import { publicEnv } from "@/lib/env";
+import { getServerEnv } from "@/lib/env.server";
 import type { Database } from "@/types/database";
 
 let adminClient: SupabaseClient<Database> | null = null;

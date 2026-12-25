@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const rpc = vi.fn();
 vi.mock("server-only", () => ({}));
 vi.mock("next/headers", () => ({ headers: vi.fn() }));
-vi.mock("@/lib/env", () => ({
+vi.mock("@/lib/env.server", () => ({
   getServerEnv: () => ({ ORDER_COOKIE_SECRET: "x".repeat(32) }),
 }));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc }) }));
