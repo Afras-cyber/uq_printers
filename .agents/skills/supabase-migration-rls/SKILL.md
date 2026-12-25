@@ -27,6 +27,6 @@ description: >-
 
 ## 3. Verification & Sync
 1. Write/update pgTAP tests in `supabase/tests/` in the **same change** as the migration (test `anon`, `staff`, `manager`, `owner`, constraints, and edge cases).
-2. Run `supabase db reset` (locally).
+2. The dev DB is hosted (ADR-003): never run `supabase db reset`. Do a push dry run, then push only with the owner's approval (commands in `AGENTS.md` §6).
 3. Run `pnpm gen:types` to update `src/types/database.ts` (never edit generated types manually).
-4. Run `pnpm db:test && pnpm typecheck` and update `docs/PROJECT_TRACKER.md`.
+4. Run pgTAP (`AGENTS.md` §6) and `pnpm typecheck`, and update `docs/PROJECT_TRACKER.md`.

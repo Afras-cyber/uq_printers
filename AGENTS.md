@@ -22,7 +22,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## 1. Source of Truth & Execution Loop
 Always read before coding:
-1. **`docs/PROJECT_TRACKER.md`** — Current phase, step status (`[ ]` / `[-]` / `[x]`), active multi-agent claims, and open discrepancies (`D1`–`D10`).
+1. **`docs/PROJECT_TRACKER.md`** — Start at §0 (Handoff): what is done, what is next, what is blocked. Then current phase, step status (`[ ]` / `[-]` / `[x]`), active multi-agent claims, and open discrepancies (`D1`–`D10`).
 2. **`docs/Unique Printers – Technical Architecture & Build Plan.md`** — Sections 1–4 plus the section(s) referenced by your active step.
 3. **`docs/figma/`** — Reference PNGs for the screen/component you are building (do not invent layouts for designed screens; derive undesigned/dark screens from Section 4 tokens).
 4. **`node_modules/next/dist/docs/`** — Verify Next.js `16.5.1` APIs (`proxy.ts`, `cacheComponents`, `'use cache'`, 2-arg `revalidateTag`, async Request APIs) before writing routing/caching code.
@@ -53,7 +53,8 @@ Follow the **Unbreakable Loop** for every step (`S<phase>.<step>`):
 - Add a dependency without recording the reason in the step notes / PR.
 
 ## 4. Multi-Agent Coordination Rules
-- **One step = one owner**: Never start a step already claimed as `[-]` in `docs/PROJECT_TRACKER.md`.
+- **One step = one owner**: Never start a step already claimed as `[-]` in `docs/PROJECT_TRACKER.md`, unless its claim row says **(released)**: then put your name in the row and continue it.
+- **Handing over**: When you stop with work unfinished, update tracker §0, mark your claim row **(released)** with what is left, and list uncommitted files. Put anything the next agent needs in the repo, not in one tool's private memory.
 - **Parallel-safe phases**: Only run steps concurrently when dependency order allows (e.g., `P3`, `P4`, `P5` after `P2`; `P9` alongside `P6` after `P1`+`P2`).
 - **Shared-file discipline**: Avoid simultaneous edits to `package.json`, `src/messages/en.json`, `src/types/database.ts`, and `docs/PROJECT_TRACKER.md`. When running parallel agents, each worker edits only its feature folder (`src/features/<name>`) and returns message/type/tracker deltas to the coordinator (or merges sequentially).
 - **Migration serialization**: Only one agent may create a `supabase/migrations/<timestamp>_*.sql` file at a time so timestamps and `src/types/database.ts` never collide.
@@ -63,3 +64,23 @@ Follow the **Unbreakable Loop** for every step (`S<phase>.<step>`):
 2. `pnpm lint && pnpm typecheck && pnpm test` pass (plus `pnpm db:test` and Playwright mobile/desktop checks when DB or UI changed).
 3. Loading, empty, and error states implemented; no console errors.
 4. `docs/PROJECT_TRACKER.md` updated and any spec/ADR/issue docs fixed.
+
+## 6. Commands on the Current Dev Machine (Windows)
+- **Secrets are in `.env`**; there is no `.env.local`. Next.js reads `.env` itself, but the `pnpm db:*` and `gen:types` scripts, the Playwright specs and `test:integration` look for `.env.local`. Never print or commit the values.
+- **Database:** the `pnpm db:*` and `pnpm gen:types` scripts do not run from the Windows shell. Call the CLI from Git Bash:
+  ```bash
+  set -a; . ./.env; set +a
+  pnpm exec supabase migration list --remote="$SUPABASE_DB_URL"
+  pnpm exec supabase db push --remote="$SUPABASE_DB_URL" --dry-run
+  pnpm exec supabase test db --remote="$SUPABASE_DB_URL" --yes
+  # Types: write to a temporary file first, so a failed run cannot empty the real one
+  pnpm exec supabase gen types --lang=typescript --remote="$SUPABASE_DB_URL" --schema public > "$TEMP/database.ts" \
+    && cp "$TEMP/database.ts" src/types/database.ts && pnpm exec prettier --write src/types/database.ts
+  ```
+  The database is a shared hosted project (ADR-003). Never run `supabase db reset`. A real `db push` needs the owner's approval each time.
+- **Playwright:** its own browsers are not installed, so use system Edge. After `pnpm build`, in Git Bash:
+  ```bash
+  PLAYWRIGHT_PORT=3200 node --env-file=.env ./node_modules/@playwright/test/cli.js test -c pw-edge.tmp.config.ts --workers=3 [spec]
+  ```
+  More than 3 workers overloads the dev database and causes false timeouts. Rerun a failure alone before blaming your change (issue 005). Do not use `--repeat-each` on admin specs.
+- **Formatting:** `pnpm format:check` lists every file because of CRLF line endings. For real problems, run `pnpm exec prettier --end-of-line auto --check "src/**/*.{ts,tsx,css,json}"`.

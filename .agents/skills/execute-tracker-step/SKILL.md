@@ -12,8 +12,8 @@ description: >-
 Follow this procedure whenever implementing a step from `docs/PROJECT_TRACKER.md`.
 
 ## 1. Pre-Flight Check
-1. Read `docs/PROJECT_TRACKER.md` (Discrepancy Register + Active Multi-Agent Claims + target step).
-2. Confirm all dependency phases/steps are marked `[x]` and the target step is `[ ]` (not already claimed `[-]` by another agent).
+1. Read `docs/PROJECT_TRACKER.md` (§0 Handoff + Discrepancy Register + Active Multi-Agent Claims + target step).
+2. Confirm all dependency phases/steps are marked `[x]` and the target step is `[ ]` (not already claimed `[-]` by another agent), or `[-]` with a **(released)** claim row.
 3. Read `docs/Unique Printers – Technical Architecture & Build Plan.md` Sections 1–4 plus the section(s) named in the step.
 4. If the step touches Next.js routing, caching, cookies, or `proxy.ts`, read the relevant doc in `node_modules/next/dist/docs/`.
 
@@ -30,7 +30,7 @@ Follow this procedure whenever implementing a step from `docs/PROJECT_TRACKER.md
 ## 4. Verify Gate
 Run the checks applicable to the step (all must pass with zero errors):
 - Always: `pnpm lint` and `pnpm typecheck` and `pnpm test`
-- If SQL/RLS/RPC changed: `supabase db reset` (or migration check), `pnpm gen:types`, `pnpm db:test`
+- If SQL/RLS/RPC changed: push dry run, type generation and pgTAP against the hosted dev DB (commands in `AGENTS.md` §6; never `supabase db reset`, ADR-003)
 - If UI/routes changed: Playwright tests on both `mobile` (`390x844`) and `desktop` (`1440x900`), plus `axe` checks in light and dark modes.
 
 ## 5. Update & Fix Documents

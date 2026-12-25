@@ -4,7 +4,26 @@
 > **Design Exports:** `docs/figma/` (27 PNG files — Figma file `Niaqy0T5VQrQ9GPjebXX2Q`)
 > **Issue Logs:** `docs/issues/`
 > **Architecture Decision Records:** `docs/decisions/` 
-> **Last Updated:** 2026-12-11
+> **Last Updated:** 2026-12-25 (start at **§0 Handoff**)
+
+---
+
+## 0. Handoff (2026-12-25) – Start Here
+
+Written for whichever agent or model continues next. Replace this section at the next handoff.
+
+- **Branch:** `phase-01-claude`. Last feature commit: `9f4d27c` (security headers, S12.2 part 1).
+- **State:** P0–P11 are built, except the S4.3 Lighthouse gate. P12 is in progress; P13 has not started.
+- **Checks on 2026-12-25:** `pnpm typecheck` and `pnpm test` (310) pass. `pnpm lint` has 0 errors and 1 warning (`pw-edge.tmp.config.ts`). All 24 migrations are on the hosted dev DB. pgTAP was last run in S12.1 (619/619). The full Playwright suite has not been rerun since before the S11.3 reports part.
+- **Known failure:** `pnpm format:check` fails, so CI will too. 12 files under `src/app/(admin)/admin/(panel)/{categories,gallery,products}` and `src/features/admin/catalog/` need Prettier; the other files it lists on Windows are only CRLF line endings.
+- **Commands on this machine:** `AGENTS.md` §6.
+
+**Next, in order:**
+1. **S12.2 (continue here):** Sentry with PII scrubbing and Vercel Analytics (add their hosts to the CSP, ADR-014); i18n audit; dark mode and axe audits; bundle size and Lighthouse (this also closes S4.3); SEO validation; client address for rate limits (issue 003); flaky uploads spec (issue 005).
+2. **S12.3:** staging project, Vercel preview and `docs/runbook.md`.
+3. **P13:** production launch.
+
+**Waiting on the owner:** Resend key and verified domain, then deploy `send-emails` and set its secrets (S12.1, ADR-013); turn off public sign-up in Supabase (issue 004); legal text, shop details and coordinates (issue 002); customer retention period (ADR-013).
 
 ---
 
@@ -27,7 +46,7 @@ Every section and step below follows one strict execution loop so code, database
 
 ---
 
-## 2. Current Workspace Baseline (Audited 2026-12-11)
+## 2. Current Workspace Baseline (Audited 2026-12-11, Env and Supabase rows updated 2026-12-25)
 
 | Area | Current State in Repo | Target State in Architecture Plan |
 | --- | --- | --- |
@@ -35,9 +54,9 @@ Every section and step below follows one strict execution loop so code, database
 | **Styling** | `tailwindcss@4.3.3`, token CSS variables (`:root` / `.dark`) + `@theme inline`, Inter | Tailwind v4 with CSS-variable tokens from Section 4 |
 | **Package Manager** | `pnpm@10` + `pnpm-lock.yaml` | `pnpm` + `pnpm-lock.yaml` only |
 | **Directory Layout** | `src/` (`app`, `components`, `features`, `i18n`, `lib`, `messages`, `types`), `@/*` → `./src/*` | Same |
-| **Env** | `src/lib/env.ts` (zod), committed `.env.example`, secrets in `.env.local` | Same |
+| **Env** | `src/lib/env.ts` (public, zod) and `src/lib/env.server.ts` (secrets), committed `.env.example`, secrets in `.env.local` (this machine uses `.env`, see `AGENTS.md` §6) | Same |
 | **Tests / CI** | Vitest (`vitest.config.mts`), Playwright mobile + desktop with axe, CI on `master` | Same + pgTAP |
-| **Supabase** | Hosted dev project `ahvfnoagfcbirugyjayr` via pooler URL (ADR-003); migration `20261211120000_extensions_enums` applied | Hosted project + migrations + pgTAP |
+| **Supabase** | Hosted dev project `ahvfnoagfcbirugyjayr` via pooler URL (ADR-003); 24 migrations applied, latest `20261225110000_outbox_expiry_retention` | Hosted project + migrations + pgTAP |
 
 ---
 
@@ -47,7 +66,6 @@ These concrete discrepancies were found by cross-checking `Unique Printers – T
 
 | ID | Topic | Architecture Plan Says | Figma PNG / Current Repo Shows | Recommended Resolution & Where to Fix | Status |
 | --- | --- | --- | --- | --- | --- |
-| S4.3 | Claude (Opus 5.5) | `phase-01-claude` | `src/app/(public)/{offers,contact,faq,about,privacy,terms,refunds,delivery}/`, `src/app/{sitemap,robots,manifest}.ts`, `src/features/content/`, `src/lib/seo.ts`, `e2e/content.spec.ts`, `src/messages/en.json` | 2026-12-13 | Built; awaiting Lighthouse gate |
 | **D1** | **BottomNav 5th Tab** | Sections 4 & 10: `Home, Services, Gallery, Shop, Track` | `Components.png` & all 27 screens: **`Home, Services, Shop, Track, Cart`** (with `Services \| Gallery` segmented switch on Services & Gallery pages) | Adopt Figma (`Home, Services, Shop, Track, Cart` + `Services \| Gallery` top toggle) and update Plan Sections 4 & 10 | `[x]` |
 | **D2** | **TopBar Contents** | Section 10: `logo, search, theme toggle, cart` | `Components.png` & all screens: `Unique Printers` logo + **`• Open/Closed` status pill** + **theme toggle** + **cart badge** (search is on `/shop`) | Adopt Figma TopBar (`Logo`, `Open/Closed pill`, `Theme toggle`, `Cart`); update Plan Section 10 | `[x]` |
 | **D3** | **Upload Size & Allowed Types** | Sections 6 & 9: `10 MB` max, `PDF, PNG, JPG, AI, PSD, CDR` | `Service – Invitations/Photocopy/Other`: **`PDF, JPG or PNG · up to 20 MB`**; `Service – Certificates`: **`Excel, CSV, PDF, JPG or PNG · up to 20 MB`**; `Bank transfer`: **`JPG, PNG or PDF · up to 10 MB`** | Standardize per purpose: `10 MB` for payment slips (`PDF, JPG, PNG`); `20 MB` for print/quote uploads (`PDF, JPG, PNG, AI, PSD, CDR` + `XLSX/CSV` for Certificates names list). Update Plan Sections 6 & 9 + `incoming` bucket limit (`20 MB`) | `[x]` |
@@ -82,11 +100,11 @@ All 27 exported PNGs and their target implementation phase:
 | --- | --- | --- | --- | --- |
 | **Section 1** | **P0** | Foundation, Next.js 16 Alignment, Tooling & Tokens | — | `[x]` |
 | **Section 2** | **P1** | Database Schema, RLS, Storage, Seed & pgTAP | Section 1 | `[x]` |
-| **Section 3** | **P2** | Design System, Shell (`TopBar`, `BottomNav`, `OfferBar`) & Shared UI | Section 1 | `[ ]` |
-| **Section 4** | **P3, P4, P5** | Public Storefront: Home, Services, Shop & Gallery | Sections 2 & 3 | `[ ]` |
-| **Section 5** | **P6, P7, P8** | Customer Transactional Flows: Cart, Checkout, Quotes, Uploads, Reload & Tracking | Section 4 | `[ ]` |
-| **Section 6** | **P9, P10, P11** | Staff Admin Panel (Mobile + Desktop): Auth, Orders, Quotes, Slips, Catalogue, Customers & Settings | Sections 2 & 3 (P9 can parallel P6) | `[ ]` |
-| **Section 7** | **P12, P13** | Hardening, Email/Monitoring, Staging Verification & Production Go-Live | Sections 5 & 6 | `[ ]` |
+| **Section 3** | **P2** | Design System, Shell (`TopBar`, `BottomNav`, `OfferBar`) & Shared UI | Section 1 | `[x]` |
+| **Section 4** | **P3, P4, P5** | Public Storefront: Home, Services, Shop & Gallery | Sections 2 & 3 | `[-]` |
+| **Section 5** | **P6, P7, P8** | Customer Transactional Flows: Cart, Checkout, Quotes, Uploads, Reload & Tracking | Section 4 | `[x]` |
+| **Section 6** | **P9, P10, P11** | Staff Admin Panel (Mobile + Desktop): Auth, Orders, Quotes, Slips, Catalogue, Customers & Settings | Sections 2 & 3 (P9 can parallel P6) | `[x]` |
+| **Section 7** | **P12, P13** | Hardening, Email/Monitoring, Staging Verification & Production Go-Live | Sections 5 & 6 | `[-]` |
 
 ---
 
@@ -97,11 +115,12 @@ Use this table whenever multiple agents or developers work concurrently so edits
 ### Active Multi-Agent Claims
 | Step ID | Agent / Owner | Branch / Workspace | Owned Paths (Exclusive) | Claimed At | Status |
 | --- | --- | --- | --- | --- | --- |
-| S12.1 | claude | `phase-01-claude` | `supabase/functions/`, `src/app/api/cron/`, `src/lib/cron.ts`, `e2e/cron.spec.ts`, new `supabase/migrations/` and `supabase/tests/` files | 2026-12-25 | Built, migration pushed, tests pass; waiting for the function deploy and a Resend key |
-| S12.2 | claude | `phase-01-claude` | `next.config.ts`, `src/lib/security-headers.ts`, `src/lib/env*.ts`, `src/instrumentation-client.ts`, `e2e/security-headers.spec.ts` | 2026-12-25 | Security headers built; audits, Sentry and performance not started |
+| S4.3 | — (released) | `phase-01-claude` | `src/app/(public)/{offers,contact,faq,about,privacy,terms,refunds,delivery}/`, `src/app/{sitemap,robots,manifest}.ts`, `src/features/content/`, `src/lib/seo.ts`, `e2e/content.spec.ts` | 2026-12-13 | **Open to take.** Built; only the Lighthouse mobile gate is left |
+| S12.1 | — (released) | `phase-01-claude` | `supabase/functions/`, `src/app/api/cron/`, `src/lib/cron.ts`, `e2e/cron.spec.ts`, new `supabase/migrations/` and `supabase/tests/` files | 2026-12-25 | **Waiting on the owner.** Built, migration pushed, tests pass; waiting for the function deploy and a Resend key |
+| S12.2 | — (released) | `phase-01-claude` | `next.config.ts`, `src/lib/security-headers.ts`, `src/lib/env*.ts`, `src/instrumentation-client.ts`, `e2e/security-headers.spec.ts` | 2026-12-25 | **Open to take.** Security headers built; audits, Sentry and performance not started |
 
 ### Parallel-Safe Rules
-1. **Claim before coding:** Mark your step `[-]` below and add a row above with your exclusive paths before editing files.
+1. **Claim before coding:** A `[-]` step whose row says **(released)** is unfinished but free: put your name in the row and continue it. Otherwise mark your step `[-]` below and add a row above with your exclusive paths before editing files.
 2. **Safe parallel splits:**
    - After **Section 3 (P2)** completes: **P3** (`src/features/shop-status/`, `src/app/(public)/page.tsx`), **P4** (`src/features/catalog/`, `src/app/(public)/services/`, `src/app/(public)/shop/`), and **P5** (`src/features/gallery/`, `src/app/(public)/gallery/`) can run in parallel.
    - After **Section 2 (P1)** + **Section 3 (P2)** complete: **P9** (`src/app/(admin)/`, `src/features/admin/`) can run in parallel with **P6** (`src/features/cart/`, `src/features/checkout/`).
