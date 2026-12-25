@@ -12,6 +12,8 @@
   --brand: #9a652f;
   --brand-soft: #f3e7d8;
   --accent: #7a4b1e;
+  --chart-1: #a5662a; /* chart fills: pair checked for colour blindness and contrast */
+  --chart-2: #2a78d6;
   --on-brand: #fffbf5;
   --on-accent: #fffbf5;
   --success: #107a57;
@@ -40,6 +42,8 @@
   --brand: #d9a56a;
   --brand-soft: #3a2c1c;
   --accent: #e0b070;
+  --chart-1: #b87d3f;
+  --chart-2: #3987e5;
   --on-brand: #121212;
   --on-accent: #121212;
   --success: #5bd39a;
@@ -70,6 +74,8 @@
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
   --color-accent: var(--accent);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
   --color-on-brand: var(--on-brand);
   --color-on-accent: var(--on-accent);
   --color-success: var(--success);

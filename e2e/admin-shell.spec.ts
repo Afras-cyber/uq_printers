@@ -150,8 +150,8 @@ test("staff: responsive shell, view-only switches, no revenue", async ({ page })
   }
 
   // Modules not built yet (and pages a role may not open) show the admin 404 in the shell.
-  // (Orders, quotes and payments exist since S10.2/S10.3, customers since S11.2; reports is S11.3.)
-  await page.goto("/admin/reports");
+  // (Every module in the menu exists since S11.3.)
+  await page.goto("/admin/not-a-page");
   await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Back to the dashboard" })).toBeVisible();
 });

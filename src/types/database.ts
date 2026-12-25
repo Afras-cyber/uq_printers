@@ -1676,6 +1676,7 @@ export type Database = {
         };
         Returns: Json;
       };
+      customer_report: { Args: { p_from: string; p_to: string }; Returns: Json };
       customer_summary: { Args: { p_id: string }; Returns: Json };
       delete_offer: { Args: { p_id: string }; Returns: undefined };
       enqueue_order_email: {
@@ -1836,6 +1837,7 @@ export type Database = {
         Args: { p_approve: boolean; p_payment_id: string; p_reason?: string };
         Returns: Json;
       };
+      sales_report: { Args: { p_from: string; p_to: string }; Returns: Json };
       save_offer: {
         Args: { p_coupon?: Json; p_id: string; p_offer: Json; p_targets: Json };
         Returns: string;
@@ -1897,6 +1899,17 @@ export type Database = {
           p_spec: Json;
         };
         Returns: Json;
+      };
+      top_customers: {
+        Args: { p_from: string; p_limit?: number; p_order_by?: string; p_to: string };
+        Returns: {
+          completed: number;
+          customer_id: string;
+          name: string;
+          orders: number;
+          phone: string;
+          spend_cents: number;
+        }[];
       };
       track_order: { Args: { p_code: string; p_phone: string }; Returns: Json };
       transition_order: {

@@ -2698,7 +2698,8 @@
         "catalogue_category_create": "Created a category",
         "catalogue_category_update": "Saved a category",
         "gallery_design_create": "Created a design",
-        "gallery_design_update": "Saved a design"
+        "gallery_design_update": "Saved a design",
+        "reports_export": "Exported a report"
       },
       "tables": {
         "orders": "order",
@@ -2722,6 +2723,71 @@
         "bank_details": "bank details",
         "staff_profiles": "staff member"
       }
+    },
+    "reports": {
+      "title": "Reports",
+      "customersTitle": "Customer reports",
+      "navLabel": "Reports",
+      "rangeLabel": "Period",
+      "tabs": {
+        "sales": "Sales",
+        "customers": "Customers"
+      },
+      "ranges": {
+        "month": "This month",
+        "last-month": "Last month",
+        "90d": "Last 90 days",
+        "year": "This year",
+        "all": "All time"
+      },
+      "export": {
+        "button": "CSV",
+        "label": "Export CSV: {title}",
+        "working": "Exporting…",
+        "done": "Report downloaded."
+      },
+      "empty": "No orders in this period.",
+      "showTable": "Show as table",
+      "period": "Period",
+      "month": "Month",
+      "weekOf": "From {date}",
+      "unitRupees": "Rupees",
+      "revenue": "Revenue",
+      "orders": "Orders",
+      "average": "Average order",
+      "averageCompleted": "Average completed order",
+      "salesNote": "Orders by the day they were placed, not counting cancelled, declined or expired ones. Revenue includes delivery and cash on delivery fees.",
+      "overTime": {
+        "day": "Sales by day",
+        "week": "Sales by week",
+        "month": "Sales by month"
+      },
+      "byService": "Revenue by service",
+      "topProducts": "Top products",
+      "topProductsHint": "By sales, before order discounts.",
+      "topDesigns": "Top designs",
+      "topDesignsHint": "By number of orders.",
+      "orderCount": "{count, plural, one {# order} other {# orders}}",
+      "sold": "{count, number} sold",
+      "services": {
+        "shop": "Shop",
+        "reload": "Mobile reload"
+      },
+      "customers": "Customers who ordered",
+      "repeatRate": "Ordered more than once",
+      "customersNote": "Spend counts completed orders only. Order counts leave out cancelled, declined and expired orders.",
+      "topCustomers": "Top 10 customers",
+      "rankBy": "Rank by",
+      "by": {
+        "spend": "By spend",
+        "orders": "By orders"
+      },
+      "noName": "No name",
+      "newReturning": "New and returning customers",
+      "newReturningHint": "New means their first order was in that month.",
+      "new": "New",
+      "returning": "Returning",
+      "spendByService": "Spend by service"
     }
   }
 }
