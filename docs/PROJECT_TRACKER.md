@@ -97,7 +97,7 @@ Use this table whenever multiple agents or developers work concurrently so edits
 ### Active Multi-Agent Claims
 | Step ID | Agent / Owner | Branch / Workspace | Owned Paths (Exclusive) | Claimed At | Status |
 | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | — | No active claims |
+| S12.1 | claude | `phase-01-claude` | `supabase/functions/`, `src/app/api/cron/`, `src/lib/cron.ts`, `e2e/cron.spec.ts`, new `supabase/migrations/` and `supabase/tests/` files | 2026-12-25 | Built, migration pushed, tests pass; waiting for the function deploy and a Resend key |
 
 ### Parallel-Safe Rules
 1. **Claim before coding:** Mark your step `[-]` below and add a row above with your exclusive paths before editing files.
@@ -371,9 +371,10 @@ Use this table whenever multiple agents or developers work concurrently so edits
 **Goal:** Complete transactional emails, observability, SEO, security, performance budgets, staging dry-run, and production launch on `uniqueprinters.lk`. *(Ref: Sections 7, 12, 13, 14, 15, 16)*
 
 ### Phase P12 – Hardening & Launch Preparation
-- [ ] **S12.1 – Email Outbox Worker & Cron Jobs**
+- [-] **S12.1 – Email Outbox Worker & Cron Jobs**
   - Supabase Edge Function draining `notification_outbox` via Resend (Inbucket locally) with retry backoff for all 6 templates (received, quote ready, slip rejected, payment confirmed, dispatched, ready for pickup).
   - `/api/cron/expire` (`CRON_SECRET`) expiring unpaid orders (3 days) & expired quotes (returning stock) + nightly customer retention anonymization job (3 years default).
+  - *Built 2026-12-25 (`phase-01-claude`), decisions in **ADR-013**. Migration `20261225110000_outbox_expiry_retention.sql` (pushed to the hosted dev DB with owner consent; `gen:types` matches); Edge Function `send-emails`; `/api/cron/{expire,retention}`; pg_cron schedule through pg_net and Vault. The retention job is off until the owner and lawyer confirm the period. Tests: Vitest 308 (+10), pgTAP `18_outbox_expiry_retention` 37/37 and all suites 619/619, new `e2e/cron.spec.ts` 7 passed + 1 intentional skip, `e2e/uploads.spec.ts` 1 flaky failure (docs/issues/005). The full Playwright suite was not rerun. Left: deploy the function, add its secrets and the Vault secrets, send a real email (needs a Resend key and verified domain).*
 - [ ] **S12.2 – Full Security, i18n, Dark Mode, Accessibility & Performance Audits**
   - CSP (with nonce), HSTS, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` in `next.config.ts` / `proxy.ts`.
   - Sentry setup with `beforeSend` scrubbing PII (phones, addresses, slips), Vercel Analytics & Speed Insights.

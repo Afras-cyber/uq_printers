@@ -796,6 +796,7 @@ export type Database = {
           order_id: string;
           original_name: string | null;
           path: string;
+          purged_at: string | null;
           size: number;
         };
         ComputedFields: never;
@@ -807,6 +808,7 @@ export type Database = {
           order_id: string;
           original_name?: string | null;
           path: string;
+          purged_at?: string | null;
           size: number;
         };
         Update: {
@@ -817,6 +819,7 @@ export type Database = {
           order_id?: string;
           original_name?: string | null;
           path?: string;
+          purged_at?: string | null;
           size?: number;
         };
         Relationships: [
@@ -1466,6 +1469,7 @@ export type Database = {
           cod_fee_waived_with_free_delivery: boolean;
           courier_fee_hint: string | null;
           created_at: string;
+          customer_retention_enabled: boolean;
           customer_retention_years: number;
           email: string | null;
           emergency_closed: boolean;
@@ -1497,6 +1501,7 @@ export type Database = {
           cod_fee_waived_with_free_delivery?: boolean;
           courier_fee_hint?: string | null;
           created_at?: string;
+          customer_retention_enabled?: boolean;
           customer_retention_years?: number;
           email?: string | null;
           emergency_closed?: boolean;
@@ -1527,6 +1532,7 @@ export type Database = {
           cod_fee_waived_with_free_delivery?: boolean;
           courier_fee_hint?: string | null;
           created_at?: string;
+          customer_retention_enabled?: boolean;
           customer_retention_years?: number;
           email?: string | null;
           emergency_closed?: boolean;
@@ -1588,6 +1594,7 @@ export type Database = {
     };
     Functions: {
       anonymize_customer: { Args: { p_id: string }; Returns: Json };
+      anonymize_customer_record: { Args: { p_id: string; p_staff_id: string }; Returns: Json };
       apply_order_fees: {
         Args: {
           p_cod_fee_cents: number;
@@ -1639,6 +1646,8 @@ export type Database = {
         };
       };
       attach_slip: { Args: { p_code: string; p_order_file_id: string }; Returns: Json };
+      call_scheduled_job: { Args: { p_path: string; p_url_secret: string }; Returns: number };
+      claim_outbox: { Args: { p_limit?: number }; Returns: Json };
       compute_order_pricing: {
         Args: {
           p_coupon_code?: string;
@@ -1689,6 +1698,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      expire_orders: { Args: { p_limit?: number }; Returns: Json };
       fees_editable: {
         Args: {
           p_order: Omit<
@@ -1698,6 +1708,7 @@ export type Database = {
         };
         Returns: boolean;
       };
+      finish_outbox: { Args: { p_error?: string; p_id: string }; Returns: undefined };
       get_shop_status: {
         Args: { p_now?: string };
         Returns: {
@@ -1837,6 +1848,7 @@ export type Database = {
         Args: { p_approve: boolean; p_payment_id: string; p_reason?: string };
         Returns: Json;
       };
+      run_customer_retention: { Args: { p_limit?: number }; Returns: Json };
       sales_report: { Args: { p_from: string; p_to: string }; Returns: Json };
       save_offer: {
         Args: { p_coupon?: Json; p_id: string; p_offer: Json; p_targets: Json };

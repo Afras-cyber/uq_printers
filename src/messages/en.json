@@ -1500,6 +1500,52 @@
     "chat": "Ask us about this payment",
     "chatMessage": "Hi! I have a question about paying for order {code}."
   },
+  "emails": {
+    "greeting": "Hello {name},",
+    "totalPlusDelivery": "{total} plus delivery, which we will confirm",
+    "trackAction": "View your order",
+    "questions": "Questions? Reply to this email.",
+    "questionsPhone": "Questions? Call us on {phone}.",
+    "labels": {
+      "order": "Order ID",
+      "total": "Total",
+      "validUntil": "Valid until",
+      "reason": "Reason",
+      "courier": "Courier",
+      "tracking": "Tracking number",
+      "address": "Pick up from"
+    },
+    "templates": {
+      "order_received": {
+        "subject": "We received your order {code}",
+        "body": {
+          "shop": "Thank you for your order. Open it to see its status and, for bank transfer, to upload your payment slip.",
+          "quote": "Thank you for your request. We will check it and send you a price.",
+          "reload": "Thank you for your reload request. Open it to upload your payment slip. We send the reload after we confirm the payment."
+        }
+      },
+      "quote_ready": {
+        "subject": "Your quote {code} is ready",
+        "body": "Your price is ready. Open the quote to see the details and accept it."
+      },
+      "slip_rejected": {
+        "subject": "Please check your payment slip for {code}",
+        "body": "We could not accept the payment slip you sent. Open your order to upload a new one."
+      },
+      "payment_confirmed": {
+        "subject": "Payment confirmed for {code}",
+        "body": "We have confirmed your payment and will start on your order."
+      },
+      "dispatched": {
+        "subject": "Your order {code} is on its way",
+        "body": "We have sent your order."
+      },
+      "ready_for_pickup": {
+        "subject": "Your order {code} is ready for pickup",
+        "body": "Your order is ready. Bring your order ID when you come to the shop."
+      }
+    }
+  },
   "admin": {
     "auth": {
       "metaTitle": "Staff sign in",

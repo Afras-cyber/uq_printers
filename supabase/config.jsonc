@@ -449,6 +449,13 @@
     }
   },
 
+  "functions": {
+    // pg_cron calls it with CRON_SECRET, which the function checks itself (ADR-013).
+    "send-emails": {
+      "verify_jwt": false
+    }
+  },
+
   "edge_runtime": {
     "enabled": true,
     // Supported request policies: `oneshot`, `per_worker`.

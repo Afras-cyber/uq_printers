@@ -11,7 +11,7 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
-    include: ["src/**/*.test.{ts,tsx}"],
+    include: ["src/**/*.test.{ts,tsx}", "supabase/functions/**/*.test.ts"],
     exclude: ["src/**/*.integration.test.ts", "node_modules/**"],
     setupFiles: ["./vitest.setup.ts"],
   },
