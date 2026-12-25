@@ -2365,6 +2365,196 @@
         "customerNotFound": "No other customer has this number.",
         "server": "Something went wrong. Please try again."
       }
+    },
+    "settings": {
+      "title": "Settings",
+      "navLabel": "Settings sections",
+      "viewOnly": "You can see these settings. Only the owner or a manager can change them.",
+      "saving": "Saving…",
+      "tabs": {
+        "hours": "Opening hours",
+        "closures": "Closures",
+        "delivery": "Delivery",
+        "shop": "Shop and bank"
+      },
+      "emergency": {
+        "title": "Emergency closed",
+        "description": "Shows the shop as closed right away, whatever the opening hours say. Customers can still order.",
+        "closed": "The shop is closed right now",
+        "message": "Message for customers",
+        "messageHint": "Shown on the website while this is on, e.g. “Closed because of a power cut.”",
+        "save": "Save emergency status",
+        "saved": "Emergency status saved."
+      },
+      "hours": {
+        "title": "Weekly hours",
+        "description": "Colombo time. Holidays and Poya days go under Closures.",
+        "closed": "Closed",
+        "opens": "{day} opens",
+        "closes": "{day} closes",
+        "save": "Save hours",
+        "saved": "Opening hours saved."
+      },
+      "closures": {
+        "addTitle": "Add a closure",
+        "addDescription": "Poya days and holidays from the official calendar. The website shows the shop as closed on that day.",
+        "date": "Date",
+        "kind": "Type",
+        "kinds": {
+          "poya": "Poya day",
+          "holiday": "Holiday",
+          "other": "Other"
+        },
+        "reasons": {
+          "poya": "Poya day",
+          "holiday": "Public holiday",
+          "other": "Shop closed"
+        },
+        "reason": "Reason",
+        "reasonHint": "Customers see this.",
+        "add": "Add closure",
+        "added": "Closure added.",
+        "listTitle": "Upcoming closures",
+        "empty": "No closures ahead. Add the Poya days and holidays for the year.",
+        "remove": "Remove closure on {date}",
+        "removeConfirm": "Remove the closure on {date}? The shop will show its normal hours.",
+        "removed": "Closure removed."
+      },
+      "areas": {
+        "title": "Delivery areas",
+        "description": "The places customers choose from at checkout.",
+        "empty": "No delivery areas yet. Customers can only pick up until you add one.",
+        "new": "New area",
+        "newTitle": "New delivery area",
+        "editTitle": "Edit delivery area",
+        "edit": "Edit {name}",
+        "name": "Area name",
+        "localDelivery": "We deliver here ourselves",
+        "codAllowed": "Cash on delivery allowed",
+        "freeDeliveryEligible": "Free delivery can apply here",
+        "isActive": "Show this area at checkout",
+        "fee": "Delivery fee (Rs.)",
+        "feeHint": "Enter 0 for free.",
+        "codFee": "COD charge for this area (Rs.)",
+        "codFeeHint": "Leave empty to use the shop-wide charge.",
+        "courierNote": "Sent by courier: paid by bank transfer, and staff enter the fee on each order.",
+        "sort": "Position in the list",
+        "sortHint": "Lower numbers come first.",
+        "save": "Save area",
+        "saving": "Saving…",
+        "saved": "Delivery area saved.",
+        "delete": "Delete area",
+        "deleteConfirm": "Delete {name}? This cannot be undone.",
+        "deleted": "Delivery area deleted.",
+        "hidden": "Hidden",
+        "summary": {
+          "local": "Our delivery, {fee}",
+          "cod": "COD allowed",
+          "noCod": "No COD",
+          "codFee": "COD charge {fee}",
+          "courier": "Courier, bank transfer only",
+          "noFree": "No free delivery"
+        }
+      },
+      "codFee": {
+        "title": "COD handling charge",
+        "description": "Added when a customer pays cash on delivery. Pickup orders never pay it, and existing orders keep their charge.",
+        "enabled": "Charge for cash on delivery",
+        "amount": "Charge (Rs.)",
+        "waiveAbove": "No charge from this order value (Rs.)",
+        "waiveAboveHint": "Leave empty to always charge.",
+        "waivedWithFreeDelivery": "No charge when delivery is free",
+        "save": "Save COD charge",
+        "saved": "COD charge saved."
+      },
+      "freeDelivery": {
+        "title": "Free delivery",
+        "description": "Free delivery for the whole shop. For free delivery on some items or with a coupon, create an offer.",
+        "enabled": "Free delivery is on",
+        "covers": "Covers",
+        "localDelivery": "Our own delivery",
+        "courier": "Courier",
+        "startsAt": "Starts (Colombo time)",
+        "startsAtHint": "Leave empty to start now.",
+        "endsAt": "Ends (Colombo time)",
+        "endsAtHint": "Leave empty for no end date.",
+        "minSubtotal": "Minimum order (Rs.)",
+        "minSubtotalHint": "Leave empty for no minimum.",
+        "banner": "Text for customers",
+        "bannerHint": "Shown in the cart when delivery is free, e.g. “Free delivery this week”.",
+        "save": "Save free delivery",
+        "saved": "Free delivery saved."
+      },
+      "courierHint": {
+        "title": "Courier fee text",
+        "description": "Customers see this until staff confirm the courier fee.",
+        "hint": "Text, e.g. “Usually Rs. 300 to 500”",
+        "save": "Save courier text",
+        "saved": "Courier text saved."
+      },
+      "shop": {
+        "title": "Shop information",
+        "description": "Shown on the website and on packing slips.",
+        "fields": {
+          "name": "Shop name",
+          "phone": "Phone",
+          "whatsapp": "WhatsApp number",
+          "email": "Email",
+          "address": "Address",
+          "reloadMin": "Smallest reload (Rs.)",
+          "reloadMax": "Largest reload (Rs.)",
+          "quoteValidDays": "Quotes stay valid (days)",
+          "unpaidExpiryDays": "Unpaid orders expire after (days)",
+          "retentionYears": "Keep customer details (years)"
+        },
+        "hints": {
+          "phone": "Same as on your Google Business Profile.",
+          "whatsapp": "For customer questions.",
+          "retentionYears": "Counted from the customer’s last order. Check with your lawyer before changing it."
+        },
+        "save": "Save shop information",
+        "saved": "Shop information saved."
+      },
+      "bank": {
+        "title": "Bank details",
+        "description": "Customers paying by bank transfer are told to pay into this account.",
+        "fields": {
+          "bankName": "Bank",
+          "branch": "Branch",
+          "accountName": "Account name",
+          "accountNumber": "Account number"
+        },
+        "confirm": "Customers will pay into this account from now on. Have you checked the account number?",
+        "save": "Save bank details",
+        "saved": "Bank details saved."
+      },
+      "errors": {
+        "validation": "Check the highlighted fields.",
+        "forbidden": "Your role cannot change this.",
+        "not_found": "This was already removed. Refresh the page.",
+        "conflict": "This changed since you opened it. Refresh and try again.",
+        "server": "Something went wrong. Please try again.",
+        "rate_limited": "Too many attempts. Please wait and try again.",
+        "required": "Fill this in.",
+        "tooLong": "This is too long.",
+        "amountInvalid": "Enter an amount in rupees, e.g. 350 or 350.50.",
+        "amountPositive": "Enter an amount above 0.",
+        "wholeRupees": "Enter whole rupees above 0.",
+        "maxBelowMin": "The largest reload must be at least the smallest.",
+        "numberInvalid": "Enter a whole number in the allowed range.",
+        "phoneInvalid": "Enter a valid phone number, e.g. 077 123 4567.",
+        "emailInvalid": "Enter a valid email address, or leave it empty.",
+        "dateInvalid": "Enter a valid date.",
+        "datePast": "Pick today or a later date.",
+        "dateTaken": "There is already a closure on this date.",
+        "timeRequired": "Enter opening and closing times, or mark the day closed.",
+        "closeBeforeOpen": "Closing time must be after opening time.",
+        "endBeforeStart": "The end must be after the start.",
+        "fulfilmentRequired": "Choose at least one.",
+        "nameTaken": "Another area already has this name.",
+        "areaInUse": "Orders use this area, so it cannot be deleted. Hide it from checkout instead.",
+        "accountInvalid": "Use 6 to 30 digits. Spaces and dashes are fine."
+      }
     }
   }
 }

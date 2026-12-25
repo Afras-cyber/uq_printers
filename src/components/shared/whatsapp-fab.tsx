@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Suspense } from "react";
 import { whatsappHref } from "@/lib/whatsapp";
+import { useWhatsAppNumber } from "./whatsapp-number";
 
 // Questions only; hidden where it would compete with placing the order.
 const HIDDEN_ON = ["/cart", "/checkout"];
@@ -21,12 +22,13 @@ export function WhatsAppFab() {
 function LiveWhatsAppFab() {
   const pathname = usePathname();
   const t = useTranslations();
+  const number = useWhatsAppNumber();
 
   if (HIDDEN_ON.some((path) => pathname === path || pathname.startsWith(`${path}/`))) return null;
 
   return (
     <a
-      href={whatsappHref(t("shell.whatsappFabMessage"))}
+      href={whatsappHref(t("shell.whatsappFabMessage"), number)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${t("shell.whatsappFab")} ${t("common.opensInNewTab")}`}
