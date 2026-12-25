@@ -193,6 +193,8 @@ export async function getCustomerDetail(id: string, role: StaffRole) {
   ]);
   if (orders.error) throw new QueryError("getCustomerDetail.orders", orders.error);
   if (notes.error) throw new QueryError("getCustomerDetail.notes", notes.error);
+  // Merged away or deleted between the two reads: the page is a 404, not an error.
+  if (summary.error?.code === "P0001" && summary.error.message === "not_found") return null;
   if (summary.error) throw new QueryError("getCustomerDetail.summary", summary.error);
   if (directory.error) throw new QueryError("getCustomerDetail.staff", directory.error);
 

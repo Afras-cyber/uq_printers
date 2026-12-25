@@ -58,7 +58,12 @@ test.beforeAll(async () => {
       {
         phone_e164: otherPhone,
         name: `${mainName} (old number)`,
+        // Same keys as the row above: PostgREST sends null, not the default, for a missing key.
+        email: null,
         orders_count: 1,
+        completed_orders_count: 0,
+        lifetime_spend_cents: 0,
+        largest_order_cents: 0,
         last_order_at: "2026-07-01T04:00:00Z",
         first_order_at: "2026-07-01T04:00:00Z",
       },
@@ -151,6 +156,8 @@ test("manager sees spend, exports, tags, blocks and merges", async ({ page }) =>
     .from("audit_log")
     .select("diff")
     .eq("action", "customers.export")
+    // Mobile and desktop export at the same time: find this run's entry by its search.
+    .contains("diff", { q: mainName })
     .order("created_at", { ascending: false })
     .limit(1)
     .single();

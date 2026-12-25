@@ -2211,6 +2211,7 @@
       "loading": "Loading customers",
       "noName": "No name",
       "search": "Search customers",
+      "searchLandmark": "Customer search",
       "searchPlaceholder": "Name, phone or order code",
       "searchButton": "Search",
       "segmentsLabel": "Segments",

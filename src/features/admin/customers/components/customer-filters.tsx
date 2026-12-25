@@ -39,6 +39,7 @@ export function CustomerFiltersBar({
     <div className="flex flex-col gap-3">
       <form
         role="search"
+        aria-label={t("searchLandmark")}
         className="flex gap-2"
         onSubmit={(event) => {
           event.preventDefault();
