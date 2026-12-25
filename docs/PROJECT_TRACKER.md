@@ -97,7 +97,7 @@ Use this table whenever multiple agents or developers work concurrently so edits
 ### Active Multi-Agent Claims
 | Step ID | Agent / Owner | Branch / Workspace | Owned Paths (Exclusive) | Claimed At | Status |
 | --- | --- | --- | --- | --- | --- |
-| S11.3 | claude | `phase-01-claude` | `src/features/admin/settings/`, `src/features/admin/{staff,audit,reports}/`, `src/app/(admin)/admin/(panel)/{settings,staff,audit,reports}/`, `e2e/admin-settings.spec.ts`, new `supabase/tests/` files | 2026-12-25 | Settings done; staff, audit log and reports not started |
+| S11.3 | claude | `phase-01-claude` | `src/features/admin/settings/`, `src/features/admin/{staff,audit,reports}/`, `src/app/(admin)/admin/(panel)/{settings,staff,audit,reports}/`, `e2e/admin-settings.spec.ts`, new `supabase/tests/` files | 2026-12-25 | Settings, staff and audit log done; reports not started |
 
 ### Parallel-Safe Rules
 1. **Claim before coding:** Mark your step `[-]` below and add a row above with your exclusive paths before editing files.
@@ -361,6 +361,7 @@ Use this table whenever multiple agents or developers work concurrently so edits
   - `/admin/reports` & `/admin/reports/customers` (Top 10 customers, new vs returning, spend per service, revenue charts via dynamic import, UTF-8 BOM CSV export).
   - **Gate & Doc Sync:** Verify every Section 11.2/11.3 permission in pgTAP + Playwright mobile/desktop; verify public site updates within seconds after admin edit.
   - *Settings part done 2026-12-25 (`phase-01-claude`), decisions in **ADR-010**. No migration. `src/features/admin/settings/` (`schemas.ts` shared by forms and actions, `queries.ts`, `actions.ts`, components) and routes `(panel)/settings/{hours,closures,delivery,shop}` (`/admin/settings` redirects to hours). Staff view hours, closures and delivery; owner and manager edit; shop info and bank details are owner only (404 otherwise). Every save calls `updateTag("shop-info")`. The public WhatsApp links now use `shop_settings.whatsapp_number` (`WhatsAppNumberProvider` in `PublicShell`; env value as fallback). Not built: reload provider editing and the home page free delivery banner (ADR-010). Tests: Vitest 288 (+10), pgTAP `15_admin_settings` 19/19 and all suites 550/550, new `e2e/admin-settings.spec.ts` 7 passed + 1 intentional skip.*
+  - *Staff and audit log part done 2026-12-25 (`phase-01-claude`), decisions in **ADR-011**. No migration. `src/features/admin/staff/` + `/admin/staff` (owner: invite, edit name and role, new password link, reset two-step sign-in, deactivate, reactivate; not on themselves); `/admin/login/invite` (one-time link → own password, then normal sign-in); optional two-step setup from the account menu; `src/features/admin/audit/` + `/admin/audit` (owner and manager; filters by person, area and dates). Tests: Vitest 294 (+6), pgTAP `16_admin_staff_audit` 14/14, new `e2e/admin-staff.spec.ts` 4/4. Left in S11.3: reports.*
 
 ---
 

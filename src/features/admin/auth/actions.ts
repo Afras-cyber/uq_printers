@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { recordAudit } from "./audit";
 import { safeAdminPath } from "./rules";
 import { confirmTotpSchema, signInSchema, totpSchema } from "./schemas";
-import { readStaffSession, type StaffSession } from "./session";
+import { canEnrollTotp, readStaffSession, type StaffSession } from "./session";
 
 // Plan §7: login rate limit. Every attempt counts per address; per email only failures count,
 // so a staff member signing in and out on a busy day is never locked out.
@@ -120,7 +120,7 @@ const runStartTotpEnrollment = createAction(
   async (): Promise<ActionResult<TotpEnrollment>> => {
     const supabase = await createClient();
     const session = await readStaffSession(supabase);
-    if (session.state !== "needsEnrollment") return fail("forbidden");
+    if (!canEnrollTotp(session)) return fail("forbidden");
 
     // Start again cleanly: drop factors from an earlier, unfinished setup.
     const factors = await supabase.auth.mfa.listFactors();
@@ -141,7 +141,7 @@ const runStartTotpEnrollment = createAction(
   },
 );
 
-/** Owner 2FA setup: a new TOTP factor (QR code + secret) to confirm with a first code. */
+/** 2FA setup (required for owners): a new TOTP factor (QR code + secret) to confirm with a first code. */
 export async function startTotpEnrollment(input: unknown) {
   return runStartTotpEnrollment(input);
 }
@@ -151,7 +151,7 @@ const runConfirmTotpEnrollment = createAction(
   async ({ factorId, code, next }) => {
     const supabase = await createClient();
     const session = await readStaffSession(supabase);
-    if (session.state !== "needsEnrollment") return fail("forbidden");
+    if (!canEnrollTotp(session)) return fail("forbidden");
     const guard = await totpGuard(session.staff.userId);
     if (guard.blocked) return fail("rate_limited");
     const verified = await supabase.auth.mfa.challengeAndVerify({ factorId, code });
@@ -161,11 +161,13 @@ const runConfirmTotpEnrollment = createAction(
       table: "staff_profiles",
       rowId: session.staff.id,
     });
+    // Optional setup by someone already signed in: not another sign-in.
+    if (session.state === "ok") return ok<AuthStep>({ step: "done", next: safeAdminPath(next) });
     return stepAfter(await readStaffSession(supabase), next);
   },
 );
 
-/** Owner 2FA setup: the first code proves the app is set up; the session becomes aal2. */
+/** 2FA setup: the first code proves the app is set up; the session becomes aal2. */
 export async function confirmTotpEnrollment(input: unknown) {
   return runConfirmTotpEnrollment(input);
 }

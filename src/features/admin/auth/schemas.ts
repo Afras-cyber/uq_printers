@@ -21,3 +21,13 @@ export type SignInInput = z.input<typeof signInSchema>;
 export type SignInValues = z.output<typeof signInSchema>;
 export type TotpInput = z.input<typeof totpSchema>;
 export type TotpValues = z.output<typeof totpSchema>;
+
+export const MIN_PASSWORD = 12; // same as `pnpm seed:admin`
+
+export const setPasswordSchema = z
+  .object({
+    token: z.string().min(1).max(200),
+    password: z.string().min(MIN_PASSWORD, "passwordShort").max(72, "tooLong"), // bcrypt limit
+    confirm: z.string(),
+  })
+  .refine((v) => v.password === v.confirm, { path: ["confirm"], message: "passwordMismatch" });

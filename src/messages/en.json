@@ -410,7 +410,9 @@
     "quoteTotal": "The total must be more than Rs. 0 and at most Rs. 1,000,000.",
     "quoteDate": "Pick a date from tomorrow to 90 days ahead.",
     "tagInvalid": "Tags use letters, numbers and dashes, up to 24 characters.",
-    "tagsTooMany": "A customer can have up to 10 tags."
+    "tagsTooMany": "A customer can have up to 10 tags.",
+    "passwordShort": "Use at least {min} characters.",
+    "passwordMismatch": "The two passwords are different."
   },
   "shopStatus": {
     "loading": "Checking whether the shop is open…",
@@ -1535,9 +1537,23 @@
         "copied": "Key copied.",
         "enter": "2. Enter the 6-digit code the app shows.",
         "confirm": "Turn on two-step sign-in",
-        "confirming": "Checking…"
+        "confirming": "Checking…",
+        "subtitleOptional": "Protect your account with a code from an authenticator app such as Google Authenticator or Microsoft Authenticator. You will need the app every time you sign in."
       },
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "invite": {
+        "title": "Choose your password",
+        "subtitle": "For your Unique Printers staff account.",
+        "password": "New password",
+        "confirm": "Repeat the password",
+        "hint": "At least {min} characters.",
+        "save": "Save password",
+        "saving": "Saving…",
+        "done": "Your password is saved. You can sign in now.",
+        "signIn": "Go to sign in",
+        "linkInvalid": "This link has expired or was already used. Ask the shop owner for a new one.",
+        "weakPassword": "This password is too easy to guess, and the link is now used up. Ask the shop owner for a new link and choose a stronger password."
+      }
     },
     "panel": {
       "metaTitle": "Admin",
@@ -1590,7 +1606,8 @@
         "title": "Page not found",
         "description": "This admin page does not exist, or your role cannot open it.",
         "back": "Back to the dashboard"
-      }
+      },
+      "setUpTotp": "Set up two-step sign-in"
     },
     "catalog": {
       "productsTitle": "Products",
@@ -2554,6 +2571,156 @@
         "nameTaken": "Another area already has this name.",
         "areaInUse": "Orders use this area, so it cannot be deleted. Hide it from checkout instead.",
         "accountInvalid": "Use 6 to 30 digits. Spaces and dashes are fine."
+      }
+    },
+    "staff": {
+      "title": "Staff",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "roles": {
+        "staff": "Staff",
+        "manager": "Manager",
+        "owner": "Owner"
+      },
+      "roleHints": {
+        "staff": "Orders, quotes, payment slips and stock.",
+        "manager": "Everything staff can do, plus products, offers, customers, reports and most settings.",
+        "owner": "Everything, including staff, bank details and shop information. Needs two-step sign-in."
+      },
+      "inactive": "Deactivated",
+      "you": "You",
+      "lastSignIn": "Last signed in {date}",
+      "neverSignedIn": "Has not signed in yet",
+      "saving": "Saving…",
+      "invite": {
+        "button": "Invite staff",
+        "title": "Invite staff",
+        "description": "You get a link to send them. They choose their own password with it.",
+        "save": "Create invite",
+        "done": "Invite created."
+      },
+      "edit": {
+        "button": "Edit",
+        "title": "Edit {name}",
+        "save": "Save",
+        "done": "Staff member saved."
+      },
+      "link": {
+        "button": "New password link",
+        "title": "Link for {name}",
+        "description": "Send this link to {name} only. It works once, expires after about an hour, and is not shown again.",
+        "copy": "Copy link",
+        "copied": "Link copied.",
+        "confirm": "Make a new password link for {name}? Any earlier link stops working.",
+        "done": "Link created."
+      },
+      "totp": {
+        "button": "Reset two-step sign-in",
+        "confirm": "Remove the authenticator app from {name}’s account? Do this only if they lost their phone and you have checked it is really them.",
+        "done": "Two-step sign-in reset."
+      },
+      "deactivate": {
+        "button": "Deactivate",
+        "confirm": "Deactivate {name}? They lose access right away. Their past work stays in the records.",
+        "done": "Staff member deactivated."
+      },
+      "activate": {
+        "button": "Reactivate",
+        "confirm": "Give {name} access again with the same role and password?",
+        "done": "Staff member reactivated."
+      },
+      "errors": {
+        "validation": "Check the highlighted fields.",
+        "forbidden": "You cannot make this change.",
+        "not_found": "This staff member is no longer active. Refresh the page.",
+        "conflict": "This changed since you opened it. Refresh and try again.",
+        "server": "Something went wrong. Please try again.",
+        "rate_limited": "Too many attempts. Please wait and try again.",
+        "required": "Fill this in.",
+        "tooLong": "This is too long.",
+        "emailInvalid": "Enter a valid email address.",
+        "emailTaken": "An account with this email already exists.",
+        "noTotp": "Two-step sign-in is not set up on this account."
+      }
+    },
+    "audit": {
+      "title": "Audit log",
+      "empty": "empty",
+      "changedTo": "changed to",
+      "redacted": "Details were removed when the customer was anonymised.",
+      "details": "{count, plural, one {# detail} other {# details}}",
+      "noEntries": "No entries match these filters.",
+      "showMore": "Show more",
+      "filters": {
+        "actor": "Who",
+        "everyone": "Everyone",
+        "area": "What",
+        "everything": "Everything",
+        "from": "From",
+        "to": "To",
+        "apply": "Apply",
+        "clear": "Clear filters"
+      },
+      "areas": {
+        "orders": "Orders and payments",
+        "customers": "Customers",
+        "catalogue": "Products",
+        "gallery": "Gallery",
+        "offers": "Offers",
+        "settings": "Settings",
+        "staff": "Staff and sign-ins"
+      },
+      "actions": {
+        "insert": "Added",
+        "update": "Changed",
+        "delete": "Deleted",
+        "auth_sign_in": "Signed in",
+        "auth_totp_enrolled": "Set up two-step sign-in",
+        "auth_password_set": "Chose a new password",
+        "staff_password_link": "Made a password link",
+        "staff_totp_reset": "Reset two-step sign-in",
+        "order_status": "Changed order status",
+        "order_courier_fee": "Set the courier fee",
+        "order_fees": "Changed order fees",
+        "payment_confirm": "Confirmed a payment",
+        "payment_reject": "Rejected a payment",
+        "quote_send": "Sent a quote",
+        "quote_revise": "Revised a quote",
+        "customer_merge": "Merged customers",
+        "customer_anonymize": "Anonymised a customer",
+        "customers_export": "Exported customers",
+        "catalogue_product_create": "Created a product",
+        "catalogue_product_update": "Saved a product",
+        "catalogue_product_bulk_price": "Changed prices in bulk",
+        "catalogue_product_csv_import": "Imported products",
+        "catalogue_product_stock_adjust": "Adjusted stock",
+        "catalogue_category_create": "Created a category",
+        "catalogue_category_update": "Saved a category",
+        "gallery_design_create": "Created a design",
+        "gallery_design_update": "Saved a design"
+      },
+      "tables": {
+        "orders": "order",
+        "quotes": "quote",
+        "payments": "payment",
+        "customers": "customer",
+        "customer_notes": "customer note",
+        "products": "product",
+        "product_images": "product image",
+        "categories": "category",
+        "services": "service",
+        "gallery_designs": "gallery design",
+        "design_images": "design image",
+        "offers": "offer",
+        "offer_targets": "offer scope",
+        "coupons": "coupon",
+        "shop_settings": "shop settings",
+        "opening_hours": "opening hours",
+        "closures": "closure",
+        "delivery_areas": "delivery area",
+        "bank_details": "bank details",
+        "staff_profiles": "staff member"
       }
     }
   }

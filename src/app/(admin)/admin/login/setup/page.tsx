@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AuthCard } from "@/features/admin/auth/components/auth-card";
 import { TotpSetup } from "@/features/admin/auth/components/totp-setup";
 import { safeAdminPath } from "@/features/admin/auth/rules";
-import { getStaffSession } from "@/features/admin/auth/session";
+import { canEnrollTotp, getStaffSession } from "@/features/admin/auth/session";
 
 type Props = { searchParams: Promise<{ next?: string }> };
 
@@ -21,16 +21,17 @@ async function SetupStep({ searchParams }: Props) {
     getStaffSession(),
     getTranslations("admin.auth.setup"),
   ]);
-  if (session.state === "ok") redirect(safeAdminPath(next));
-  if (session.state !== "needsEnrollment") redirect("/admin/login");
+  const signedIn = session.state === "ok";
+  if (!canEnrollTotp(session)) redirect(signedIn ? safeAdminPath(next) : "/admin/login");
   return (
-    <AuthCard title={t("title")} subtitle={t("subtitle")}>
+    <AuthCard title={t("title")} subtitle={t(signedIn ? "subtitleOptional" : "subtitle")}>
       <TotpSetup next={next} />
     </AuthCard>
   );
 }
 
-// Owners without 2FA land here after the password step (Plan §7: TOTP required for owner).
+// Owners without 2FA land here after the password step (Plan §7: TOTP required for owner);
+// managers and staff can open it from the account menu.
 export default async function AdminTotpSetupPage({ searchParams }: Props) {
   const t = await getTranslations("admin.auth");
   return (

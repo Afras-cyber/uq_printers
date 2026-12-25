@@ -16,7 +16,8 @@ export type StaffSession =
   | { state: "needsTotp"; staff: Staff }
   /** An owner without TOTP: 2FA is required for owners (Plan §7), so set it up first. */
   | { state: "needsEnrollment"; staff: Staff }
-  | { state: "ok"; staff: Staff };
+  /** `hasTotp` is false for a manager or staff member who has not set up the optional 2FA. */
+  | { state: "ok"; staff: Staff; hasTotp: boolean };
 
 type ServerClient = Awaited<ReturnType<typeof createClient>>;
 
@@ -50,12 +51,19 @@ export async function readStaffSession(supabase: ServerClient): Promise<StaffSes
   // The level comes from the verified claims. The factor list must too: the `user` copy in
   // the session cookie is not verified, so `getAuthenticatorAssuranceLevel()` without a JWT
   // would let an edited cookie hide a factor. listFactors() asks the Auth server (getUser).
-  if (claims.aal === "aal2") return { state: "ok", staff };
+  if (claims.aal === "aal2") return { state: "ok", staff, hasTotp: true };
   const factors = await supabase.auth.mfa.listFactors();
   if (factors.error) throw factors.error;
   if (factors.data.totp.length > 0) return { state: "needsTotp", staff };
   if (staff.role === "owner") return { state: "needsEnrollment", staff };
-  return { state: "ok", staff };
+  return { state: "ok", staff, hasTotp: false };
+}
+
+/** Owners must set up 2FA before going on; the other roles may, from the account menu. */
+export function canEnrollTotp(
+  session: StaffSession,
+): session is Extract<StaffSession, { state: "needsEnrollment" | "ok" }> {
+  return session.state === "needsEnrollment" || (session.state === "ok" && !session.hasTotp);
 }
 
 /** The current request's admin session (cached per render). */

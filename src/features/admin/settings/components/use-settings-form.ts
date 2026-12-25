@@ -8,21 +8,27 @@ import type { z } from "zod";
 import type { ActionResult } from "@/lib/action";
 
 /** Runs a settings action: success → toast and re-read the page; failure → a toast and field errors. */
-export function useSettingsAction() {
+type ErrorsNamespace = "admin.settings.errors" | "admin.staff.errors";
+
+export function useSettingsAction(namespace: ErrorsNamespace = "admin.settings.errors") {
   const router = useRouter();
-  const t = useTranslations("admin.settings.errors");
+  const t = useTranslations(namespace);
   const [pending, startTransition] = useTransition();
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const text = (key: string) => (t.has(key) ? t(key) : t("validation"));
 
-  function run(action: () => Promise<ActionResult<unknown>>, success: string, onDone?: () => void) {
+  function run<T>(
+    action: () => Promise<ActionResult<T>>,
+    success: string,
+    onDone?: (data: T) => void,
+  ) {
     setErrors({});
     startTransition(async () => {
       const result = await action();
       if (result.ok) {
         toast.success(success);
-        onDone?.();
+        onDone?.(result.data);
         router.refresh();
         return;
       }
@@ -44,7 +50,7 @@ export function useSettingsAction() {
 }
 
 /** State, browser-side validation and saving for one settings form. */
-export function useSettingsForm<Values extends object>({
+export function useSettingsForm<Values extends object, T>({
   schema,
   initial,
   action,
@@ -52,19 +58,21 @@ export function useSettingsForm<Values extends object>({
   confirm,
   afterSave,
   onDone,
+  errorsNamespace,
 }: {
   schema: z.ZodType<unknown, Values>;
   initial: Values;
-  action: (values: Values) => Promise<ActionResult<unknown>>;
+  action: (values: Values) => Promise<ActionResult<T>>;
   success: string;
   /** Question asked before saving a change with real-world consequences. */
   confirm?: string;
   /** Fields to reset once saved, for a form that adds one row after another. */
   afterSave?: Partial<Values>;
-  onDone?: () => void;
+  onDone?: (data: T) => void;
+  errorsNamespace?: ErrorsNamespace;
 }) {
   const [values, setValues] = useState(initial);
-  const { pending, run, error, setErrors } = useSettingsAction();
+  const { pending, run, error, setErrors } = useSettingsAction(errorsNamespace);
 
   return {
     values,
@@ -88,9 +96,9 @@ export function useSettingsForm<Values extends object>({
       run(
         () => action(values),
         success,
-        () => {
+        (data) => {
           if (afterSave) setValues((current) => ({ ...current, ...afterSave }));
-          onDone?.();
+          onDone?.(data);
         },
       );
     },
